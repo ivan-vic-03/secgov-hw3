@@ -1,0 +1,341 @@
+\section{Task 4: attack graph and risk}
+\label{sec:task4}
+
+\input{../output/task4/report.tex}
+\input{../output/task4/report_timing.tex}
+
+Our script AG generates the attack graph of the system model of Task~1 (Section~\ref{sec:task1}), enumerates
+every attack path from each attacker scenario to each goal, and ranks the paths by risk. The scenarios and the
+goals are those of \texttt{network.json}. The scenarios are S1, an external attacker on the internet, and S2, a
+phished insider on the HR workstation H10. The goals are G1, root privileges on the customer database H20; G2,
+root privileges on the domain controller H13; and G3, user privileges on the finance database H21. Task~1 maps
+them to its security goals SG1, SG3 and SG2 (Table~\ref{tab:task1-goals}), and
+Section~\ref{sec:task4-goals} checks them against the graph.
+
+\textbf{Five assumptions.} Five modelling choices are determined neither by the input data nor by the reference
+method~\cite{slides-attack-graphs}; each is argued where it is used and recorded, with its reason, in
+\texttt{docs/assumptions.md}. A-13: a local exploit that requires user privileges and has a high impact grants
+root (Section~\ref{sec:task4-priv}); every path to G1 rests on it (Section~\ref{sec:task4-goals}). A-14: a trust
+relation can be used without a permitted connection (Section~\ref{sec:task4-model}); without it fewer paths
+remain, but no highest risk changes. A-15: the misconfigurations and the trust relations, which have no CVE,
+receive the CVSS vectors that return the privileges stated in \texttt{network.json}
+(Section~\ref{sec:task4-priv}). A-16: the impact takes the CVSS weights of the last step, and
+$\mathit{MTAO}_{\min} = 1$ (Section~\ref{sec:task4-risk}); the impact scale of the slides would multiply every
+risk by the same factor and change no ranking. A-17: how the MultiGraph is traversed and which paths are counted
+(Sections~\ref{sec:task4-model} and~\ref{sec:task4-paths}); the paths that return to a host change no highest
+risk.
+
+\subsection{Privilege modelling}
+\label{sec:task4-priv}
+
+The privilege that an exploit requires (its precondition) and the privilege that it grants (its postcondition)
+can be estimated in three ways: by manual analysis of the CVE descriptions, which is complex, time-consuming and
+dependent on human expertise; by natural language processing of the descriptions, the least time-consuming
+approach but complex to model for a potentially low accuracy; and by rules on the CVSS metrics, which are easy to
+model but entail a ``high degree of approximation''~\cite[slide~34]{slides-attack-graphs}. We adopt the CVSS
+rules because they apply to every CVE in the network, yield reproducible results, and are the only approach of
+the three that the reference method specifies as complete pre- and postcondition
+functions~\cite{slides-attack-graphs}. The
+precondition derives the required access from the Attack Vector metric, and the required privilege (none, user
+or root) from the Authentication metric (CVSS v2) or the Privileges Required metric (v3.1). The postcondition
+depends on the highest of the confidentiality, integrity and availability impacts: no impact grants none, a
+partial (v2) or low (v3.1) impact grants user, a complete impact grants root (v2), and a high impact grants user
+or root depending on whether the scope is unchanged or changed (v3.1)~\cite[slides~36, 38]{slides-attack-graphs}.
+The vectors are taken from the shared NVD snapshot~\cite{nvd}, one per CVE (A-10): CVE-2012-2122 has only a v2
+vector, and every other CVE has a v3.1 vector.
+
+Two further choices complete these functions. First, a local exploit that requires user privileges and has a
+high impact grants root (A-13). The four local vulnerabilities in the network (CVE-2016-5195, CVE-2021-3156,
+CVE-2021-4034 and CVE-2022-0847) all have an unchanged scope, so a literal application of the v3.1 rule would
+grant only user privileges: no step would then yield root on H20, and G1 would be unreachable. A kernel flaw of
+this kind is described as one that ``allows local users to gain root
+privilege''~\cite[slide~40]{slides-attack-graphs} and modelled as a step from user to root on the same
+host~\cite[slide~46]{slides-attack-graphs}, and NVD describes all four vulnerabilities as privilege
+escalations~\cite{nvd}. Second, the misconfigurations MC1 (default administrator credentials on the printer H12)
+and MC2 (SSH password authentication without lockout on the jump host H26), as well as the nine trust relations,
+have no CVE. Each is assigned a CVSS v3.1 vector, chosen so that the same functions return the privilege stated
+in \texttt{network.json} and the step has an exploitability for the risk computation (A-15). Known credentials
+require no privilege, consistently with the CVSS scoring guidance for hard-coded
+credentials~\cite[sec.~2.1.3]{cvss31}; password guessing has a high attack complexity, since its success
+``requires the attacker to invest in some measurable amount of effort''~\cite[sec.~2.1.2]{cvss31}.
+
+The approximation inherent in these rules is visible in our data. Two steps only disclose information, since
+their vectors have a confidentiality impact and no integrity or availability impact, yet the rules grant them user
+privileges. CVE-2018-15473 is a user-enumeration vulnerability of OpenSSH~\cite{nvd} on the jump host H26, from
+which the trust relations T1 and T2 lead to the backup server H18 and the customer database H20.
+CVE-2021-43798 is a directory traversal in Grafana that allows access to local files~\cite{nvd}, on the
+monitoring host H27, which every host of the server zone reaches (R20) and which reaches the server, database and
+corporate zones (R24--R26). CVE-2021-34527, whose NVD description states that an attacker ``could run arbitrary
+code with SYSTEM privileges''~\cite{nvd}, grants only user privileges, because its scope is unchanged. The rules
+are applied with some latitude in the slides as well: a worked exercise labels Heartbleed
+(CVE-2014-0160, with a partial confidentiality impact) as granting guest privileges, whereas the v2 rule yields
+user~\cite[slides~79--80]{slides-attack-graphs}. Apart from A-13, we nonetheless apply the rules unchanged to
+every CVE, so that all steps are treated alike, and we quantify the effect of each of the two steps that only
+disclose information in Table~\ref{tab:task4-sens}: CVE-2021-43798 lies on
+\tFourDisclosureShare{CVE-2021-43798}\% of the paths but raises no highest risk, whereas CVE-2018-15473 lies on
+\tFourDisclosureShare{CVE-2018-15473}\% of them and raises the highest risks of G3.
+
+\subsection{Attack-graph model}
+\label{sec:task4-model}
+
+Among the four models admitted by the assignment, three are topological (MultiGraph, TVA and NetSPA) and one is
+logical (MulVAL)~\cite{slides-attack-graphs}; we adopt the MultiGraph. Its nodes are pairs (privilege, host). Its
+edges are steps, that is, vulnerabilities, misconfigurations or trust relations, each leading from a node of the
+host on which the attacker resides to the node of the privilege that the step grants on its target host. Two
+nodes may be connected by several parallel edges. The choice rests on three reasons.
+\begin{itemize}[nosep]
+  \item The risk of a path (Section~\ref{sec:task4-risk}) is computed on a chain of individual steps, which is
+    exactly a path in the MultiGraph. The other models would require an additional stage to recover the ordered
+    paths on which the risk and the ranking are computed. TVA~\cite{jajodia2005} represents all paths implicitly,
+    as a formula over the initial conditions intended for network hardening; NetSPA~\cite{ingols2006} interposes
+    prerequisite nodes, each a reachability group or a credential, and vulnerability nodes between the attacker
+    states; MulVAL~\cite{ou2005} derives the attacker states through logical inference rules.
+  \item Its nodes are the hosts of Task~1 refined by privilege, so its edges follow directly from the
+    reachability computed in Task~1, and each privilege escalation is an edge between two nodes of the same host.
+  \item Task~5 removes vulnerabilities, connections and trust relations, each of which corresponds to a set of
+    edges in a MultiGraph.
+\end{itemize}
+\noindent The model defines nodes and edges but not the rules for traversing them; we therefore adopt the
+following (A-17):
+\begin{itemize}[nosep]
+  \item privileges are ordered none $<$ user $<$ root, and a higher privilege satisfies a lower requirement;
+  \item the privilege that a step requires is checked on the host on which the attacker resides, since the source
+    of an edge represents a precondition ``into a source host''~\cite[slide~45]{slides-attack-graphs};
+  \item S1 starts with no privilege on the internet node, as stated in \texttt{network.json}; the reference
+    examples are not uniform in this respect, starting the attacker with root and user, with user, and with guest
+    privileges respectively~\cite[slides~46, 49, 80]{slides-attack-graphs}.
+\end{itemize}
+\noindent A network step additionally requires a service-reachable connection from Task~1 to the vulnerable
+service, or must originate on the vulnerable host itself (A-04). A trust relation requires no connection (A-14),
+because trust is a type of connection between hosts in its own right, alongside physical, network, transport and
+application-level connections~\cite{slides-attack-graphs}. Three relations therefore remain usable although no
+permitted connection supports them: T4 (H16 to H17) and T7 (H13 to H14) inside \texttt{server-lan}, under A-02,
+and T8 (H13 to H26), which no rule allows. The
+threat elicitation uses them likewise, from the hosts that reach the service of their target
+(Section~\ref{sec:task2}). Requiring such a connection here would remove between \tFourTrustLossMin{}\% and
+\tFourTrustLossMax{}\% of the paths of each goal and scenario, but the highest risk of every goal and scenario
+would remain unchanged (Section~\ref{sec:task4-risk}). The resulting graph has \tFourNodes{} nodes and
+\tFourEdges{} edges. No other host reaches the services of \tFourNoEdge{}, so these steps have no edge. In this
+network the privilege that a step requires never keeps a node that a scenario reaches from taking the step: every
+step from the internet requires none, and the only steps that require root, T6 to T8, leave H11, which no
+scenario reaches, and H13, which a scenario reaches only as root. The required privilege therefore acts on the
+risk only through the weight of Privileges Required (Authentication in v2) in the exploitability $\lambda$ of
+each step (Section~\ref{sec:task4-risk}).
+
+\subsection{Attack paths and scalability}
+\label{sec:task4-paths}
+
+A path is a simple path, in which no node is repeated, from the start node of a scenario to the first node that
+satisfies the goal (A-17); extending it beyond that node would reach the same objective with more steps, and
+hence in more time. The network contains \tFourPaths{} such paths, of up to \tFourLongest{} steps, and AG
+enumerates all of them (Table~\ref{tab:task4-paths}). Since a node is a privilege on a host, a path may leave a
+host and come back to it with another privilege: for example, a path may take the jump host H26 with user
+privileges and come back to it as root through T8. Such paths, \tFourReturning{} of the \tFourPaths{}
+(\tFourReturningShare{}\%), fall outside the count of the slides, in which no host is
+repeated~\cite[slide~60]{slides-attack-graphs}. We keep them, as paths of the MultiGraph, and the path counts of
+this section and of Task~5 include them. They change no highest risk: over the \tFourHostOnce{} paths that visit
+each host once, an escalation on the same host aside, the highest risk of every goal and scenario is the same,
+because every path that returns to a host takes longer than a path that does not and ends with the same step.
+Building the graph, enumerating the paths and computing their risk takes \tFourSecondsAll{}~s in total, in a
+single run on a laptop with an Intel Core i7-1280P and Python 3.14.4; all the timings of this section come from
+that run, and they vary between runs and machines. No scalability solution is therefore required for this
+network.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Attack paths per goal and scenario: number of paths, range of lengths in steps, mean time to attack
+    objective (MTAO), likelihood, impact and risk of the path of highest risk (whose risk is the risk of the goal),
+    and the time in milliseconds taken to enumerate the paths and compute their risk.}
+  \label{tab:task4-paths}
+  \small
+  \tFourTableResults{}
+\end{table}
+
+The number of paths grows rapidly with connectivity: a fully connected network of only 10 hosts with 5
+vulnerabilities each contains 94,500,000 paths of five steps~\cite[slide~60]{slides-attack-graphs}. In the
+experiments of Palma and Bonomi, attack path computation becomes impractical with existing solutions once the
+number of hosts and vulnerabilities exceeds 150~\cite[sec.~5, Result~4]{palma2025}. Our network, with \tFourHosts{}
+hosts and \tFourVulnInstances{} vulnerability instances, is far below that size; what keeps the enumeration small
+is its sparse connectivity under A-02, under which hosts in the same zone are connected only where a firewall rule
+permits it. To assess the influence of A-02, we also built the graph with every zone treated as a flat LAN, the
+case quantified in Task~1. In that case, \tFourFlatPairs{} additional host pairs become service-reachable
+(\tFourFlatTriples{} connections), and the graph grows to \tFourFlatNodes{} nodes and \tFourFlatEdges{} edges. On
+this graph we enumerate the paths with path pruning, which bounds their length (Table~\ref{tab:task4-flat}); like
+the other heuristic scalability techniques, it yields an incomplete attack graph~\cite{slides-attack-graphs}. The
+\tFourFlatPaths{} paths of at most \tFourFlatLimit{} steps take \tFourSecondsFlat{}~s, and the last step allowed
+still multiplies their number by \tFourFlatGrowth{}, whereas paths in the real network reach \tFourLongest{} steps.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Flat zones (A-02 relaxed): number of paths over all goals and scenarios as a function of the maximum
+    path length.}
+  \label{tab:task4-flat}
+  \small
+  \tFourTableFlat{}
+\end{table}
+
+The risk of a goal, however, does not require the complete enumeration. The mean time to attack objective
+(MTAO) of a path is a sum over its steps, the likelihood decreases as the MTAO increases, and the impact depends
+only on the last step. Hence, among the paths that end with a given step, the one of highest risk is the one of
+smallest MTAO. That path is a shortest path, with weight $1/\lambda$ on each step, that avoids the goal nodes
+before its end, and a shortest-path search finds it without enumerating the paths. The best such path over all
+possible last steps yields the risk of the goal. On the real network, this search returns the same path and risk
+as the complete enumeration for all six pairs of goal and scenario. On the flat-zone graph, it returns the same
+highest risk as on the real network for every pair (Table~\ref{tab:task4-sens}): the additional connections add
+paths but no easier one. The technique is therefore practical for this network and, for the risk of the goals,
+would remain so with flat zones, whereas the complete enumeration does not scale, since its size multiplies with
+each additional step allowed.
+
+\subsection{Path risk}
+\label{sec:task4-risk}
+
+The risk is computed with the method of Gonzalez-Granadillo et al.~\cite{gonzalez2018}, in the formulation
+of~\cite{slides-attack-graphs}. Each path is modelled as a Markov chain whose states are its nodes and whose
+transitions are its steps~\cite[slide~66]{slides-attack-graphs}. Step $k$ has the exit rate
+$\lambda_k = AV \cdot AC \cdot Au$ (CVSS v2) or $AV \cdot AC \cdot PR \cdot UI$ (v3.1), computed with the metric
+weights of CVSS v2~\cite[sec.~3.2.1]{cvss2} and v3.1~\cite[Table~16]{cvss31}. Although referred to as the sojourn
+time~\cite[slide~66]{slides-attack-graphs}, $\lambda_k$ is a rate: its inverse is the mean sojourn time, which the
+MTAO sums. The quantities are:
+\begin{align*}
+  \mathit{MTAO} &= \sum_k \frac{1}{\lambda_k}, &
+  \mathit{Likelihood} &= -20 \log_{10} \frac{\mathit{MTAO} - \mathit{MTAO}_{\min}}{\mathit{MTAO}}, \\
+  \mathit{Impact} &= C_n + I_n + A_n, &
+  \mathit{Risk} &= \mathit{Likelihood} \cdot \mathit{Impact},
+\end{align*}
+\noindent where $n$ denotes the last step of the path. The risk of a goal for a scenario is the highest risk
+among its paths, and the paths are ranked by risk.
+
+Two parameters are our choice (A-16). For the impact, we use the CVSS weights of each vector: 0.56 for High in
+v3.1~\cite[Table~16]{cvss31} and 0.660 for Complete in v2~\cite[sec.~3.2.1]{cvss2}, as in the solution of the
+worked exercise~\cite[slide~80]{slides-attack-graphs}. The worked example of the risk method instead uses 1.5 for
+High and gives no value for Low~\cite[slide~67]{slides-attack-graphs}; in CVSS v3.1, 1.5 is the weight of a High
+security requirement (CR, IR, AR)~\cite[Table~16]{cvss31}. The slides' reference range for the impact of a CVSS
+v3 step, [0.125, 4.5]~\cite[slide~68]{slides-attack-graphs}, has the impact of that example, three times 1.5, as
+its maximum; the slide offers it, with [0, 1.98] for CVSS v2, as a possible reference for the risk. Every path
+here ends with a step of high confidentiality, integrity and
+availability impact, so all paths have impact \tFourImpacts{} with our weights and would have
+\tFourLectureImpact{} on that scale: every risk would be \tFourImpactFactor{} times ours (the highest,
+that of G2 for S2, \tFourLectureMaxRisk{} instead of \tFourMaxRisk{}), and no ranking, of paths or of goals,
+would change. The criticality of the goal hosts (A-05) does not enter the impact, which the method takes from the
+last step of the path~\cite[slide~67]{slides-attack-graphs}; it would change no ranking either, since H13, H20
+and H21 all have criticality \tFourGoalCriticality{}.
+
+We set $\mathit{MTAO}_{\min} = 1$. This parameter is defined as the minimum MTAO, that of ``the easiest single
+step'', with a default value of~1~\cite[slide~67]{slides-attack-graphs}, and Gonzalez-Granadillo et al.\ derive
+the value~1 as the MTAO of a single step whose CVSS metrics all equal one~\cite[sec.~3.2.1]{gonzalez2018}.
+Interpreting the easiest single step as the easiest step of our network would instead give the path consisting of
+that step alone an infinite likelihood. With $\mathit{MTAO}_{\min} = 1$, the one-step path from S2 to G2
+(Zerologon from H10) reaches a likelihood of \tFourMaxLikelihood{}, above the reference range
+[0.05,~2.5]~\cite[slide~68]{slides-attack-graphs}. Our risks are therefore comparable with one another, but not
+with the slides' ranges. Our computation reproduces the likelihood of the worked example,
+\tFourExampleLikelihood{} for an MTAO of 14.04~\cite[slide~67]{slides-attack-graphs}, and the $\lambda$, the MTAO
+and the impact of the solution of the exercise~\cite[slide~80]{slides-attack-graphs}; the example's impact of 4.5
+rests on the weight 1.5, which A-16 does not adopt, and the solution of the exercise reports one value that does
+not follow from its formula: for an MTAO of 9.58 the likelihood is \tFourExerciseLikelihood{}, not
+1.01~\cite[slide~80]{slides-attack-graphs}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Highest risk per goal and scenario: as computed (Table~\ref{tab:task4-paths}), with flat zones (exact
+    best path), and without each of the two steps that only disclose information, \mbox{CVE-2018-15473} and
+    \mbox{CVE-2021-43798} (number of paths and highest risk).}
+  \label{tab:task4-sens}
+  \small
+  \tFourTableSensitivity{}
+\end{table}
+
+\noindent Domain takeover (G2) has the highest risk for both scenarios. Zerologon on the domain controller
+(CVE-2020-1472) is one step away from the HR workstation, and two steps away from the internet via the Exchange
+vulnerability of the mail gateway (CVE-2021-26855). G1 requires at least \tFourShortest{G1S1} steps from either
+scenario, and G3 at least \tFourShortest{G3S2} from S2 and \tFourShortest{G3S1} from S1
+(Table~\ref{tab:task4-paths}). Without CVE-2021-43798, \tFourDisclosureLeft{CVE-2021-43798} paths remain, and no
+highest risk changes. Without CVE-2018-15473, G1 and G2 retain the same highest risk, and G3 remains reachable
+from both scenarios at a lower risk: via Zerologon and the trust relations T8, T1 and T3 for S1, and via password
+guessing on the jump host (MC2) for S2. The ranking of the goals by risk is the same in every case of
+Table~\ref{tab:task4-sens}.
+
+\subsection{Do the goals match the graph?}
+\label{sec:task4-goals}
+
+The goals G1--G3 come from \texttt{network.json}, and Task~1 maps them to its security goals SG1, SG3 and SG2
+(Table~\ref{tab:task1-goals}). We check whether the goals defined at the beginning match the attack graph, or
+whether they need to change because of it. Table~\ref{tab:task4-goals} sets each goal against the paths that
+reach it.
+\begin{itemize}[nosep]
+  \item \emph{G2 and G3 match the graph.} Every one of the \tFourGoalPaths{G2} paths to G2 ends with Zerologon
+    (\tFourGoalLast{G2}). Every one of the \tFourGoalPaths{G3} paths to G3 takes \tFourGoalCommon{G3}: the attacker
+    must reach the jump host H26, use its key to the backup server H18 (T1), and from there the credentials of the
+    backup agent (T3).
+  \item \emph{G1 is reached only through A-13.} Every one of its \tFourGoalPaths{G1} paths ends with the local
+    escalation \tFourGoalLast{G1}, the only step that grants root on H20 and the slowest step of the graph
+    ($1/\lambda = \tFourSlowestTime{}$). The customer data, however, are exposed before that step:
+    \tFourUserLast{G1} give user privileges on H20, and the only account that the file declares on H20,
+    \texttt{mysql}, is a user account. With user privileges on H20 as the goal, the highest risk would be
+    \tFourUserRisk{G1S1} for S1 and \tFourUserRisk{G1S2} for S2, instead of \tFourRisk{G1S1} and
+    \tFourRisk{G1S2}, and the goal would rank \tFourUserRank{G1} of the three for both scenarios instead of last.
+    We keep root, as the file sets it, and report this exposure at user level as part of the result.
+  \item \emph{The graph does not over-rate the HR database (SG7).} H22, like the DNS server H02, has no node: no
+    step leads to it, since it has no vulnerability and no trust relation ends on it. The backup server H18,
+    which keeps the backups of the three databases (F5--F7), lies however on every path to G3.
+  \item \emph{Two trust relations are on no path.} Of the hosts that have nodes, no scenario reaches
+    \tFourUnreachedHosts{}. Among them are the admin workstation H11 and the CI runner H25, whose SSH services
+    have no vulnerability and on which no trust relation ends: the trust relations that leave them,
+    \tFourTrustOffPath{} (the runner token and the cached domain-administrator credentials), are on no path.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{The goals against the graph: for each goal, and for G1 with user privileges only, the step with which
+    its paths end (one of three for G1 at user level), and per scenario the number of paths and the highest
+    risk.}
+  \label{tab:task4-goals}
+  \small
+  \tFourTableGoals{}
+\end{table}
+
+\subsection{Top three paths}
+
+The complete MultiGraph is too dense to be legible as a figure of this report. It is provided as one image per
+goal, in which the three highest-risk paths of each scenario are highlighted on the whole graph and only their
+edges are labelled (\texttt{attack\_graph\_G1.png} to \texttt{attack\_graph\_G3.png}), and in Graphviz format,
+with every edge labelled (\texttt{attack\_graph.dot}). Figures~\ref{fig:task4-g1}, \ref{fig:task4-g2}
+and~\ref{fig:task4-g3} show, for each goal, the subgraph covered by these paths (Table~\ref{tab:task4-top}).
+Paths of equal risk are ordered by increasing number of steps, then alphabetically (A-17); this rule determines
+which paths enter the top three in \tFourCutTies{}, where the third path has the same risk as the fourth.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The three paths of highest risk for each goal and scenario (S2.1: scenario S2, rank 1).}
+  \label{tab:task4-top}
+  \scriptsize
+  \tFourTableTop{}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{task4/top_paths_G1.png}
+  \caption{G1 (root on the customer database H20): the top three paths of S1 (red) and S2 (blue). Each node is a
+    privilege on a host, and a dashed box groups the nodes of one host. Each path is drawn as a coloured line,
+    darker for a higher rank; each edge is labelled with its step and the ranks of the paths that traverse it
+    (``T9, S1: 2 / S2: 1'': step T9, on the second path of S1 and on the first path of S2).}
+  \label{fig:task4-g1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{task4/top_paths_G2.png}
+  \caption{G2 (root on the domain controller H13): the top three paths of S1 (red) and S2 (blue), drawn as in
+    Figure~\ref{fig:task4-g1}.}
+  \label{fig:task4-g2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{task4/top_paths_G3.png}
+  \caption{G3 (user on the finance database H21): the top three paths of S1 (red) and S2 (blue), drawn as in
+    Figure~\ref{fig:task4-g1}.}
+  \label{fig:task4-g3}
+\end{figure}
+
+% Keep the floats of Task 4 within its section.
+\clearpage

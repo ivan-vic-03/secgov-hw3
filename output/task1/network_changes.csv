@@ -1,0 +1,4 @@
+host,field,old,new,assumption
+H20,services,(absent),ssh/22,A-09
+H21,services,(absent),ssh/22,A-09
+H22,services,(absent),ssh/22,A-09

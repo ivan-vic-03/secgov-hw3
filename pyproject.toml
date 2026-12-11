@@ -1,0 +1,21 @@
+[project]
+name = "secgov-hw3"
+version = "0.1.0"
+description = "Security Governance, Homework 3: automated threat modelling of ACME Retail Ltd"
+requires-python = "==3.14.*"
+dependencies = [
+    "matplotlib>=3.11.2",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"

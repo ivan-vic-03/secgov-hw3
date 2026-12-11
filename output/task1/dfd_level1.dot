@@ -1,0 +1,85 @@
+digraph level1 {
+  graph [rankdir=LR, newrank=true, fontname="Helvetica", nodesep=0.10, ranksep=0.30, pad=0.1, splines=true, labelloc=t, fontsize=15, label="Level-1 DFD - ACME Retail Ltd - hw network\nsolid arrows: declared in the file; dashed grey arrows: their replies, implied by the use cases, not declared"];
+  node  [fontname="Helvetica", fontsize=12, margin="0.02,0.01", height=0.3];
+  edge  [fontname="Helvetica", fontsize=12];
+  subgraph cluster_internet {
+    label="TB-internet | internet (untrusted)"; style="dashed,rounded"; color="#d7301f"; fontcolor="#d7301f"; penwidth=2; fontsize=13; labeljust=l;
+    "ext-customer" [shape=box, style="filled,bold", fillcolor=white, label="ext-customer"];
+    "ext-partner" [shape=box, style="filled,bold", fillcolor=white, label="ext-partner"];
+    "ext-employee" [shape=box, style="filled,bold", fillcolor=white, label="ext-employee"];
+  }
+  subgraph cluster_dmz {
+    label="TB-dmz | dmz (untrusted)"; style="dashed,rounded"; color="#d7301f"; fontcolor="#d7301f"; penwidth=2; fontsize=13; labeljust=l;
+    "H01" [shape=ellipse, style=filled, fillcolor="#f16913", fontcolor="white", fontsize=12, label="H01 web-shop\ncrit 4 | CVE 1"];
+    "H02" [shape=ellipse, style=filled, fillcolor="#fdd0a2", fontcolor="black", fontsize=12, label="H02 dns\ncrit 2 | CVE 0"];
+    "H03" [shape=ellipse, style=filled, fillcolor="#fdae6b", fontcolor="black", fontsize=12, label="H03 mail-gw\ncrit 3 | CVE 1"];
+    "H04" [shape=ellipse, style=filled, fillcolor="#f16913", fontcolor="white", fontsize=12, label="H04 vpn-gw\ncrit 4 | CVE 1"];
+    "H05" [shape=ellipse, style=filled, fillcolor="#fff5eb", fontcolor="black", fontsize=12, label="H05 ftp-partners\ncrit 1 | CVE 1"];
+    "H06" [shape=ellipse, style=filled, fillcolor="#fdd0a2", fontcolor="black", fontsize=12, label="H06 reverse-proxy\ncrit 2 | CVE 0"];
+  }
+  subgraph cluster_corp_lan {
+    label="TB-corp-lan | corp-lan (trusted)"; style="dashed,rounded"; color="#2c7fb8"; fontcolor="#2c7fb8"; penwidth=2; fontsize=13; labeljust=l;
+    "H07" [shape=ellipse, style=filled, fillcolor="#fff5eb", fontcolor="black", fontsize=12, label="H07 ws-reception\ncrit 1 | CVE 1"];
+    "H08" [shape=ellipse, style=filled, fillcolor="#fdae6b", fontcolor="black", fontsize=12, label="H08 ws-finance\ncrit 3 | CVE 1"];
+    "H09" [shape=ellipse, style=filled, fillcolor="#fff5eb", fontcolor="black", fontsize=12, label="H09 ws-engineer\ncrit 1 | CVE 1"];
+    "H10" [shape=ellipse, style=filled, fillcolor="#fdae6b", fontcolor="black", fontsize=12, label="H10 ws-hr\ncrit 3 | CVE 1"];
+    "H11" [shape=ellipse, style=filled, fillcolor="#f16913", fontcolor="white", fontsize=12, label="H11 ws-admin\ncrit 4 | CVE 1"];
+    "H12" [shape=ellipse, style=filled, fillcolor="#fff5eb", fontcolor="black", fontsize=12, label="H12 printer-floor2\ncrit 1 | CVE 0 | MC 1"];
+  }
+  subgraph cluster_server_lan {
+    label="TB-server-lan | server-lan (trusted)"; style="dashed,rounded"; color="#2c7fb8"; fontcolor="#2c7fb8"; penwidth=2; fontsize=13; labeljust=l;
+    "H13" [shape=ellipse, style=filled, fillcolor="#a63603", fontcolor="white", fontsize=12, label="H13 dc01\ncrit 5 | CVE 1"];
+    "H14" [shape=ellipse, style=filled, fillcolor="#fdae6b", fontcolor="black", fontsize=12, label="H14 fileserver\ncrit 3 | CVE 1"];
+    "H15" [shape=ellipse, style=filled, fillcolor="#fdd0a2", fontcolor="black", fontsize=12, label="H15 wiki\ncrit 2 | CVE 1"];
+    "H16" [shape=ellipse, style=filled, fillcolor="#f16913", fontcolor="white", fontsize=12, label="H16 gitlab\ncrit 4 | CVE 1"];
+    "H17" [shape=ellipse, style=filled, fillcolor="#f16913", fontcolor="white", fontsize=12, label="H17 app-server\ncrit 4 | CVE 1"];
+    "H18" [shape=ellipse, style=filled, fillcolor="#f16913", fontcolor="white", fontsize=12, label="H18 backup\ncrit 4 | CVE 1"];
+    "H19" [shape=ellipse, style=filled, fillcolor="#fdae6b", fontcolor="black", fontsize=12, label="H19 log-server\ncrit 3 | CVE 1"];
+  }
+  subgraph cluster_dev_lan {
+    label="TB-dev-lan | dev-lan (trusted)"; style="dashed,rounded"; color="#2c7fb8"; fontcolor="#2c7fb8"; penwidth=2; fontsize=13; labeljust=l;
+    "H23" [shape=ellipse, style=filled, fillcolor="#fdd0a2", fontcolor="black", fontsize=12, label="H23 dev-ws1\ncrit 2 | CVE 1"];
+    "H24" [shape=ellipse, style=filled, fillcolor="#fdd0a2", fontcolor="black", fontsize=12, label="H24 test-cms\ncrit 2 | CVE 1"];
+    "H25" [shape=ellipse, style=filled, fillcolor="#fdae6b", fontcolor="black", fontsize=12, label="H25 ci-runner\ncrit 3 | CVE 1"];
+  }
+  subgraph cluster_db_zone {
+    label="TB-db-zone | db-zone (trusted)"; style="dashed,rounded"; color="#2c7fb8"; fontcolor="#2c7fb8"; penwidth=2; fontsize=13; labeljust=l;
+    "H20" [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD SIDES="TB" BORDER="3" BGCOLOR="#a63603" CELLPADDING="4"><FONT COLOR="white" POINT-SIZE="12">H20 db-customers<BR/>crit 5 | CVE 2</FONT></TD></TR></TABLE>>];
+    "H21" [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD SIDES="TB" BORDER="3" BGCOLOR="#a63603" CELLPADDING="4"><FONT COLOR="white" POINT-SIZE="12">H21 db-finance<BR/>crit 5 | CVE 1</FONT></TD></TR></TABLE>>];
+    "H22" [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD SIDES="TB" BORDER="3" BGCOLOR="#fdae6b" CELLPADDING="4"><FONT COLOR="black" POINT-SIZE="12">H22 db-hr<BR/>crit 3 | CVE 0</FONT></TD></TR></TABLE>>];
+  }
+  subgraph cluster_mgmt {
+    label="TB-mgmt | mgmt (trusted)"; style="dashed,rounded"; color="#2c7fb8"; fontcolor="#2c7fb8"; penwidth=2; fontsize=13; labeljust=l;
+    "H26" [shape=ellipse, style=filled, fillcolor="#f16913", fontcolor="white", fontsize=12, label="H26 jump-host\ncrit 4 | CVE 1 | MC 1"];
+    "H27" [shape=ellipse, style=filled, fillcolor="#fdd0a2", fontcolor="black", fontsize=12, label="H27 monitoring\ncrit 2 | CVE 1"];
+  }
+  // layout only: one column (rank) per group; invisible edges keep the columns in order
+  { rank=same; "ext-customer"; "ext-partner"; "ext-employee"; "H23"; "H24"; "H25"; }
+  { rank=same; "H01"; "H04"; "H05"; "H02"; "H03"; "H06"; "H07"; "H08"; "H09"; }
+  { rank=same; "H10"; "H11"; "H12"; "H13"; "H14"; "H15"; "H16"; "H17"; "H18"; "H19"; }
+  { rank=same; "H20"; "H21"; "H22"; "H27"; "H26"; }
+  "ext-customer" -> "H01" [style=invis];
+  "H01" -> "H10" [style=invis];
+  "H10" -> "H20" [style=invis];
+  // declared flows, as src -> dst of the file (the end that opens the connection); the arrow shows where
+  // the data move (A-06), so dir=back turns it when they move from dst to src; decorate ties each label
+  // to its arrow
+  "ext-customer" -> "H01" [color="black", fontcolor="black", penwidth=1.8, label="F1: HTTPS", decorate=true];
+  "H01" -> "H17" [color="#d7301f", fontcolor="#d7301f", penwidth=1.8, label="F2: HTTP", decorate=true];
+  "H17" -> "H20" [color="black", fontcolor="black", penwidth=1.8, label="F3: MySQL", decorate=true];
+  "H17" -> "H21" [color="black", fontcolor="black", penwidth=1.8, label="F4: PostgreSQL", decorate=true];
+  "H18" -> "H20" [color="black", fontcolor="black", penwidth=1.8, label="F5: SSH", decorate=true, dir=back];
+  "H18" -> "H21" [color="black", fontcolor="black", penwidth=1.8, label="F6: SSH", decorate=true, dir=back];
+  "H18" -> "H22" [color="black", fontcolor="black", penwidth=1.8, label="F7: SSH", decorate=true, dir=back];
+  "ext-partner" -> "H05" [color="black", fontcolor="black", penwidth=1.8, label="F8: FTP", decorate=true];
+  "ext-employee" -> "H04" [color="black", fontcolor="black", penwidth=1.8, label="F9: HTTPS", decorate=true];
+  "H19" -> "H27" [color="black", fontcolor="black", penwidth=1.8, label="F10: HTTP", decorate=true];
+  // the replies of Level 0 (REPLIES, A-06): each goes back along its declared flow (dir=back); no label,
+  // since each runs beside its flow, whose label would collide with its own
+  "ext-customer" -> "H01" [dir=back, style=dashed, color="#777777", penwidth=1.4];
+  "H01" -> "H17" [dir=back, style=dashed, color="#777777", penwidth=1.4];
+  "H17" -> "H20" [dir=back, style=dashed, color="#777777", penwidth=1.4];
+  "H17" -> "H21" [dir=back, style=dashed, color="#777777", penwidth=1.4];
+  "ext-partner" -> "H05" [dir=back, style=dashed, color="#777777", penwidth=1.4];
+  "ext-employee" -> "H04" [dir=back, style=dashed, color="#777777", penwidth=1.4];
+}

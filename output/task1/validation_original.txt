@@ -1,0 +1,10 @@
+Warnings of the LOADER on assignment/network.json:
+WARNING - network.firewall_rules[17] (R18): allows port 22 towards zone db-zone, but no host there declares a service on it
+WARNING - network.firewall_rules[24] (R25): allows port 22 towards zone db-zone, but no host there declares a service on it
+WARNING - data flow F5: H18 -> H20 is permitted, but H20 declares no service on any permitted port
+WARNING - data flow F6: H18 -> H21 is permitted, but H21 declares no service on any permitted port
+WARNING - data flow F7: H18 -> H22 is permitted, but H22 declares no service on any permitted port
+WARNING - trust relation T3: H18 -> H21 is permitted, but H21 declares no service on any permitted port
+WARNING - trust relation T4: H16 -> H17 has no permitted connection (no firewall rule allows it)
+WARNING - trust relation T7: H13 -> H14 has no permitted connection (no firewall rule allows it)
+WARNING - trust relation T8: H13 -> H26 has no permitted connection (no firewall rule allows it)

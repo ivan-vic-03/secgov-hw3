@@ -1,0 +1,16 @@
+tactic,tactic_id,tactic_name,stride,techniques,instances,strict_chain_techniques,dmz,corp-lan,server-lan,dev-lan,db-zone,mgmt
+reconnaissance,TA0043,Reconnaissance,none,0,0,0,0,0,0,0,0,0
+resource-development,TA0042,Resource Development,none,0,0,0,0,0,0,0,0,0
+initial-access,TA0001,Initial Access,Elevation of privilege,2,4,0,2,0,0,0,0,0
+execution,TA0002,Execution,Tampering,2,7,2,1,1,1,1,0,0
+persistence,TA0003,Persistence,Tampering,3,5,1,2,1,1,0,0,0
+privilege-escalation,TA0004,Privilege Escalation,Elevation of privilege,2,8,2,0,2,1,1,1,0
+stealth,TA0005,Stealth,Repudiation,1,1,8,0,1,0,0,0,0
+defense-impairment,TA0112,Defense Impairment,Repudiation,0,0,2,0,0,0,0,0,0
+credential-access,TA0006,Credential Access,Spoofing,3,3,3,1,0,1,0,0,1
+discovery,TA0007,Discovery,Information disclosure,2,2,1,1,0,1,0,0,0
+lateral-movement,TA0008,Lateral Movement,Elevation of privilege,2,16,2,1,1,2,1,1,1
+collection,TA0009,Collection,Information disclosure,1,2,2,1,0,1,0,0,0
+command-and-control,TA0011,Command and Control,Tampering,1,1,0,1,0,0,0,0,0
+exfiltration,TA0010,Exfiltration,Information disclosure,0,0,0,0,0,0,0,0,0
+impact,TA0040,Impact,Denial of service,4,8,1,0,1,3,2,0,0

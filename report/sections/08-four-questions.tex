@@ -1,0 +1,303 @@
+\section{The four questions}
+\label{sec:questions}
+
+\subsection{What are we building?}
+\label{sec:q-building}
+
+ACME Retail Ltd sells online. Customers order through the web shop H01 (F1), which passes the orders to the
+application server H17 (F2); H17 keeps customer records in the customer database H20 and invoices in the finance
+database H21 (F3, F4). Partners exchange files with the FTP server H05 (F8), and employees connect through the
+VPN gateway H04 (F9). The backup server H18 copies the three databases (F5--F7), and the log server H19 sends
+metrics to the monitoring host H27 (F10). The file names two attackers, an external attacker on the internet
+(S1) and a phished insider on the HR workstation H10 (S2), and three attacker goals: to exfiltrate customer PII
+from H20 (G1), to take over the domain through its controller H13 (G2) and to read payroll and ledger on H21
+(G3). Our security goals SG1--SG8 protect these assets and five more, SG1--SG3 corresponding to G1, G3 and G2
+(Table~\ref{tab:task1-goals}).
+
+The model has \tOneHosts{} hosts (\tOneProcesses{} processes and \tOneStores{} data stores) in
+\tOneInternalZones{} internal zones, each a trust boundary, exposed to the internet through \tOneInternetHosts{}
+DMZ hosts and connected by \tOneRules{} firewall rules (Section~\ref{sec:task1}). It fixes what the later
+analyses may take as given: which connections exist (\tOneSvcPairs{} service-reachable pairs of nodes), where
+trust changes, which assets matter and which assumptions were made (A-01 to A-09), including the one change to
+the file, an SSH service on the three databases that the declared backups need.
+
+The model also shows where the file says less than the analysis needs. The \tOneFlows{} declared business flows
+account for only \tOneRulesWithFlow{} of the \tOneRules{} firewall rules, and the file does not say what the other
+\tOneRulesNoFlow{} serve; among them, rules let the DMZ reach the customer database and the domain controller
+directly. \tOneCVEtrusted{} of the \tOneCVEentries{} CVE entries sit in zones that the organisation calls trusted.
+The trust relations T4, T7 and T8 have no permitted connection from their holders, but their credentials can be
+used from other hosts (A-14).
+\subsection{What can go wrong?}
+\label{sec:q-wrong}
+
+Much of what faces the internet can be taken over. Of the \tTwoThreats{} threats of Section~\ref{sec:task2},
+any internet host can trigger \tTwoExposureSOne{}: the web shop H01, the mail gateway H03, the VPN gateway H04
+and the partner FTP server H05 each run a vulnerability that needs no credentials, the VPN gateway's giving away
+the employees' credentials (TH-003), and every service and flow that faces the internet can be flooded. Nothing
+in the file authenticates the customers, so anyone can place orders in their name (TH-001). Behind them, the trust boundaries that should hold an intruder back are
+crossed by rules that lead straight to the most critical systems: from the DMZ to the customer database (R10)
+and to the domain controller (R8), and from every corporate host to every server on five ports (R12). The
+phished insider of scenario S2 needs no exploit to reach the domain controller's Netlogon, the application
+server's Apache Struts and the jump host's password login.
+
+What can go wrong then concerns the three attacker goals of the file. The customer data (G1) are exposed on the
+customer database by four of its triggers, three of them on hosts that an internet attacker or the insider can
+attack directly (H01, H17, H26), and root on it rests on one local flaw, Dirty COW (TH-111). The domain (G2) can be taken over through Zerologon from the mail gateway H03
+in the DMZ and from every corporate host. The ledger and the payroll (G3) are open to whoever holds the backup
+agent's credentials (T3) on the backup server, which also keeps the backups of every database, the HR records
+included; and the jump host's SSH key opens the backup server to whoever guesses a password on the jump host, or
+takes over the domain controller, whose administrator's credentials work on the jump host (T8). These threats do
+chain: Task~4 finds \tFiveBasePaths{} attack paths to the three goals (Section~\ref{sec:task4}). The domain (G2) is
+the most exposed, one Zerologon step from the phished insider and two from the internet through the mail
+gateway, while the customer and finance databases are at least three steps away.
+
+The damage would also be hard to see and to prove. Outside the server zone no host can send its logs to
+the log server (A-12): in the DMZ, the corporate, development and management zones and on the databases, the
+only record of what is done stays on the host, and whoever takes over a host can erase it. Anywhere, whoever
+logs in with someone else's credentials acts in that account's name. In the server zone, whoever gains rights
+on a server controls what it sends to the log server from then on, and the log server itself runs Log4Shell
+(\mbox{CVE-2021-44228}), so the evidence of the server zone can be altered too.
+
+Separately, \tTwoFlowsUnencrypted{} of the \tOneFlows{} declared flows travel unencrypted: the order requests and
+the metrics in HTTP and the partners' files in FTP, and, as we assume for lack of any statement in the file
+(A-11), the customer records and the invoices. Over plain HTTP, the web shop and the log server can also be
+impersonated by whoever reaches the receiving service, since the file states no authentication of them (A-11).
+
+What cannot go wrong in this network, as the file describes it, matters as much. The printer's default
+password (MC1) and the two web applications of the development zone are out of reach of every permitted
+connection, the HR database has no weakness of its own, and HTTPS and SSH protect the other
+\tTwoFlowsEncrypted{} flows. This rests on A-11 for the flows, and on two assumptions of Task~1, that traffic
+is denied unless a rule allows it and that nothing is implicit inside a zone (A-01, A-02): with flat zones, more
+of these would be in reach. What to do about all this is the subject of Task~5.
+\subsection{What should we do about it?}
+\label{sec:q-do}
+
+Remediation should target the controls that sever multi-step attack paths rather than follow CVSS scores in
+isolation. Within the 30\% budget cap (EUR~\tFiveBudgetThirty{}), the exact plan of Section~\ref{sec:task5}
+(\tFiveExactThirtyMids{}, EUR~\tFiveExactThirtyCost{}) cuts attack-graph goal risk by \tFiveExactThirtyRedPct{}\%,
+from \tFiveBaseRisk{} to \tFiveExactThirtyRisk{}, and the attack paths from \tFiveBasePaths{} to
+\tFiveExactThirtyPaths{}: no path is left to root on the customer database (G1) or to the domain controller (G2),
+and none from the internet to the finance database (G3). Patching the highest CVSS scores first spends
+EUR~\tFiveCvssThirtyCost{} and leaves a risk of \tFiveCvssThirtyRisk{}: \tFiveCvssThirtyGOneSTwo{} on G1, because it
+never reaches the choke point on H20 (\mbox{CVE-2016-5195}), which CVSS ranks low, and \tFiveCvssThirtyGThreeSTwo{} on
+G3, which only M14, not a patch, halves.
+
+That plan leaves two things open. The phished insider keeps a chain to G3 (\texttt{H10} $\to$ \texttt{H26} $\to$
+\texttt{H18} $\to$ \texttt{H21}), which M14, EUR~\tFiveCostMFourteen{} of the plan, only slows. And below the goals,
+both attackers can still read the customer data with user privileges on H20, even with M17 added: the internet
+attacker through the web shop, the application server and T9 (risk \tFiveUserOldSOne{}), the insider through the
+application server and T9, or through the jump host and T2 (\tFiveUserOldSTwo{}), since the plan patches neither H01
+nor H17 and keeps T9 and T2. One step outside
+the catalogue changes this. Rule \tFiveStepRule{} lets every corporate host reach the management zone on SSH,
+although the jump host H26 there is the administrators' way in, and only their workstation \tFiveStepKeep{} needs
+it. Limited to \tFiveStepKeep{} (A-26), the rule loses \tFiveStepRemoved{} connections, and the insider loses H26,
+which carries the last chain to G3 and a route through T2 to the customer database. The file prices no such change,
+so we count what the catalogue's comparable one costs (\tFiveStepPricedAs{}, EUR~\tFiveStepCost{}). After the step,
+\tFiveStepExactThirtyMids{} alone bring the risk of every goal to zero (EUR~\tFiveStepExactThirtyTotal{} with the
+step), and M14 has no goal risk left to lower.
+
+We therefore recommend the plan that MITIGATE finds after this step, by the method of the 60\% STRIDE-extended plan
+(Table~\ref{tab:task5-plans}): within the 30\% cap, the step and \tFiveStepThirtyMids{}
+(EUR~\tFiveStepThirtyTotal{} in all), which leaves EUR~\tFiveStepThirtyLeft{} of the cap. The price of the step is
+our assumption: priced as \tFiveStepHighAs{} (EUR~\tFiveStepHighCost{}), the method would drop \tFiveStepHighDrops{}
+and eliminate \tFiveStepHighElim{} threats, still with no goal risk, and we would fund the patch of the customer
+database from the 60\% budget. No path reaches any goal, nor the customer data with user privileges (risk
+\tFiveUserStepSOne{} for both attackers). Of the nodes of the attack graph, the internet attacker reaches
+\tFiveStepReachSOne{}, and the insider \tFiveStepReachSTwo{}, through flaws that no catalogue control patches; and
+\tFiveStepThirtyElim{} of the \tFiveThreatsTotal{} threats of Task~2 are eliminated instead of
+\tFiveThreatsElim{}. The plan no longer rests on the estimate that CVE-2018-15473 grants user access
+(Section~\ref{sec:task4}): the insider cannot reach H26, whatever that flaw grants. With 60\% of the budget, the same
+method adds \tFiveStepSixtyAdds{} (EUR~\tFiveStepSixtyTotal{} in all) and eliminates \tFiveStepSixtyElim{} threats,
+all that the catalogue can.
+
+Of the \tFiveStepThirtyRem{} threats that remain, the treatment rule of Section~\ref{sec:task5}
+(\texttt{residual.csv}) transfers \tFiveTreatStepTransfer{}, the pure floods from the internet; avoids
+\tFiveTreatStepAvoid{} of the partner FTP service by carrying out M04 as the catalogue names it, retiring
+\texttt{vsftpd} on H05 and moving F8 to SFTP; accepts the \tFiveTreatStepAccept{} threats of low severity on the
+Windows~7 workstation H07, until M05 removes them; and reduces \tFiveTreatStepReduce{}. Three of these reductions
+use catalogue controls beyond the 30\% cap, which the 60\% budget covers: M05, for the Windows~7 workstations; M11,
+which segments the corporate zone from the server zone and so removes the impersonation of the web shop (TH-007);
+and M17, for the password login of the jump host, which the method leaves out because it eliminates no further
+threat (EUR~\tFiveCostMSeventeen{} more). The others lie outside the catalogue: (i)~the
+\tFiveUncataloguedCount{} flaws that no catalogue control patches, on \tFiveUncataloguedHosts{}, among them those
+that the insider can still reach, Samba on H14, GitLab on H16 and Log4Shell on the log server H19; (ii)~central
+audit logging
+beyond \texttt{server-lan} (A-12), for the Repudiation threats that rest on logs kept locally; (iii)~TLS on the
+internal flows F2, F3, F4 and F10, mutual on F2 and F10, and the customers authenticated on the web shop (accounts,
+or a confirmation of each order), for the senders that nothing authenticates (A-11); and (iv)~the static
+credentials that no catalogue control removes (T1, T2, T3, T5, T7 and T8) replaced by short-lived ones, and the
+\tOneRulesNoFlow{} firewall rules that carry no declared flow reviewed with the owners of each service
+(Section~\ref{sec:task1}). Table~\ref{tab:q-plan} orders these actions and gives each its owner, its deadline and the
+evidence that it is done; the file names no owner, so the roles and deadlines are ours (A-24). Once step~2 is done,
+the internet attacker reaches \tFiveStepTwoReachSOne{} of the nodes of the attack graph, and the insider
+\tFiveStepTwoReachSTwo{} beyond its own workstation H10.
+
+\begin{table}[htbp]
+  \centering\scriptsize
+  \caption{The plan in order: step~1 starts at once, its actions in parallel; step~2 is due within 30 days, step~3
+    within 90. Its catalogue actions of steps~1 and~2 and the limit on \tFiveStepRule{} (priced as
+    \tFiveStepPricedAs{}) are the 30\% plan after the step (EUR~\tFiveStepThirtyTotal{} of EUR~\tFiveBudgetThirty{});
+    M05, M11 and M17 come from the 60\% budget, its rest to the unpriced actions (their owners estimate them; an
+    excess is a request for more budget).
+    Deadlines follow exposure and effort: 7 days for what closes the most exposed goal, the insider's way to the jump
+    host, or a host that faces the internet and leads further; 30 days for the patches that need a maintenance window
+    or that the insider can still reach, and for the partner FTP server H05 (criticality 1, on no attack path);
+    90 days for the rest. The last four rows keep the model true to the network. Owners and deadlines are our
+    proposal (A-24).}
+  \label{tab:q-plan}
+  \begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}
+    >{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+    \toprule
+    Step & Action and scope & Owner & Deadline & Evidence of completion \\
+    \midrule
+    1 & \tFiveStepRule{} limited to the administrators' workstation \tFiveStepKeep{} (A-26) & Network team &
+      7 days & Rule changed; H26 reached by no corporate host but \tFiveStepKeep{}; no path to G3 \\
+    1 & M07, Zerologon patched on the domain controller H13 & Windows and directory administrators & 7 days &
+      H13 rescanned without \mbox{CVE-2020-1472}; Netlogon secure channel enforced \\
+    1 & M03, the VPN gateway H04 patched (\mbox{CVE-2019-11510}); every VPN credential reset, outside the catalogue
+      & Network team & 7 days & H04 rescanned; every VPN credential rotated \\
+    1 & M01 and M02, Apache on the web shop H01 and Exchange on the mail gateway H03 patched & Owners of the two
+      services & 7 days & Both hosts rescanned \\
+    2 & M09, MySQL and the kernel patched on the customer database H20 & Database administrators &
+      30 days, in a maintenance window & H20 rescanned; after step~2, Tasks~4 and~5 find no path to any goal \\
+    2 & M06 and M15, Struts on H17, Grafana on H27 and Confluence on H15 patched & Owners of the three services &
+      30 days & The three hosts rescanned \\
+    2 & M12, the cached domain-administrator credentials removed from H11, with T9 and T4 & Directory
+      administrators; owners of the application server and of GitLab & 30 days & T4, T6 and T9 no longer accepted \\
+    2 & M08, polkit and sudo patched on H09, H11, H21 and H25 & Server and desktop administrators & 30 days &
+      The four hosts rescanned \\
+    2 & The \tFiveUncataloguedCount{} flaws that no catalogue control patches, on \tFiveUncataloguedHosts{}, patched
+      (Samba, GitLab, Log4Shell and Dirty Pipe among them) & Desktop and server administrators, security operations
+      & 30 days & The hosts rescanned \\
+    2 & Avoid: \texttt{vsftpd} retired on H05 and F8 moved to SFTP, as M04 names it & Owner of the partner
+      service, network team & 30 days & Port 21 closed on H05; partner transfers over SFTP \\
+    2 & Accept: the low-severity threats of H07 in \texttt{residual.csv}, until M05 & CISO &
+      30 days, then every 6 months & Signed acceptance, reviewed \\
+    3 & Logs of every zone sent to H19 (A-12); TLS on F2, F3, F4 and F10, mutual on F2 and F10; the customers'
+      orders authenticated (A-11) & Security operations, application and database administrators, owner of the
+      web shop & 90 days & Logs received from every zone; flows inspected; no order accepted without an
+      authenticated customer \\
+    3 & T1, T2, T3, T5, T7 and T8 replaced by short-lived credentials; the \tOneRulesNoFlow{} rules without a
+      declared flow reviewed, from R10 and R8 & Infrastructure team; network team with the service owners &
+      90 days & Credentials rotated; each rule kept with its recorded need, or removed \\
+    3 & M05, M11 and M17, from the 60\% budget: H07 and H08 upgraded from Windows~7, \texttt{corp-lan} segmented
+      from \texttt{server-lan}, password login disabled on H26 with lockout & Desktop administrators, network team,
+      infrastructure team & 90 days & H07 and H08 rescanned; segmentation rules in place; password login refused on
+      H26 \\
+    3 & Transfer: DDoS scrubbing agreement and business-interruption insurance & CISO, with procurement &
+      90 days & Signed agreement and policy \\
+    \midrule
+    1 & The model compared with the firewall configuration and the host inventory & Network team & 30 days &
+      Signed reconciliation \\
+    2 & The techniques of the \tThreeRule{} CVEs that rule A-22 alone maps completed from their advisories &
+      Security architect & 30 days & Updated \texttt{mapping.csv} \\
+    3 & The highest-risk paths of each goal (Table~\ref{tab:task4-top}) tested in a penetration test &
+      External tester, for the CISO & 90 days & Test report \\
+    3 & The five scripts run again after every change to the network & Security operations & At each change &
+      Outputs filed with the change \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\subsection{Did we do a good job?}
+\label{sec:q-job}
+
+For this homework, the question asks whether our models work and whether the tests show it. We answer it at
+three levels: whether each model is consistent with its input, whether the results hold when our assumptions
+change, and whether the mitigations improve the model. We then say what none of these checks can show.
+
+\textbf{The models are consistent with their input.} Each script has tests that compare its model with the
+file and, where possible, with an independent derivation. The reachability matrix is compared, rule by rule,
+with a brute-force derivation (Section~\ref{sec:task1}). Every trigger of a threat in Task~2 names an element of the
+file, and every candidate without a threat has a recorded reason (Section~\ref{sec:task2}). The mapping of Task~3
+covers every weakness and every threat of Task~2 but three, and every gap in the chain is recorded with the hop where it stops
+(Section~\ref{sec:task3}); where the pinned catalogues are present, tests read them again with code of their own
+and derive the same chain of the statement, hop by hop, and the same techniques and tactics for every weakness. In Task~4, a shortest-path search finds the same highest-risk path as the complete
+enumeration for all six pairs of goal and scenario (Section~\ref{sec:task4}). The best plan of Task~5 is checked
+against an exhaustive search and against a new attack graph built on the mitigated model
+(Section~\ref{sec:task5}). The scripts give the same output for the same input, apart from the timings of Task~4, and every public catalogue is
+pinned to one version and its fingerprint (Appendix~\ref{sec:sources}). Each task was approved by another
+member before it was merged, and those reviews found real errors, fixed before the merge: in Task~3, for example,
+the text drew conclusions from weaknesses on hosts that nothing reaches, and the mapping gave no initial access on
+H01, the web shop that the internet reaches. Before delivery, independent reviews derived the outputs of Tasks~2
+to~5 again with separate scripts (Appendix~\ref{sec:sources}).
+
+\textbf{Most results hold when the assumptions change.} Every choice that the data do not settle is an
+assumption with its reason (A-01 to A-26), and the ones with the most influence were measured. With every zone
+treated as a flat network, which removes A-02, the highest risk of every goal stays the same
+(Table~\ref{tab:task4-sens}), and so it does over the paths that visit each host once
+(Section~\ref{sec:task4}). Requiring a permitted connection for the trust relations (A-14) removes
+\tFourTrustLossMin{}\% to \tFourTrustLossMax{}\% of the paths of each pair of goal and scenario, but changes no
+highest risk. One assumption decides a goal: without A-13, no step grants root on the customer database, and G1
+has no path (Section~\ref{sec:task4}). Without CVE-2021-43798, one of the two steps that only disclose information,
+\tFourDisclosureLeft{CVE-2021-43798} paths remain and no risk changes. Without the other, CVE-2018-15473, only the
+risks of G3 decrease, but the exact 30\% plan of Task~5 changes: \tFiveNoOpensshMids{} (EUR~\tFiveNoOpensshCost{})
+then close every path; the plan of Section~\ref{sec:q-do} does not depend on it. If the EDR of M14 slowed only the exploitation of vulnerabilities, the residual
+risk of that plan would be \tFiveMFourteenVulnOnlyRisk{} instead of \tFiveExactThirtyRisk{} (A-19).
+
+\textbf{The mitigations improve the model.} The improvement is measured on a new attack graph, not estimated:
+within 30\% of the budget, the total risk of the goals falls from \tFiveBaseRisk{} to \tFiveExactThirtyRisk{}
+(\tFiveExactThirtyRedPct\%), and the attack paths from \tFiveBasePaths{} to \tFiveExactThirtyPaths{}. Patching
+the highest CVSS scores first would leave a risk of \tFiveCvssThirtyRisk{}: the attack graph finds the flaws that
+matter, which the scores alone do not. With the plan of Section~\ref{sec:q-do}, no path of either attacker reaches
+a goal, nor the customer data with user privileges.
+
+\textbf{The security goals, assessed.} Table~\ref{tab:q-goals} sets each security goal of
+Section~\ref{sec:task1} against the results, with the plan of Table~\ref{tab:q-plan}. After its first two steps no
+path of either attacker reaches the asset of any goal, and SG3 is met; step~3 meets the other seven, by removing or
+transferring the threats that remain against their assets.
+
+\begin{table}[htbp]
+  \centering\footnotesize
+  \caption{Each security goal of Section~\ref{sec:task1} against the results of Tasks~2 to~5, with the plan of
+    Table~\ref{tab:q-plan}. Met: the step of the plan after which no threat of Task~2 against the asset of the goal
+    remains, but those that the plan transfers; for SG8, whose asset is no element of Task~2, the step after which
+    every rule has a recorded need.}
+  \label{tab:q-goals}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.4cm}@{}}
+    \toprule
+    Goal & What the results show, with the plan of Table~\ref{tab:q-plan} & Met \\
+    \midrule
+    SG1 & No path reaches the customer database after step~2, as root (G1) or as a user. Step~3 removes what
+      remains: T2 (TH-106, TH-107, TH-109), its local log (TH-108) and F3 in clear (TH-121, TH-122). & 3 \\
+    SG2 & No path reaches the finance database after step~1 (G3). Step~3 removes what remains: T3 (TH-112, TH-113,
+      TH-115), its local log (TH-114) and F4 in clear (TH-123, TH-124). & 3 \\
+    SG3 & No path reaches the domain controller (G2), and no threat on it remains once M07 and M12 are done. & 2 \\
+    SG4 & M01 removes the web shop's Apache flaw at step~1; step~3 authenticates the senders (TH-001, TH-007),
+      encrypts F2 (TH-119, TH-120) and transfers the flooding (TH-011, TH-118). & 3 \\
+    SG5 & H04 is patched (M03) and the VPN credentials reset at step~1, and M12 removes T4, T6 and T9 at step~2; the
+      other six trust relations (T1, T2, T3, T5, T7, T8) are replaced at step~3. & 3 \\
+    SG6 & No path reaches the backup or the log server after step~2, which patches Dirty Pipe on H18 and Log4Shell
+      on H19; step~3 replaces T1 and brings the logs of every zone to H19. & 3 \\
+    SG7 & The HR database has no weakness, and no path reaches its copy on the backup server H18 after step~1;
+      the threats on H18 end with the patch of step~2 and the replacement of T1 at step~3. & 3 \\
+    SG8 & The limit on \tFiveStepRule{} narrows one rule that lets every host of a zone reach another; R8, R10 and
+      R12 still reach the critical systems until the \tOneRulesNoFlow{} rules without a declared flow are reviewed
+      at step~3. & 3 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{What the checks cannot show.} They show that the models are consistent with the file we were given,
+not that it describes the company's real network (Section~\ref{sec:task1}), and the file does not say what
+\tOneRulesNoFlow{} of its \tOneRules{} firewall rules serve. The threat checks show that no candidate was forgotten, not
+that the list of threats is complete. The libraries alone do not reach a technique for most CVEs: the chain of
+the statement does so for only \tThreeChainATTACK{} of the \tThreeCVEs{}, and the rest rests on the CTID
+mappings and on our own rule (A-22). The nine trust relations, which 89.2\% of the attack paths of Task~4 use,
+reach ATT\&CK only through the threats of Task~2 and a pattern chosen by hand (CAPEC-560, A-25), whose one technique,
+Valid Accounts, counts them under neither Credential Access nor Lateral Movement (Section~\ref{sec:task3-threats}). The privileges that an exploit gives are estimated
+from its CVSS vector. This estimate gives access to two CVEs that only disclose information, CVE-2018-15473 and
+CVE-2021-43798, which Task~2 classifies as Information disclosure. The second appears on \tFiveCritVulnPct\% of
+the attack paths, but removing it changes the risk of no goal (Section~\ref{sec:task4}). The first matters more:
+it raises the risks of G3, and it is the only reason why the catalogue alone cannot close the insider's path to
+G3; if it gives no access, \tFiveNoOpensshMids{} close every path, and the plan of Section~\ref{sec:q-do} closes it
+whatever it grants. The risks can be compared with one another but are not probabilities: they rank
+paths and plans, and no incident data calibrate them (Section~\ref{sec:task4-risk}). Finally,
+\tFiveThreatsRemAll{} of the \tFiveThreatsTotal{} threats remain even if every mitigation of the catalogue is
+applied.
+
+Our answer is therefore yes for what we could check: the analysis can be repeated, each number can be traced to
+its data and its assumption, and each model was checked by a test and by a second person. To show the same of
+the real network, the last four rows of Table~\ref{tab:q-plan} give owners and deadlines to what remains: comparing
+the model with the company's firewall configuration and host inventory, completing from their advisories the
+techniques of the \tThreeRule{} CVEs that rule A-22 alone maps, testing the highest-risk paths in a penetration
+test, and running the analysis again after every change to the network.

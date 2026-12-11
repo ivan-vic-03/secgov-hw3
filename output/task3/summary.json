@@ -1,0 +1,333 @@
+{
+  "cve_hosts": 23,
+  "cve_instances": 24,
+  "distinct_cves": 22,
+  "distinct_techniques": 20,
+  "dropped": [],
+  "mapped_misconfigurations": {
+    "count": 2,
+    "of": 2,
+    "percent": 100.0
+  },
+  "mapped_to_attack_per_cve": {
+    "count": 22,
+    "of": 22,
+    "percent": 100.0
+  },
+  "mapped_to_attack_per_instance": {
+    "count": 24,
+    "of": 24,
+    "percent": 100.0
+  },
+  "misconfigurations": 2,
+  "outside_the_network": [
+    "H19 CVE-2021-44228 T1608.001: resource-development"
+  ],
+  "strict_chain_per_cve": {
+    "attack": {
+      "count": 6,
+      "of": 22,
+      "percent": 27.3
+    },
+    "capec": {
+      "count": 15,
+      "of": 22,
+      "percent": 68.2
+    },
+    "cwe": {
+      "count": 19,
+      "of": 22,
+      "percent": 86.4
+    }
+  },
+  "strict_chain_per_instance": {
+    "attack": {
+      "count": 6,
+      "of": 24,
+      "percent": 25.0
+    },
+    "capec": {
+      "count": 16,
+      "of": 24,
+      "percent": 66.7
+    },
+    "cwe": {
+      "count": 21,
+      "of": 24,
+      "percent": 87.5
+    }
+  },
+  "technique_source_per_cve": {
+    "ctid-cve": 1,
+    "ctid-kev": 11,
+    "ctid-kev;rule A-22": 1,
+    "rule A-22": 9
+  },
+  "threats": {
+    "distinct_techniques": 26,
+    "distinct_techniques_with_the_mapping": 28,
+    "no_technique": {
+      "TH-001": "CAPEC-194 Fake the Source of Data has no ATT&CK technique in CAPEC 3.9",
+      "TH-007": "CAPEC-194 Fake the Source of Data has no ATT&CK technique in CAPEC 3.9",
+      "TH-090": "CAPEC-194 Fake the Source of Data has no ATT&CK technique in CAPEC 3.9"
+    },
+    "only_through_pattern": 22,
+    "only_through_weakness": 60,
+    "patterns": {
+      "CAPEC-125": {
+        "name": "Flooding",
+        "status": "Stable",
+        "techniques": [
+          "T1498.001",
+          "T1499"
+        ],
+        "threats": 9
+      },
+      "CAPEC-194": {
+        "name": "Fake the Source of Data",
+        "status": "Stable",
+        "techniques": [],
+        "threats": 0
+      },
+      "CAPEC-268": {
+        "name": "Audit Log Manipulation",
+        "status": "Draft",
+        "techniques": [
+          "T1070",
+          "T1685.001",
+          "T1685.002",
+          "T1690"
+        ],
+        "threats": 23
+      },
+      "CAPEC-560": {
+        "name": "Use of Known Domain Credentials",
+        "status": "Stable",
+        "techniques": [
+          "T1078"
+        ],
+        "threats": 27
+      },
+      "CAPEC-94": {
+        "name": "Adversary in the Middle (AiTM)",
+        "status": "Stable",
+        "techniques": [
+          "T1557"
+        ],
+        "threats": 11
+      }
+    },
+    "per_category": {
+      "Denial of service": {
+        "count": 24,
+        "of": 24,
+        "percent": 100.0
+      },
+      "Elevation of privilege": {
+        "count": 19,
+        "of": 19,
+        "percent": 100.0
+      },
+      "Information disclosure": {
+        "count": 26,
+        "of": 26,
+        "percent": 100.0
+      },
+      "Repudiation": {
+        "count": 23,
+        "of": 23,
+        "percent": 100.0
+      },
+      "Spoofing": {
+        "count": 10,
+        "of": 13,
+        "percent": 76.9
+      },
+      "Tampering": {
+        "count": 25,
+        "of": 25,
+        "percent": 100.0
+      }
+    },
+    "per_tactic": {
+      "collection": {
+        "Denial of service": 2,
+        "Elevation of privilege": 2,
+        "Information disclosure": 7,
+        "Repudiation": 2,
+        "Spoofing": 1,
+        "Tampering": 7,
+        "all threats": 21
+      },
+      "command-and-control": {
+        "Denial of service": 1,
+        "Elevation of privilege": 1,
+        "Information disclosure": 1,
+        "Repudiation": 1,
+        "Spoofing": 0,
+        "Tampering": 1,
+        "all threats": 5
+      },
+      "credential-access": {
+        "Denial of service": 2,
+        "Elevation of privilege": 2,
+        "Information disclosure": 8,
+        "Repudiation": 4,
+        "Spoofing": 3,
+        "Tampering": 8,
+        "all threats": 27
+      },
+      "defense-impairment": {
+        "Denial of service": 0,
+        "Elevation of privilege": 0,
+        "Information disclosure": 0,
+        "Repudiation": 23,
+        "Spoofing": 0,
+        "Tampering": 0,
+        "all threats": 23
+      },
+      "discovery": {
+        "Denial of service": 2,
+        "Elevation of privilege": 2,
+        "Information disclosure": 2,
+        "Repudiation": 3,
+        "Spoofing": 1,
+        "Tampering": 2,
+        "all threats": 12
+      },
+      "execution": {
+        "Denial of service": 5,
+        "Elevation of privilege": 5,
+        "Information disclosure": 5,
+        "Repudiation": 7,
+        "Spoofing": 1,
+        "Tampering": 5,
+        "all threats": 28
+      },
+      "exfiltration": {
+        "Denial of service": 0,
+        "Elevation of privilege": 0,
+        "Information disclosure": 0,
+        "Repudiation": 0,
+        "Spoofing": 0,
+        "Tampering": 0,
+        "all threats": 0
+      },
+      "impact": {
+        "Denial of service": 13,
+        "Elevation of privilege": 4,
+        "Information disclosure": 4,
+        "Repudiation": 4,
+        "Spoofing": 0,
+        "Tampering": 4,
+        "all threats": 29
+      },
+      "initial-access": {
+        "Denial of service": 4,
+        "Elevation of privilege": 4,
+        "Information disclosure": 4,
+        "Repudiation": 7,
+        "Spoofing": 1,
+        "Tampering": 4,
+        "all threats": 24
+      },
+      "lateral-movement": {
+        "Denial of service": 11,
+        "Elevation of privilege": 10,
+        "Information disclosure": 13,
+        "Repudiation": 12,
+        "Spoofing": 1,
+        "Tampering": 11,
+        "all threats": 58
+      },
+      "persistence": {
+        "Denial of service": 3,
+        "Elevation of privilege": 3,
+        "Information disclosure": 11,
+        "Repudiation": 7,
+        "Spoofing": 9,
+        "Tampering": 11,
+        "all threats": 44
+      },
+      "privilege-escalation": {
+        "Denial of service": 7,
+        "Elevation of privilege": 7,
+        "Information disclosure": 11,
+        "Repudiation": 8,
+        "Spoofing": 8,
+        "Tampering": 11,
+        "all threats": 52
+      },
+      "reconnaissance": {
+        "Denial of service": 0,
+        "Elevation of privilege": 0,
+        "Information disclosure": 0,
+        "Repudiation": 0,
+        "Spoofing": 0,
+        "Tampering": 0,
+        "all threats": 0
+      },
+      "resource-development": {
+        "Denial of service": 0,
+        "Elevation of privilege": 0,
+        "Information disclosure": 0,
+        "Repudiation": 0,
+        "Spoofing": 0,
+        "Tampering": 0,
+        "all threats": 0
+      },
+      "stealth": {
+        "Denial of service": 0,
+        "Elevation of privilege": 0,
+        "Information disclosure": 8,
+        "Repudiation": 23,
+        "Spoofing": 8,
+        "Tampering": 8,
+        "all threats": 47
+      }
+    },
+    "rows": 470,
+    "threats": 130,
+    "through_both": 45,
+    "with_own_category_tag": {
+      "Denial of service": 13,
+      "Elevation of privilege": 19,
+      "Information disclosure": 9,
+      "Repudiation": 23,
+      "Spoofing": 10,
+      "Tampering": 7
+    },
+    "with_technique": {
+      "count": 127,
+      "of": 130,
+      "percent": 97.7
+    }
+  },
+  "unmapped_strict_chain": {
+    "CVE-2011-2523": "unmapped at ATT&CK: none of 5 CAPEC patterns maps to a current technique",
+    "CVE-2016-5195": "unmapped at ATT&CK: none of 2 CAPEC patterns maps to a current technique",
+    "CVE-2017-0144": "unmapped at CWE: NVD gives NVD-CWE-noinfo",
+    "CVE-2017-5638": "unmapped at CAPEC: no CAPEC lists CWE-755",
+    "CVE-2018-15473": "unmapped at ATT&CK: none of 2 CAPEC patterns maps to a current technique",
+    "CVE-2019-0708": "unmapped at CAPEC: no CAPEC lists CWE-416",
+    "CVE-2019-11510": "unmapped at ATT&CK: none of 5 CAPEC patterns maps to a current technique",
+    "CVE-2020-1472": "unmapped at CWE: NVD gives NVD-CWE-noinfo",
+    "CVE-2021-26855": "unmapped at ATT&CK: none of 1 CAPEC patterns maps to a current technique",
+    "CVE-2021-3156": "unmapped at CAPEC: no CAPEC lists CWE-193",
+    "CVE-2021-34527": "unmapped at CWE: NVD gives NVD-CWE-noinfo",
+    "CVE-2021-4034": "unmapped at ATT&CK: none of 1 CAPEC patterns maps to a current technique",
+    "CVE-2021-41773": "unmapped at ATT&CK: none of 5 CAPEC patterns maps to a current technique",
+    "CVE-2021-43798": "unmapped at ATT&CK: none of 5 CAPEC patterns maps to a current technique",
+    "CVE-2022-0847": "unmapped at ATT&CK: none of 2 CAPEC patterns maps to a current technique",
+    "CVE-2022-26134": "unmapped at CAPEC: no CAPEC lists CWE-917"
+  },
+  "versions": {
+    "attack": "20.1",
+    "capec": "3.9",
+    "ctid_cve": "commit 191e870",
+    "ctid_kev": "kev-07.28.2025, attack-16.1 (16.1)",
+    "cwe": "5.0",
+    "network": "data/network.json",
+    "nvd": "data/nvd.json and data/cvss.csv"
+  }
+}

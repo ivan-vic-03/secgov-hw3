@@ -1,0 +1,8037 @@
+{
+  "attacker_scenarios": [
+    {
+      "entry_zone": "internet",
+      "id": "S1",
+      "initial_privilege": "none",
+      "name": "External attacker"
+    },
+    {
+      "entry_host": "H10",
+      "id": "S2",
+      "initial_privilege": "user",
+      "name": "Phished insider (HR workstation)"
+    }
+  ],
+  "data_flows": [
+    {
+      "backing_rules": "R1",
+      "boundaries": "TB-internet -> TB-dmz",
+      "crosses_boundary": "yes",
+      "data": "orders",
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "flow": "F1",
+      "protocol": "HTTPS",
+      "src": "ext-customer",
+      "src_zone": "internet",
+      "trust_change": "untrusted -> untrusted"
+    },
+    {
+      "backing_rules": "R7",
+      "boundaries": "TB-dmz -> TB-server-lan",
+      "crosses_boundary": "yes",
+      "data": "order-requests",
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "flow": "F2",
+      "protocol": "HTTP",
+      "src": "H01",
+      "src_zone": "dmz",
+      "trust_change": "untrusted -> trusted"
+    },
+    {
+      "backing_rules": "R16",
+      "boundaries": "TB-server-lan -> TB-db-zone",
+      "crosses_boundary": "yes",
+      "data": "customer-records",
+      "dst": "H20",
+      "dst_zone": "db-zone",
+      "flow": "F3",
+      "protocol": "MySQL",
+      "src": "H17",
+      "src_zone": "server-lan",
+      "trust_change": "trusted -> trusted"
+    },
+    {
+      "backing_rules": "R17",
+      "boundaries": "TB-server-lan -> TB-db-zone",
+      "crosses_boundary": "yes",
+      "data": "invoices",
+      "dst": "H21",
+      "dst_zone": "db-zone",
+      "flow": "F4",
+      "protocol": "PostgreSQL",
+      "src": "H17",
+      "src_zone": "server-lan",
+      "trust_change": "trusted -> trusted"
+    },
+    {
+      "backing_rules": "R18",
+      "boundaries": "TB-server-lan -> TB-db-zone",
+      "crosses_boundary": "yes",
+      "data": "db-backup",
+      "dst": "H20",
+      "dst_zone": "db-zone",
+      "flow": "F5",
+      "protocol": "SSH",
+      "src": "H18",
+      "src_zone": "server-lan",
+      "trust_change": "trusted -> trusted"
+    },
+    {
+      "backing_rules": "R18",
+      "boundaries": "TB-server-lan -> TB-db-zone",
+      "crosses_boundary": "yes",
+      "data": "db-backup",
+      "dst": "H21",
+      "dst_zone": "db-zone",
+      "flow": "F6",
+      "protocol": "SSH",
+      "src": "H18",
+      "src_zone": "server-lan",
+      "trust_change": "trusted -> trusted"
+    },
+    {
+      "backing_rules": "R18",
+      "boundaries": "TB-server-lan -> TB-db-zone",
+      "crosses_boundary": "yes",
+      "data": "db-backup",
+      "dst": "H22",
+      "dst_zone": "db-zone",
+      "flow": "F7",
+      "protocol": "SSH",
+      "src": "H18",
+      "src_zone": "server-lan",
+      "trust_change": "trusted -> trusted"
+    },
+    {
+      "backing_rules": "R5",
+      "boundaries": "TB-internet -> TB-dmz",
+      "crosses_boundary": "yes",
+      "data": "partner-files",
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "flow": "F8",
+      "protocol": "FTP",
+      "src": "ext-partner",
+      "src_zone": "internet",
+      "trust_change": "untrusted -> untrusted"
+    },
+    {
+      "backing_rules": "R3",
+      "boundaries": "TB-internet -> TB-dmz",
+      "crosses_boundary": "yes",
+      "data": "vpn-session",
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "flow": "F9",
+      "protocol": "HTTPS",
+      "src": "ext-employee",
+      "src_zone": "internet",
+      "trust_change": "untrusted -> untrusted"
+    },
+    {
+      "backing_rules": "R20",
+      "boundaries": "TB-server-lan -> TB-mgmt",
+      "crosses_boundary": "yes",
+      "data": "metrics",
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "flow": "F10",
+      "protocol": "HTTP",
+      "src": "H19",
+      "src_zone": "server-lan",
+      "trust_change": "trusted -> trusted"
+    }
+  ],
+  "external_entities": [
+    {
+      "boundary": "TB-internet",
+      "dfd_type": "external entity",
+      "id": "ext-customer",
+      "zone": "internet"
+    },
+    {
+      "boundary": "TB-internet",
+      "dfd_type": "external entity",
+      "id": "ext-partner",
+      "zone": "internet"
+    },
+    {
+      "boundary": "TB-internet",
+      "dfd_type": "external entity",
+      "id": "ext-employee",
+      "zone": "internet"
+    }
+  ],
+  "firewall_rules": [
+    {
+      "action": "allow",
+      "dst_host": "H01",
+      "dst_zone": "dmz",
+      "id": "R1",
+      "index": 1,
+      "ports": [
+        80,
+        443
+      ],
+      "src_host": "*",
+      "src_zone": "internet"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H03",
+      "dst_zone": "dmz",
+      "id": "R2",
+      "index": 2,
+      "ports": [
+        25,
+        443
+      ],
+      "src_host": "*",
+      "src_zone": "internet"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H04",
+      "dst_zone": "dmz",
+      "id": "R3",
+      "index": 3,
+      "ports": [
+        443
+      ],
+      "src_host": "*",
+      "src_zone": "internet"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H02",
+      "dst_zone": "dmz",
+      "id": "R4",
+      "index": 4,
+      "ports": [
+        53
+      ],
+      "src_host": "*",
+      "src_zone": "internet"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H05",
+      "dst_zone": "dmz",
+      "id": "R5",
+      "index": 5,
+      "ports": [
+        21
+      ],
+      "src_host": "*",
+      "src_zone": "internet"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H06",
+      "dst_zone": "dmz",
+      "id": "R6",
+      "index": 6,
+      "ports": [
+        80
+      ],
+      "src_host": "*",
+      "src_zone": "internet"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H17",
+      "dst_zone": "server-lan",
+      "id": "R7",
+      "index": 7,
+      "ports": [
+        8080
+      ],
+      "src_host": "H01",
+      "src_zone": "dmz"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H13",
+      "dst_zone": "server-lan",
+      "id": "R8",
+      "index": 8,
+      "ports": [
+        389,
+        445
+      ],
+      "src_host": "H03",
+      "src_zone": "dmz"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H15",
+      "dst_zone": "server-lan",
+      "id": "R9",
+      "index": 9,
+      "ports": [
+        8090
+      ],
+      "src_host": "H06",
+      "src_zone": "dmz"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H20",
+      "dst_zone": "db-zone",
+      "id": "R10",
+      "index": 10,
+      "ports": [
+        3306
+      ],
+      "src_host": "H01",
+      "src_zone": "dmz"
+    },
+    {
+      "action": "allow",
+      "dst_host": "*",
+      "dst_zone": "corp-lan",
+      "id": "R11",
+      "index": 11,
+      "ports": [
+        445,
+        3389,
+        22
+      ],
+      "src_host": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "action": "allow",
+      "dst_host": "*",
+      "dst_zone": "server-lan",
+      "id": "R12",
+      "index": 12,
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_host": "*",
+      "src_zone": "corp-lan"
+    },
+    {
+      "action": "allow",
+      "dst_host": "*",
+      "dst_zone": "dmz",
+      "id": "R13",
+      "index": 13,
+      "ports": [
+        80,
+        443
+      ],
+      "src_host": "*",
+      "src_zone": "corp-lan"
+    },
+    {
+      "action": "allow",
+      "dst_host": "*",
+      "dst_zone": "internet",
+      "id": "R14",
+      "index": 14,
+      "ports": [
+        80,
+        443
+      ],
+      "src_host": "*",
+      "src_zone": "corp-lan"
+    },
+    {
+      "action": "allow",
+      "dst_host": "*",
+      "dst_zone": "mgmt",
+      "id": "R15",
+      "index": 15,
+      "ports": [
+        22
+      ],
+      "src_host": "*",
+      "src_zone": "corp-lan"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H20",
+      "dst_zone": "db-zone",
+      "id": "R16",
+      "index": 16,
+      "ports": [
+        3306
+      ],
+      "src_host": "H17",
+      "src_zone": "server-lan"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H21",
+      "dst_zone": "db-zone",
+      "id": "R17",
+      "index": 17,
+      "ports": [
+        5432
+      ],
+      "src_host": "H17",
+      "src_zone": "server-lan"
+    },
+    {
+      "action": "allow",
+      "dst_host": "*",
+      "dst_zone": "db-zone",
+      "id": "R18",
+      "index": 18,
+      "ports": [
+        22
+      ],
+      "src_host": "H18",
+      "src_zone": "server-lan"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H19",
+      "dst_zone": "server-lan",
+      "id": "R19",
+      "index": 19,
+      "ports": [
+        5044
+      ],
+      "src_host": "*",
+      "src_zone": "server-lan"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H27",
+      "dst_zone": "mgmt",
+      "id": "R20",
+      "index": 20,
+      "ports": [
+        3000
+      ],
+      "src_host": "*",
+      "src_zone": "server-lan"
+    },
+    {
+      "action": "allow",
+      "dst_host": "H16",
+      "dst_zone": "server-lan",
+      "id": "R21",
+      "index": 21,
+      "ports": [
+        443,
+        22
+      ],
+      "src_host": "*",
+      "src_zone": "dev-lan"
+    },
+    {
+      "action": "allow",
+      "dst_host": "*",
+      "dst_zone": "dmz",
+      "id": "R22",
+      "index": 22,
+      "ports": [
+        80
+      ],
+      "src_host": "*",
+      "src_zone": "dev-lan"
+    },
+    {
+      "action": "allow",
+      "dst_host": "*",
+      "dst_zone": "internet",
+      "id": "R23",
+      "index": 23,
+      "ports": [
+        80,
+        443
+      ],
+      "src_host": "*",
+      "src_zone": "dev-lan"
+    },
+    {
+      "action": "allow",
+      "dst_host": "*",
+      "dst_zone": "server-lan",
+      "id": "R24",
+      "index": 24,
+      "ports": [
+        22,
+        443
+      ],
+      "src_host": "*",
+      "src_zone": "mgmt"
+    },
+    {
+      "action": "allow",
+      "dst_host": "*",
+      "dst_zone": "db-zone",
+      "id": "R25",
+      "index": 25,
+      "ports": [
+        22,
+        5432,
+        3306
+      ],
+      "src_host": "*",
+      "src_zone": "mgmt"
+    },
+    {
+      "action": "allow",
+      "dst_host": "*",
+      "dst_zone": "corp-lan",
+      "id": "R26",
+      "index": 26,
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "src_host": "*",
+      "src_zone": "mgmt"
+    },
+    {
+      "action": "allow",
+      "dst_host": "*",
+      "dst_zone": "dev-lan",
+      "id": "R27",
+      "index": 27,
+      "ports": [
+        22
+      ],
+      "src_host": "*",
+      "src_zone": "mgmt"
+    },
+    {
+      "action": "allow",
+      "dst_host": "*",
+      "dst_zone": "corp-lan",
+      "id": "R28",
+      "index": 28,
+      "ports": [
+        3389
+      ],
+      "src_host": "H13",
+      "src_zone": "server-lan"
+    }
+  ],
+  "goals": [
+    {
+      "description": "Exfiltrate customer PII",
+      "host": "H20",
+      "id": "G1",
+      "privilege": "root",
+      "property": "confidentiality"
+    },
+    {
+      "description": "Take over the domain",
+      "host": "H13",
+      "id": "G2",
+      "privilege": "root",
+      "property": "integrity"
+    },
+    {
+      "description": "Read payroll and ledger",
+      "host": "H21",
+      "id": "G3",
+      "privilege": "user",
+      "property": "confidentiality"
+    }
+  ],
+  "hosts": [
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "www-data"
+        }
+      ],
+      "boundary": "TB-dmz",
+      "criticality": 4,
+      "data_assets": [
+        "catalogue",
+        "orders-cache"
+      ],
+      "declared_trusted": false,
+      "dfd_type": "process",
+      "id": "H01",
+      "misconfigurations": [],
+      "name": "web-shop",
+      "os": "Ubuntu 20.04",
+      "role": "Public e-commerce front end",
+      "services": [
+        {
+          "assumption": "",
+          "name": "http",
+          "port": 80,
+          "product": "Apache httpd",
+          "version": "2.4.49"
+        },
+        {
+          "assumption": "",
+          "name": "https",
+          "port": 443,
+          "product": "Apache httpd",
+          "version": "2.4.49"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-41773",
+          "service": "https"
+        }
+      ],
+      "zone": "dmz"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "bind"
+        }
+      ],
+      "boundary": "TB-dmz",
+      "criticality": 2,
+      "data_assets": [
+        "zone-files"
+      ],
+      "declared_trusted": false,
+      "dfd_type": "process",
+      "id": "H02",
+      "misconfigurations": [],
+      "name": "dns",
+      "os": "Debian 11",
+      "role": "Public DNS",
+      "services": [
+        {
+          "assumption": "",
+          "name": "dns",
+          "port": 53,
+          "product": "BIND",
+          "version": "9.16.1"
+        }
+      ],
+      "vulnerabilities": [],
+      "zone": "dmz"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "root",
+          "user": "SYSTEM"
+        }
+      ],
+      "boundary": "TB-dmz",
+      "criticality": 3,
+      "data_assets": [
+        "mailboxes"
+      ],
+      "declared_trusted": false,
+      "dfd_type": "process",
+      "id": "H03",
+      "misconfigurations": [],
+      "name": "mail-gw",
+      "os": "Windows Server 2016",
+      "role": "Mail gateway",
+      "services": [
+        {
+          "assumption": "",
+          "name": "smtp",
+          "port": 25,
+          "product": "Microsoft Exchange Server",
+          "version": "2016 CU18"
+        },
+        {
+          "assumption": "",
+          "name": "https",
+          "port": 443,
+          "product": "Microsoft Exchange Server",
+          "version": "2016 CU18"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-26855",
+          "service": "https"
+        }
+      ],
+      "zone": "dmz"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "root",
+          "user": "admin"
+        }
+      ],
+      "boundary": "TB-dmz",
+      "criticality": 4,
+      "data_assets": [
+        "vpn-credentials"
+      ],
+      "declared_trusted": false,
+      "dfd_type": "process",
+      "id": "H04",
+      "misconfigurations": [],
+      "name": "vpn-gw",
+      "os": "Pulse Secure appliance",
+      "role": "Remote-access VPN",
+      "services": [
+        {
+          "assumption": "",
+          "name": "https",
+          "port": 443,
+          "product": "Pulse Connect Secure",
+          "version": "9.0R3"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2019-11510",
+          "service": "https"
+        }
+      ],
+      "zone": "dmz"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "ftp"
+        }
+      ],
+      "boundary": "TB-dmz",
+      "criticality": 1,
+      "data_assets": [
+        "partner-files"
+      ],
+      "declared_trusted": false,
+      "dfd_type": "process",
+      "id": "H05",
+      "misconfigurations": [],
+      "name": "ftp-partners",
+      "os": "Ubuntu 18.04",
+      "role": "Partner file exchange",
+      "services": [
+        {
+          "assumption": "",
+          "name": "ftp",
+          "port": 21,
+          "product": "vsftpd",
+          "version": "2.3.4"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2011-2523",
+          "service": "ftp"
+        }
+      ],
+      "zone": "dmz"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "www"
+        }
+      ],
+      "boundary": "TB-dmz",
+      "criticality": 2,
+      "data_assets": [],
+      "declared_trusted": false,
+      "dfd_type": "process",
+      "id": "H06",
+      "misconfigurations": [],
+      "name": "reverse-proxy",
+      "os": "Debian 11",
+      "role": "Reverse proxy for intranet apps",
+      "services": [
+        {
+          "assumption": "",
+          "name": "http",
+          "port": 80,
+          "product": "nginx",
+          "version": "1.22.1"
+        }
+      ],
+      "vulnerabilities": [],
+      "zone": "dmz"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "user"
+        }
+      ],
+      "boundary": "TB-corp-lan",
+      "criticality": 1,
+      "data_assets": [
+        "user-files"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H07",
+      "misconfigurations": [],
+      "name": "ws-reception",
+      "os": "Windows 7",
+      "role": "Corporate endpoint",
+      "services": [
+        {
+          "assumption": "",
+          "name": "smb",
+          "port": 445,
+          "product": "SMBv1",
+          "version": "1.0"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2017-0144",
+          "service": "smb"
+        }
+      ],
+      "zone": "corp-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "user"
+        }
+      ],
+      "boundary": "TB-corp-lan",
+      "criticality": 3,
+      "data_assets": [
+        "user-files"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H08",
+      "misconfigurations": [],
+      "name": "ws-finance",
+      "os": "Windows 7",
+      "role": "Corporate endpoint",
+      "services": [
+        {
+          "assumption": "",
+          "name": "rdp",
+          "port": 3389,
+          "product": "Microsoft RDP",
+          "version": "6.1"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2019-0708",
+          "service": "rdp"
+        }
+      ],
+      "zone": "corp-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "user"
+        }
+      ],
+      "boundary": "TB-corp-lan",
+      "criticality": 1,
+      "data_assets": [
+        "user-files"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H09",
+      "misconfigurations": [],
+      "name": "ws-engineer",
+      "os": "Ubuntu 20.04",
+      "role": "Corporate endpoint",
+      "services": [
+        {
+          "assumption": "",
+          "name": "polkit",
+          "port": 0,
+          "product": "polkit",
+          "version": "0.105"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-4034",
+          "service": "polkit"
+        }
+      ],
+      "zone": "corp-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "user"
+        }
+      ],
+      "boundary": "TB-corp-lan",
+      "criticality": 3,
+      "data_assets": [
+        "user-files"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H10",
+      "misconfigurations": [],
+      "name": "ws-hr",
+      "os": "Windows 10 1909",
+      "role": "Corporate endpoint",
+      "services": [
+        {
+          "assumption": "",
+          "name": "spooler",
+          "port": 445,
+          "product": "Print Spooler",
+          "version": "10.0.18363"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-34527",
+          "service": "spooler"
+        }
+      ],
+      "zone": "corp-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "sysadmin"
+        }
+      ],
+      "boundary": "TB-corp-lan",
+      "criticality": 4,
+      "data_assets": [
+        "user-files",
+        "domain-admin-credentials-cached"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H11",
+      "misconfigurations": [],
+      "name": "ws-admin",
+      "os": "Ubuntu 20.04",
+      "role": "Corporate endpoint",
+      "services": [
+        {
+          "assumption": "",
+          "name": "sudo",
+          "port": 0,
+          "product": "sudo",
+          "version": "1.8.31"
+        },
+        {
+          "assumption": "",
+          "name": "ssh",
+          "port": 22,
+          "product": "OpenSSH",
+          "version": "8.2p1"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-3156",
+          "service": "sudo"
+        }
+      ],
+      "zone": "corp-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "user"
+        }
+      ],
+      "boundary": "TB-corp-lan",
+      "criticality": 1,
+      "data_assets": [
+        "user-files"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H12",
+      "misconfigurations": [
+        {
+          "description": "Default administrator credentials on web UI",
+          "grants": "user",
+          "id": "MC1",
+          "service": "http"
+        }
+      ],
+      "name": "printer-floor2",
+      "os": "Embedded",
+      "role": "Corporate endpoint",
+      "services": [
+        {
+          "assumption": "",
+          "name": "http",
+          "port": 80,
+          "product": "Embedded web UI",
+          "version": "1.0"
+        }
+      ],
+      "vulnerabilities": [],
+      "zone": "corp-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "root",
+          "user": "Administrator"
+        }
+      ],
+      "boundary": "TB-server-lan",
+      "criticality": 5,
+      "data_assets": [
+        "ad-database",
+        "password-hashes"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H13",
+      "misconfigurations": [],
+      "name": "dc01",
+      "os": "Windows Server 2016",
+      "role": "Domain controller",
+      "services": [
+        {
+          "assumption": "",
+          "name": "ldap",
+          "port": 389,
+          "product": "Active Directory",
+          "version": "2016"
+        },
+        {
+          "assumption": "",
+          "name": "smb",
+          "port": 445,
+          "product": "Active Directory",
+          "version": "2016"
+        },
+        {
+          "assumption": "",
+          "name": "netlogon",
+          "port": 445,
+          "product": "Netlogon",
+          "version": "2016"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2020-1472",
+          "service": "netlogon"
+        }
+      ],
+      "zone": "server-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "smbuser"
+        }
+      ],
+      "boundary": "TB-server-lan",
+      "criticality": 3,
+      "data_assets": [
+        "shared-documents"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H14",
+      "misconfigurations": [],
+      "name": "fileserver",
+      "os": "Ubuntu 16.04",
+      "role": "File server",
+      "services": [
+        {
+          "assumption": "",
+          "name": "smb",
+          "port": 445,
+          "product": "Samba",
+          "version": "4.5.9"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2017-7494",
+          "service": "smb"
+        }
+      ],
+      "zone": "server-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "confluence"
+        }
+      ],
+      "boundary": "TB-server-lan",
+      "criticality": 2,
+      "data_assets": [
+        "internal-docs"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H15",
+      "misconfigurations": [],
+      "name": "wiki",
+      "os": "Ubuntu 20.04",
+      "role": "Intranet wiki",
+      "services": [
+        {
+          "assumption": "",
+          "name": "http",
+          "port": 8090,
+          "product": "Atlassian Confluence",
+          "version": "7.18.0"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2022-26134",
+          "service": "http"
+        }
+      ],
+      "zone": "server-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "git"
+        }
+      ],
+      "boundary": "TB-server-lan",
+      "criticality": 4,
+      "data_assets": [
+        "source-code",
+        "deploy-keys"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H16",
+      "misconfigurations": [],
+      "name": "gitlab",
+      "os": "Ubuntu 20.04",
+      "role": "Source code and CI",
+      "services": [
+        {
+          "assumption": "",
+          "name": "https",
+          "port": 443,
+          "product": "GitLab CE",
+          "version": "13.9.3"
+        },
+        {
+          "assumption": "",
+          "name": "ssh",
+          "port": 22,
+          "product": "OpenSSH",
+          "version": "8.2p1"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-22205",
+          "service": "https"
+        }
+      ],
+      "zone": "server-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "tomcat"
+        }
+      ],
+      "boundary": "TB-server-lan",
+      "criticality": 4,
+      "data_assets": [
+        "session-data",
+        "db-credentials"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H17",
+      "misconfigurations": [],
+      "name": "app-server",
+      "os": "Ubuntu 18.04",
+      "role": "Business application backend",
+      "services": [
+        {
+          "assumption": "",
+          "name": "http",
+          "port": 8080,
+          "product": "Apache Struts",
+          "version": "2.3.31"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2017-5638",
+          "service": "http"
+        }
+      ],
+      "zone": "server-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "backup"
+        }
+      ],
+      "boundary": "TB-server-lan",
+      "criticality": 4,
+      "data_assets": [
+        "db-backups"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H18",
+      "misconfigurations": [],
+      "name": "backup",
+      "os": "Ubuntu 20.04 (kernel 5.10.0)",
+      "role": "Backup server",
+      "services": [
+        {
+          "assumption": "",
+          "name": "ssh",
+          "port": 22,
+          "product": "OpenSSH",
+          "version": "8.2p1"
+        },
+        {
+          "assumption": "",
+          "name": "kernel",
+          "port": 0,
+          "product": "Linux kernel",
+          "version": "5.10.0"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2022-0847",
+          "service": "kernel"
+        }
+      ],
+      "zone": "server-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "logstash"
+        }
+      ],
+      "boundary": "TB-server-lan",
+      "criticality": 3,
+      "data_assets": [
+        "audit-logs"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H19",
+      "misconfigurations": [],
+      "name": "log-server",
+      "os": "Ubuntu 20.04",
+      "role": "Central logging",
+      "services": [
+        {
+          "assumption": "",
+          "name": "logstash",
+          "port": 5044,
+          "product": "Apache Log4j2 (Logstash)",
+          "version": "2.14.1"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-44228",
+          "service": "logstash"
+        }
+      ],
+      "zone": "server-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "mysql"
+        }
+      ],
+      "boundary": "TB-db-zone",
+      "criticality": 5,
+      "data_assets": [
+        "customer-pii",
+        "payment-tokens"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "data store",
+      "id": "H20",
+      "misconfigurations": [],
+      "name": "db-customers",
+      "os": "Ubuntu 14.04 (kernel 3.13)",
+      "role": "Customer database",
+      "services": [
+        {
+          "assumption": "",
+          "name": "mysql",
+          "port": 3306,
+          "product": "MySQL",
+          "version": "5.5.22"
+        },
+        {
+          "assumption": "",
+          "name": "kernel",
+          "port": 0,
+          "product": "Linux kernel",
+          "version": "3.13"
+        },
+        {
+          "assumption": "A-09",
+          "name": "ssh",
+          "port": 22,
+          "product": "unknown",
+          "version": "unknown"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2012-2122",
+          "service": "mysql"
+        },
+        {
+          "cve": "CVE-2016-5195",
+          "service": "kernel"
+        }
+      ],
+      "zone": "db-zone"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "postgres"
+        }
+      ],
+      "boundary": "TB-db-zone",
+      "criticality": 5,
+      "data_assets": [
+        "ledger",
+        "payroll"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "data store",
+      "id": "H21",
+      "misconfigurations": [],
+      "name": "db-finance",
+      "os": "Ubuntu 20.04",
+      "role": "Finance database",
+      "services": [
+        {
+          "assumption": "",
+          "name": "postgres",
+          "port": 5432,
+          "product": "PostgreSQL",
+          "version": "12.9"
+        },
+        {
+          "assumption": "",
+          "name": "polkit",
+          "port": 0,
+          "product": "polkit",
+          "version": "0.105"
+        },
+        {
+          "assumption": "A-09",
+          "name": "ssh",
+          "port": 22,
+          "product": "unknown",
+          "version": "unknown"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-4034",
+          "service": "polkit"
+        }
+      ],
+      "zone": "db-zone"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "postgres"
+        }
+      ],
+      "boundary": "TB-db-zone",
+      "criticality": 3,
+      "data_assets": [
+        "hr-records"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "data store",
+      "id": "H22",
+      "misconfigurations": [],
+      "name": "db-hr",
+      "os": "Debian 12",
+      "role": "HR database (fully patched)",
+      "services": [
+        {
+          "assumption": "",
+          "name": "postgres",
+          "port": 5432,
+          "product": "PostgreSQL",
+          "version": "15.4"
+        },
+        {
+          "assumption": "A-09",
+          "name": "ssh",
+          "port": 22,
+          "product": "unknown",
+          "version": "unknown"
+        }
+      ],
+      "vulnerabilities": [],
+      "zone": "db-zone"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "dev1"
+        }
+      ],
+      "boundary": "TB-dev-lan",
+      "criticality": 2,
+      "data_assets": [
+        "source-checkouts"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H23",
+      "misconfigurations": [],
+      "name": "dev-ws1",
+      "os": "Ubuntu 22.04",
+      "role": "Developer workstation",
+      "services": [
+        {
+          "assumption": "",
+          "name": "http",
+          "port": 8080,
+          "product": "Spring Framework on Tomcat",
+          "version": "5.3.17"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2022-22965",
+          "service": "http"
+        }
+      ],
+      "zone": "dev-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "www-data"
+        }
+      ],
+      "boundary": "TB-dev-lan",
+      "criticality": 2,
+      "data_assets": [
+        "test-data"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H24",
+      "misconfigurations": [],
+      "name": "test-cms",
+      "os": "Ubuntu 18.04",
+      "role": "Test CMS",
+      "services": [
+        {
+          "assumption": "",
+          "name": "http",
+          "port": 80,
+          "product": "Drupal",
+          "version": "8.4.5"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2018-7600",
+          "service": "http"
+        }
+      ],
+      "zone": "dev-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "runner"
+        }
+      ],
+      "boundary": "TB-dev-lan",
+      "criticality": 3,
+      "data_assets": [
+        "deploy-keys"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H25",
+      "misconfigurations": [],
+      "name": "ci-runner",
+      "os": "Ubuntu 20.04",
+      "role": "CI runner",
+      "services": [
+        {
+          "assumption": "",
+          "name": "sudo",
+          "port": 0,
+          "product": "sudo",
+          "version": "1.8.31"
+        },
+        {
+          "assumption": "",
+          "name": "ssh",
+          "port": 22,
+          "product": "OpenSSH",
+          "version": "8.2p1"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-3156",
+          "service": "sudo"
+        }
+      ],
+      "zone": "dev-lan"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "ops"
+        }
+      ],
+      "boundary": "TB-mgmt",
+      "criticality": 4,
+      "data_assets": [
+        "ssh-keys"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H26",
+      "misconfigurations": [
+        {
+          "description": "SSH password authentication enabled, no lockout",
+          "grants": "user",
+          "id": "MC2",
+          "service": "ssh"
+        }
+      ],
+      "name": "jump-host",
+      "os": "Ubuntu 18.04",
+      "role": "Administrative jump host",
+      "services": [
+        {
+          "assumption": "",
+          "name": "ssh",
+          "port": 22,
+          "product": "OpenSSH",
+          "version": "7.7"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2018-15473",
+          "service": "ssh"
+        }
+      ],
+      "zone": "mgmt"
+    },
+    {
+      "accounts": [
+        {
+          "privilege": "user",
+          "user": "grafana"
+        }
+      ],
+      "boundary": "TB-mgmt",
+      "criticality": 2,
+      "data_assets": [
+        "dashboards"
+      ],
+      "declared_trusted": true,
+      "dfd_type": "process",
+      "id": "H27",
+      "misconfigurations": [],
+      "name": "monitoring",
+      "os": "Ubuntu 20.04",
+      "role": "Monitoring",
+      "services": [
+        {
+          "assumption": "",
+          "name": "http",
+          "port": 3000,
+          "product": "Grafana",
+          "version": "8.3.0"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-43798",
+          "service": "http"
+        }
+      ],
+      "zone": "mgmt"
+    }
+  ],
+  "mitigations": [
+    {
+      "cost": 4000,
+      "id": "M01",
+      "name": "Patch Apache httpd on H01",
+      "targets": [
+        [
+          "H01",
+          "CVE-2021-41773"
+        ]
+      ],
+      "type": "patch"
+    },
+    {
+      "cost": 9000,
+      "id": "M02",
+      "name": "Patch Exchange on H03",
+      "targets": [
+        [
+          "H03",
+          "CVE-2021-26855"
+        ]
+      ],
+      "type": "patch"
+    },
+    {
+      "cost": 6000,
+      "id": "M03",
+      "name": "Patch Pulse Secure on H04",
+      "targets": [
+        [
+          "H04",
+          "CVE-2019-11510"
+        ]
+      ],
+      "type": "patch"
+    },
+    {
+      "cost": 3000,
+      "id": "M04",
+      "name": "Retire vsftpd, move to SFTP on H05",
+      "targets": [
+        [
+          "H05",
+          "CVE-2011-2523"
+        ]
+      ],
+      "type": "patch"
+    },
+    {
+      "cost": 25000,
+      "id": "M05",
+      "name": "Patch Windows 7 workstations (upgrade to Windows 10)",
+      "targets": [
+        [
+          "H07",
+          "CVE-2017-0144"
+        ],
+        [
+          "H08",
+          "CVE-2019-0708"
+        ]
+      ],
+      "type": "patch"
+    },
+    {
+      "cost": 5000,
+      "id": "M06",
+      "name": "Patch Struts on H17",
+      "targets": [
+        [
+          "H17",
+          "CVE-2017-5638"
+        ]
+      ],
+      "type": "patch"
+    },
+    {
+      "cost": 3000,
+      "id": "M07",
+      "name": "Patch Zerologon and enforce secure channel on H13",
+      "targets": [
+        [
+          "H13",
+          "CVE-2020-1472"
+        ]
+      ],
+      "type": "patch"
+    },
+    {
+      "cost": 8000,
+      "id": "M08",
+      "name": "Patch Linux local privilege escalations (polkit, sudo) fleet-wide",
+      "targets": [
+        [
+          "H09",
+          "CVE-2021-4034"
+        ],
+        [
+          "H11",
+          "CVE-2021-3156"
+        ],
+        [
+          "H21",
+          "CVE-2021-4034"
+        ],
+        [
+          "H25",
+          "CVE-2021-3156"
+        ]
+      ],
+      "type": "patch"
+    },
+    {
+      "cost": 15000,
+      "id": "M09",
+      "name": "Upgrade MySQL and kernel on H20",
+      "targets": [
+        [
+          "H20",
+          "CVE-2012-2122"
+        ],
+        [
+          "H20",
+          "CVE-2016-5195"
+        ]
+      ],
+      "type": "patch"
+    },
+    {
+      "cost": 12000,
+      "flows": [
+        [
+          "H01",
+          "H20",
+          3306
+        ]
+      ],
+      "id": "M10",
+      "name": "Block direct DMZ to DB flow (H01 to H20), route via application tier",
+      "type": "block_flow"
+    },
+    {
+      "cost": 30000,
+      "flows": [
+        [
+          "corp-lan",
+          "server-lan",
+          8080
+        ],
+        [
+          "corp-lan",
+          "server-lan",
+          8090
+        ],
+        [
+          "corp-lan",
+          "server-lan",
+          443
+        ]
+      ],
+      "id": "M11",
+      "name": "Segment corp-lan from server-lan (allow only AD and file services)",
+      "type": "block_flow"
+    },
+    {
+      "cost": 10000,
+      "id": "M12",
+      "name": "Remove cached domain-admin credentials from H11 (tiered admin model, LAPS)",
+      "trusts": [
+        "T6",
+        "T9",
+        "T4"
+      ],
+      "type": "remove_trust"
+    },
+    {
+      "cost": 7000,
+      "flows": [
+        [
+          "H04",
+          "corp-lan",
+          445
+        ],
+        [
+          "H04",
+          "corp-lan",
+          3389
+        ],
+        [
+          "H04",
+          "corp-lan",
+          22
+        ]
+      ],
+      "id": "M13",
+      "name": "Restrict VPN pool: block H04 to corp-lan except required ports",
+      "type": "block_flow"
+    },
+    {
+      "cost": 45000,
+      "factor": 2.0,
+      "id": "M14",
+      "name": "Deploy EDR on all servers (halves exploit success: x2 mean time to attack)",
+      "scope": "all-hosts",
+      "type": "scale_time"
+    },
+    {
+      "cost": 4000,
+      "id": "M15",
+      "name": "Patch Grafana and Confluence",
+      "targets": [
+        [
+          "H27",
+          "CVE-2021-43798"
+        ],
+        [
+          "H15",
+          "CVE-2022-26134"
+        ]
+      ],
+      "type": "patch"
+    },
+    {
+      "cost": 200,
+      "id": "M16",
+      "name": "Rotate default printer password",
+      "targets": [
+        "MC1"
+      ],
+      "type": "fix_misconfig"
+    },
+    {
+      "cost": 500,
+      "id": "M17",
+      "name": "Disable SSH password login and enable lockout on H26",
+      "targets": [
+        "MC2"
+      ],
+      "type": "fix_misconfig"
+    },
+    {
+      "cost": 60000,
+      "id": "M18",
+      "name": "Full network IDS (detection only, no effect on path feasibility)",
+      "type": "detect_only"
+    }
+  ],
+  "reachability": [
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R1"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "INTERNET",
+      "src_zone": "internet"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R1"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "INTERNET",
+      "src_zone": "internet"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 53,
+      "rules": [
+        "R4"
+      ],
+      "service_reachable": true,
+      "services": [
+        "dns"
+      ],
+      "src": "INTERNET",
+      "src_zone": "internet"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 25,
+      "rules": [
+        "R2"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smtp"
+      ],
+      "src": "INTERNET",
+      "src_zone": "internet"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R2"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "INTERNET",
+      "src_zone": "internet"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R3"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "INTERNET",
+      "src_zone": "internet"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 21,
+      "rules": [
+        "R5"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ftp"
+      ],
+      "src": "INTERNET",
+      "src_zone": "internet"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R6"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "INTERNET",
+      "src_zone": "internet"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R7"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H01",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H20",
+      "dst_zone": "db-zone",
+      "port": 3306,
+      "rules": [
+        "R10"
+      ],
+      "service_reachable": true,
+      "services": [
+        "mysql"
+      ],
+      "src": "H01",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R8"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ldap"
+      ],
+      "src": "H03",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R8"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb",
+        "netlogon"
+      ],
+      "src": "H03",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H07",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H07",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb"
+      ],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H07",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H08",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H08",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H08",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": true,
+      "services": [
+        "rdp"
+      ],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H09",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H09",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H09",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H10",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H10",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": true,
+      "services": [
+        "spooler"
+      ],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H10",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H11",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H11",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H11",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H12",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H12",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H12",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R11"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H04",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R9"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H06",
+      "src_zone": "dmz"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ldap"
+      ],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb",
+        "netlogon"
+      ],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb"
+      ],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H26",
+      "dst_zone": "mgmt",
+      "port": 22,
+      "rules": [
+        "R15"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "port": 22,
+      "rules": [
+        "R15"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 80,
+      "rules": [
+        "R14"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 443,
+      "rules": [
+        "R14"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H07",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ldap"
+      ],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb",
+        "netlogon"
+      ],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb"
+      ],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H26",
+      "dst_zone": "mgmt",
+      "port": 22,
+      "rules": [
+        "R15"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "port": 22,
+      "rules": [
+        "R15"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 80,
+      "rules": [
+        "R14"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 443,
+      "rules": [
+        "R14"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H08",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ldap"
+      ],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb",
+        "netlogon"
+      ],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb"
+      ],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H26",
+      "dst_zone": "mgmt",
+      "port": 22,
+      "rules": [
+        "R15"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "port": 22,
+      "rules": [
+        "R15"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 80,
+      "rules": [
+        "R14"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 443,
+      "rules": [
+        "R14"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H09",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ldap"
+      ],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb",
+        "netlogon"
+      ],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb"
+      ],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H26",
+      "dst_zone": "mgmt",
+      "port": 22,
+      "rules": [
+        "R15"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "port": 22,
+      "rules": [
+        "R15"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 80,
+      "rules": [
+        "R14"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 443,
+      "rules": [
+        "R14"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H10",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ldap"
+      ],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb",
+        "netlogon"
+      ],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb"
+      ],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H26",
+      "dst_zone": "mgmt",
+      "port": 22,
+      "rules": [
+        "R15"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "port": 22,
+      "rules": [
+        "R15"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 80,
+      "rules": [
+        "R14"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 443,
+      "rules": [
+        "R14"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H11",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 443,
+      "rules": [
+        "R13"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ldap"
+      ],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb",
+        "netlogon"
+      ],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb"
+      ],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 389,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 445,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 8080,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 8090,
+      "rules": [
+        "R12"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H26",
+      "dst_zone": "mgmt",
+      "port": 22,
+      "rules": [
+        "R15"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "port": 22,
+      "rules": [
+        "R15"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 80,
+      "rules": [
+        "R14"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 443,
+      "rules": [
+        "R14"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H12",
+      "src_zone": "corp-lan"
+    },
+    {
+      "dst": "H07",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R28"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H13",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H08",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R28"
+      ],
+      "service_reachable": true,
+      "services": [
+        "rdp"
+      ],
+      "src": "H13",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H09",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R28"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H13",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H10",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R28"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H13",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H11",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R28"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H13",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H12",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R28"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H13",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 5044,
+      "rules": [
+        "R19"
+      ],
+      "service_reachable": true,
+      "services": [
+        "logstash"
+      ],
+      "src": "H13",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "port": 3000,
+      "rules": [
+        "R20"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H13",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 5044,
+      "rules": [
+        "R19"
+      ],
+      "service_reachable": true,
+      "services": [
+        "logstash"
+      ],
+      "src": "H14",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "port": 3000,
+      "rules": [
+        "R20"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H14",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 5044,
+      "rules": [
+        "R19"
+      ],
+      "service_reachable": true,
+      "services": [
+        "logstash"
+      ],
+      "src": "H15",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "port": 3000,
+      "rules": [
+        "R20"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H15",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 5044,
+      "rules": [
+        "R19"
+      ],
+      "service_reachable": true,
+      "services": [
+        "logstash"
+      ],
+      "src": "H16",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "port": 3000,
+      "rules": [
+        "R20"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H16",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 5044,
+      "rules": [
+        "R19"
+      ],
+      "service_reachable": true,
+      "services": [
+        "logstash"
+      ],
+      "src": "H17",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H20",
+      "dst_zone": "db-zone",
+      "port": 3306,
+      "rules": [
+        "R16"
+      ],
+      "service_reachable": true,
+      "services": [
+        "mysql"
+      ],
+      "src": "H17",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H21",
+      "dst_zone": "db-zone",
+      "port": 5432,
+      "rules": [
+        "R17"
+      ],
+      "service_reachable": true,
+      "services": [
+        "postgres"
+      ],
+      "src": "H17",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "port": 3000,
+      "rules": [
+        "R20"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H17",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 5044,
+      "rules": [
+        "R19"
+      ],
+      "service_reachable": true,
+      "services": [
+        "logstash"
+      ],
+      "src": "H18",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H20",
+      "dst_zone": "db-zone",
+      "port": 22,
+      "rules": [
+        "R18"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H18",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H21",
+      "dst_zone": "db-zone",
+      "port": 22,
+      "rules": [
+        "R18"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H18",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H22",
+      "dst_zone": "db-zone",
+      "port": 22,
+      "rules": [
+        "R18"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H18",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "port": 3000,
+      "rules": [
+        "R20"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H18",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H27",
+      "dst_zone": "mgmt",
+      "port": 3000,
+      "rules": [
+        "R20"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H19",
+      "src_zone": "server-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H23",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H23",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H23",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H23",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H23",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H23",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R21"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H23",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R21"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H23",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 80,
+      "rules": [
+        "R23"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H23",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 443,
+      "rules": [
+        "R23"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H23",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H24",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H24",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H24",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H24",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H24",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H24",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R21"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H24",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R21"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H24",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 80,
+      "rules": [
+        "R23"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H24",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 443,
+      "rules": [
+        "R23"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H24",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H01",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H25",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H02",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H25",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H03",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H25",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H04",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H25",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H05",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H25",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H06",
+      "dst_zone": "dmz",
+      "port": 80,
+      "rules": [
+        "R22"
+      ],
+      "service_reachable": true,
+      "services": [
+        "http"
+      ],
+      "src": "H25",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R21"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H25",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R21"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H25",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 80,
+      "rules": [
+        "R23"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H25",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "INTERNET",
+      "dst_zone": "internet",
+      "port": 443,
+      "rules": [
+        "R23"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H25",
+      "src_zone": "dev-lan"
+    },
+    {
+      "dst": "H07",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H07",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H07",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H08",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H08",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H08",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": true,
+      "services": [
+        "rdp"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H09",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H09",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H09",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H10",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H10",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": true,
+      "services": [
+        "spooler"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H10",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H11",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H11",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H11",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H12",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H12",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H12",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H20",
+      "dst_zone": "db-zone",
+      "port": 22,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H20",
+      "dst_zone": "db-zone",
+      "port": 3306,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": true,
+      "services": [
+        "mysql"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H20",
+      "dst_zone": "db-zone",
+      "port": 5432,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H21",
+      "dst_zone": "db-zone",
+      "port": 22,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H21",
+      "dst_zone": "db-zone",
+      "port": 3306,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H21",
+      "dst_zone": "db-zone",
+      "port": 5432,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": true,
+      "services": [
+        "postgres"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H22",
+      "dst_zone": "db-zone",
+      "port": 22,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H22",
+      "dst_zone": "db-zone",
+      "port": 3306,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H22",
+      "dst_zone": "db-zone",
+      "port": 5432,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": true,
+      "services": [
+        "postgres"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H23",
+      "dst_zone": "dev-lan",
+      "port": 22,
+      "rules": [
+        "R27"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H24",
+      "dst_zone": "dev-lan",
+      "port": 22,
+      "rules": [
+        "R27"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H25",
+      "dst_zone": "dev-lan",
+      "port": 22,
+      "rules": [
+        "R27"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H26",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H07",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H07",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": true,
+      "services": [
+        "smb"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H07",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H08",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H08",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H08",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": true,
+      "services": [
+        "rdp"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H09",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H09",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H09",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H10",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H10",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": true,
+      "services": [
+        "spooler"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H10",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H11",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H11",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H11",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H12",
+      "dst_zone": "corp-lan",
+      "port": 22,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H12",
+      "dst_zone": "corp-lan",
+      "port": 445,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H12",
+      "dst_zone": "corp-lan",
+      "port": 3389,
+      "rules": [
+        "R26"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H13",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H14",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H15",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H16",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": true,
+      "services": [
+        "https"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H17",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H18",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 22,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H19",
+      "dst_zone": "server-lan",
+      "port": 443,
+      "rules": [
+        "R24"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H20",
+      "dst_zone": "db-zone",
+      "port": 22,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H20",
+      "dst_zone": "db-zone",
+      "port": 3306,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": true,
+      "services": [
+        "mysql"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H20",
+      "dst_zone": "db-zone",
+      "port": 5432,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H21",
+      "dst_zone": "db-zone",
+      "port": 22,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H21",
+      "dst_zone": "db-zone",
+      "port": 3306,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H21",
+      "dst_zone": "db-zone",
+      "port": 5432,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": true,
+      "services": [
+        "postgres"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H22",
+      "dst_zone": "db-zone",
+      "port": 22,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H22",
+      "dst_zone": "db-zone",
+      "port": 3306,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H22",
+      "dst_zone": "db-zone",
+      "port": 5432,
+      "rules": [
+        "R25"
+      ],
+      "service_reachable": true,
+      "services": [
+        "postgres"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H23",
+      "dst_zone": "dev-lan",
+      "port": 22,
+      "rules": [
+        "R27"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H24",
+      "dst_zone": "dev-lan",
+      "port": 22,
+      "rules": [
+        "R27"
+      ],
+      "service_reachable": false,
+      "services": [],
+      "src": "H27",
+      "src_zone": "mgmt"
+    },
+    {
+      "dst": "H25",
+      "dst_zone": "dev-lan",
+      "port": 22,
+      "rules": [
+        "R27"
+      ],
+      "service_reachable": true,
+      "services": [
+        "ssh"
+      ],
+      "src": "H27",
+      "src_zone": "mgmt"
+    }
+  ],
+  "reachability_stats": {
+    "egress_triples": 18,
+    "from_internet_triples": 8,
+    "permitted_pairs": 189,
+    "permitted_triples": 461,
+    "service_pairs": 122,
+    "service_triples": 148
+  },
+  "source": "data/network.json",
+  "total_mitigation_cost": 246700,
+  "trust_relations": [
+    {
+      "from_host": "H26",
+      "grants": "user",
+      "id": "T1",
+      "requires": null,
+      "to_host": "H18",
+      "type": "ssh-key"
+    },
+    {
+      "from_host": "H26",
+      "grants": "user",
+      "id": "T2",
+      "requires": null,
+      "to_host": "H20",
+      "type": "ssh-key"
+    },
+    {
+      "from_host": "H18",
+      "grants": "user",
+      "id": "T3",
+      "requires": null,
+      "to_host": "H21",
+      "type": "backup-agent-credentials"
+    },
+    {
+      "from_host": "H16",
+      "grants": "user",
+      "id": "T4",
+      "requires": null,
+      "to_host": "H17",
+      "type": "ci-deploy-key"
+    },
+    {
+      "from_host": "H25",
+      "grants": "user",
+      "id": "T5",
+      "requires": null,
+      "to_host": "H16",
+      "type": "runner-token"
+    },
+    {
+      "from_host": "H11",
+      "grants": "root",
+      "id": "T6",
+      "requires": "root on source",
+      "to_host": "H13",
+      "type": "cached-domain-admin-credentials"
+    },
+    {
+      "from_host": "H13",
+      "grants": "root",
+      "id": "T7",
+      "requires": "root on source",
+      "to_host": "H14",
+      "type": "domain-admin"
+    },
+    {
+      "from_host": "H13",
+      "grants": "root",
+      "id": "T8",
+      "requires": "root on source",
+      "to_host": "H26",
+      "type": "domain-admin"
+    },
+    {
+      "from_host": "H17",
+      "grants": "user",
+      "id": "T9",
+      "requires": "user on source",
+      "to_host": "H20",
+      "type": "db-credentials-in-config"
+    }
+  ],
+  "zones": [
+    {
+      "boundary": "TB-internet",
+      "id": "internet",
+      "trusted": false
+    },
+    {
+      "boundary": "TB-dmz",
+      "id": "dmz",
+      "trusted": false
+    },
+    {
+      "boundary": "TB-corp-lan",
+      "id": "corp-lan",
+      "trusted": true
+    },
+    {
+      "boundary": "TB-server-lan",
+      "id": "server-lan",
+      "trusted": true
+    },
+    {
+      "boundary": "TB-dev-lan",
+      "id": "dev-lan",
+      "trusted": true
+    },
+    {
+      "boundary": "TB-db-zone",
+      "id": "db-zone",
+      "trusted": true
+    },
+    {
+      "boundary": "TB-mgmt",
+      "id": "mgmt",
+      "trusted": true
+    }
+  ]
+}

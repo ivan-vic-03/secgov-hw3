@@ -1,0 +1,98 @@
+element,kind,ref,basis,categories,sources,trust_boundary,rules,requires,cvss,likelihood,status,threats,reason
+ext-customer,credentials,F1,,S,,,,,,,rejected,,"F1 is HTTPS, and H01 keeps no credential of ext-customer among its data assets"
+ext-customer,logging,H01,CVE-2021-41773,R,INTERNET H07 H08 H09 H10 H11 H12,TB-internet -> TB-dmz,R1,,9.8,3,used,TH-002,
+ext-customer,unauthenticated,F1,,S,INTERNET H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-dmz; TB-internet -> TB-dmz,R1 R13,,,3,used,TH-001,
+ext-employee,credentials,CVE-2019-11510,CVE-2019-11510,S,INTERNET H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-dmz; TB-internet -> TB-dmz,R3 R13,,10.0,3,used,TH-003,
+ext-employee,logging,H04,CVE-2019-11510,R,INTERNET H07 H08 H09 H10 H11 H12,TB-internet -> TB-dmz,R3,,10.0,3,used,TH-004,
+ext-partner,flow,F8,,S,INTERNET,TB-internet -> TB-dmz,R5,,,3,used,TH-005,
+ext-partner,logging,H05,CVE-2011-2523,R,INTERNET,TB-internet -> TB-dmz,R5,,9.8,3,used,TH-006,
+H01,internet,R1,,D,INTERNET,TB-internet -> TB-dmz,R1,,,3,used,TH-011,
+H01,logging,H01,CVE-2021-41773,R,INTERNET H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-dmz; TB-internet -> TB-dmz,R1 R13,,9.8,3,used,TH-009,
+H01,unauthenticated,F2,,S,H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-server-lan,R12,,,2,used,TH-007,
+H01,vulnerability,CVE-2021-41773,,T I D E,INTERNET H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-dmz; TB-internet -> TB-dmz,R1 R13,,9.8,3,used,TH-008 TH-010 TH-011 TH-012,
+H02,internet,R4,,D,INTERNET,TB-internet -> TB-dmz,R4,,,3,used,TH-013,
+H02,logging,H02,,R,,,,,,,rejected,,"no listed threat lets anyone act on it, so there is no action to deny"
+H03,internet,R2,,D,INTERNET,TB-internet -> TB-dmz,R2,,,3,used,TH-017,
+H03,logging,H03,CVE-2021-26855,R,INTERNET H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-dmz; TB-internet -> TB-dmz,R2 R13,,9.8,3,used,TH-015,
+H03,vulnerability,CVE-2021-26855,,T I D E,INTERNET H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-dmz; TB-internet -> TB-dmz,R2 R13,,9.8,3,used,TH-014 TH-016 TH-017 TH-018,
+H04,internet,R3,,D,INTERNET,TB-internet -> TB-dmz,R3,,,3,used,TH-022,
+H04,logging,H04,CVE-2019-11510,R,INTERNET H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-dmz; TB-internet -> TB-dmz,R3 R13,,10.0,3,used,TH-020,
+H04,vulnerability,CVE-2019-11510,,T I D E,INTERNET H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-dmz; TB-internet -> TB-dmz,R3 R13,,10.0,3,used,TH-019 TH-021 TH-022 TH-023,
+H05,internet,R5,,D,INTERNET,TB-internet -> TB-dmz,R5,,,3,used,TH-027,
+H05,logging,H05,CVE-2011-2523,R,INTERNET,TB-internet -> TB-dmz,R5,,9.8,3,used,TH-025,
+H05,vulnerability,CVE-2011-2523,,T I D E,INTERNET,TB-internet -> TB-dmz,R5,,9.8,3,used,TH-024 TH-026 TH-027 TH-028,
+H06,internet,R6,,D,INTERNET,TB-internet -> TB-dmz,R6,,,3,used,TH-029,
+H06,logging,H06,,R,,,,,,,rejected,,"no listed threat lets anyone act on it, so there is no action to deny"
+H07,logging,H07,CVE-2017-0144,R,H04 H26 H27,TB-dmz -> TB-corp-lan; TB-mgmt -> TB-corp-lan,R11 R26,,8.8,2,used,TH-031,
+H07,vulnerability,CVE-2017-0144,,T I D E,H04 H26 H27,TB-dmz -> TB-corp-lan; TB-mgmt -> TB-corp-lan,R11 R26,an account on the service (PR:L),8.8,2,used,TH-030 TH-032 TH-033 TH-034,
+H08,logging,H08,CVE-2019-0708,R,H04 H13 H26 H27,TB-dmz -> TB-corp-lan; TB-mgmt -> TB-corp-lan; TB-server-lan -> TB-corp-lan,R11 R26 R28,,9.8,2,used,TH-036,
+H08,vulnerability,CVE-2019-0708,,T I D E,H04 H13 H26 H27,TB-dmz -> TB-corp-lan; TB-mgmt -> TB-corp-lan; TB-server-lan -> TB-corp-lan,R11 R26 R28,,9.8,2,used,TH-035 TH-037 TH-038 TH-039,
+H09,logging,H09,CVE-2021-4034,R,local,none (local),,,7.8,1,used,TH-041,
+H09,vulnerability,CVE-2021-4034,,T I D E,local,none (local),,an account on the host,7.8,1,used,TH-040 TH-042 TH-043 TH-044,
+H10,logging,H10,CVE-2021-34527,R,H04 H10 H26 H27,TB-dmz -> TB-corp-lan; TB-mgmt -> TB-corp-lan; inside TB-corp-lan,R11 R26,,8.8,2,used,TH-046,
+H10,vulnerability,CVE-2021-34527,,T I D E,H04 H10 H26 H27,TB-dmz -> TB-corp-lan; TB-mgmt -> TB-corp-lan; inside TB-corp-lan,R11 R26,an account on the service (PR:L),8.8,2,used,TH-045 TH-047 TH-048 TH-049,
+H11,logging,H11,CVE-2021-3156,R,local,none (local),,,7.8,1,used,TH-051,
+H11,vulnerability,CVE-2021-3156,,T I D E,local,none (local),,an account on the host,7.8,1,used,TH-050 TH-052 TH-053 TH-054,
+H12,logging,H12,,R,,,,,,,rejected,,"no listed threat lets anyone act on it, so there is no action to deny"
+H12,misconfiguration,MC1,,S T I,,,,,,,rejected,,"no permitted connection reaches http/80 on H12 (A-01, A-02)"
+H13,logging,H13,CVE-2020-1472,R,H03 H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-server-lan; TB-dmz -> TB-server-lan,R8 R12,,10.0,2,used,TH-057,
+H13,trust,T6,,S T I,H11,TB-corp-lan -> TB-server-lan,R12,control of H11 (root on source),,1,used,TH-055 TH-056 TH-058,
+H13,vulnerability,CVE-2020-1472,,T I D E,H03 H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-server-lan; TB-dmz -> TB-server-lan,R8 R12,,10.0,2,used,TH-056 TH-058 TH-059 TH-060,
+H14,logging,H14,CVE-2017-7494,R,H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-server-lan,R12,,9.8,2,used,TH-063,
+H14,trust,T7,,S T I,H13,TB-corp-lan -> TB-server-lan,R12,control of H13 (root on source),,2,used,TH-061 TH-062 TH-064,
+H14,vulnerability,CVE-2017-7494,,T I D E,H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-server-lan,R12,,9.8,2,used,TH-062 TH-064 TH-065 TH-066,
+H15,logging,H15,CVE-2022-26134,R,H06 H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-server-lan; TB-dmz -> TB-server-lan,R9 R12,,9.8,2,used,TH-068,
+H15,vulnerability,CVE-2022-26134,,T I D E,H06 H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-server-lan; TB-dmz -> TB-server-lan,R9 R12,,9.8,2,used,TH-067 TH-069 TH-070 TH-071,
+H16,logging,H16,CVE-2021-22205,R,H07 H08 H09 H10 H11 H12 H23 H24 H25 H26 H27,TB-corp-lan -> TB-server-lan; TB-dev-lan -> TB-server-lan; TB-mgmt -> TB-server-lan,R12 R21 R24,,10.0,2,used,TH-074,
+H16,trust,T5,,S T I,H25,TB-dev-lan -> TB-server-lan,R21,control of H25,,1,used,TH-072 TH-073 TH-075,
+H16,vulnerability,CVE-2021-22205,,T I D E,H07 H08 H09 H10 H11 H12 H23 H24 H25 H26 H27,TB-corp-lan -> TB-server-lan; TB-dev-lan -> TB-server-lan; TB-mgmt -> TB-server-lan,R12 R21 R24,,10.0,2,used,TH-073 TH-075 TH-076 TH-077,
+H17,logging,H17,CVE-2017-5638,R,H01 H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-server-lan; TB-dmz -> TB-server-lan,R7 R12,,9.8,2,used,TH-080,
+H17,trust,T4,,S T I,H16,TB-corp-lan -> TB-server-lan; TB-dmz -> TB-server-lan,R7 R12,control of H16,,2,used,TH-078 TH-079 TH-081,
+H17,vulnerability,CVE-2017-5638,,T I D E,H01 H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-server-lan; TB-dmz -> TB-server-lan,R7 R12,,9.8,2,used,TH-079 TH-081 TH-082 TH-083,
+H18,logging,H18,CVE-2022-0847,R,local,none (local),,,7.8,1,used,TH-086,
+H18,trust,T1,,S T I,H26,TB-mgmt -> TB-server-lan,R24,control of H26,,2,used,TH-084 TH-085 TH-087,
+H18,vulnerability,CVE-2022-0847,,T I D E,local,none (local),,an account on the host,7.8,1,used,TH-085 TH-087 TH-088 TH-089,
+H19,logging,H19,CVE-2021-44228,R,H13 H14 H15 H16 H17 H18,inside TB-server-lan,R19,,10.0,1,used,TH-092,
+H19,unauthenticated,F10,,S,H13 H14 H15 H16 H17 H18,TB-server-lan -> TB-mgmt,R20,,,1,used,TH-090,
+H19,vulnerability,CVE-2021-44228,,T I D E,H13 H14 H15 H16 H17 H18,inside TB-server-lan,R19,,10.0,1,used,TH-091 TH-093 TH-094 TH-095,
+H23,logging,H23,,R,,,,,,,rejected,,"no listed threat lets anyone act on it, so there is no action to deny"
+H23,vulnerability,CVE-2022-22965,,T I D E,,,,,9.8,,rejected,,"no permitted connection reaches http/8080 on H23 (A-01, A-02)"
+H24,logging,H24,,R,,,,,,,rejected,,"no listed threat lets anyone act on it, so there is no action to deny"
+H24,vulnerability,CVE-2018-7600,,T I D E,,,,,9.8,,rejected,,"no permitted connection reaches http/80 on H24 (A-01, A-02)"
+H25,logging,H25,CVE-2021-3156,R,local,none (local),,,7.8,1,used,TH-097,
+H25,vulnerability,CVE-2021-3156,,T I D E,local,none (local),,an account on the host,7.8,1,used,TH-096 TH-098 TH-099 TH-100,
+H26,logging,H26,MC2 T8,R,H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-mgmt,R15,,,2,used,TH-103,
+H26,misconfiguration,MC2,,S T I,H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-mgmt,R15,,,2,used,TH-101 TH-102 TH-104,
+H26,trust,T8,,S T I,H13,TB-corp-lan -> TB-mgmt,R15,control of H13 (root on source),,2,used,TH-101 TH-102 TH-104,
+H26,vulnerability,CVE-2018-15473,,I,H07 H08 H09 H10 H11 H12,TB-corp-lan -> TB-mgmt,R15,,5.3,2,used,TH-104,
+H27,logging,H27,,R,,,,,,,rejected,,"no listed threat lets anyone act on it, so there is no action to deny"
+H27,vulnerability,CVE-2021-43798,,I,H13 H14 H15 H16 H17 H18 H19,TB-server-lan -> TB-mgmt,R20,,7.5,1,used,TH-105,
+H20,logging,H20,CVE-2012-2122 T2 T9 CVE-2016-5195,R,H01 H17 H26 H27,TB-dmz -> TB-db-zone; TB-mgmt -> TB-db-zone; TB-server-lan -> TB-db-zone,R10 R16 R25,,5.1,2,used,TH-108,
+H20,trust,T2,,S T I,H26,TB-mgmt -> TB-db-zone,R25,control of H26,,2,used,TH-106 TH-107 TH-109,
+H20,trust,T9,,S T I,H17,TB-server-lan -> TB-db-zone,R16,control of H17 (user on source),,2,used,TH-106 TH-107 TH-109,
+H20,vulnerability,CVE-2012-2122,,S T I D,H01 H17 H26 H27,TB-dmz -> TB-db-zone; TB-mgmt -> TB-db-zone; TB-server-lan -> TB-db-zone,R10 R16 R25,,5.1,2,used,TH-106 TH-107 TH-109 TH-110,
+H20,vulnerability,CVE-2016-5195,,T I D E,local,none (local),,an account on the host,7.0,1,used,TH-107 TH-109 TH-110 TH-111,
+H21,logging,H21,T3 CVE-2021-4034,R,H18,TB-server-lan -> TB-db-zone,R18,,,2,used,TH-114,
+H21,trust,T3,,S T I,H18,TB-server-lan -> TB-db-zone,R18,control of H18,,2,used,TH-112 TH-113 TH-115,
+H21,vulnerability,CVE-2021-4034,,T I D E,local,none (local),,an account on the host,7.8,1,used,TH-113 TH-115 TH-116 TH-117,
+H22,logging,H22,,R,,,,,,,rejected,,"no listed threat lets anyone act on it, so there is no action to deny"
+F1,flow,F1,,T I,INTERNET,TB-internet -> TB-dmz,R1,,,,rejected,,HTTPS encrypts and authenticates the flow in transit (A-11)
+F1,internet,F1,,D,INTERNET,TB-internet -> TB-dmz,R1,,,3,used,TH-118,
+F2,flow,F2,,T I,path,TB-dmz -> TB-server-lan,R7,,,3,used,TH-119 TH-120,
+F2,internet,F2,,D,,TB-dmz -> TB-server-lan,,,,,rejected,,"no internet host reaches it; cutting it from inside needs no weakness of the flow, only a position that other threats already list, and would hold for every internal flow alike (as for a service that no vulnerability stops)"
+F3,flow,F3,,T I,path,TB-server-lan -> TB-db-zone,R16,,,2,used,TH-121 TH-122,
+F3,internet,F3,,D,,TB-server-lan -> TB-db-zone,,,,,rejected,,"no internet host reaches it; cutting it from inside needs no weakness of the flow, only a position that other threats already list, and would hold for every internal flow alike (as for a service that no vulnerability stops)"
+F4,flow,F4,,T I,path,TB-server-lan -> TB-db-zone,R17,,,2,used,TH-123 TH-124,
+F4,internet,F4,,D,,TB-server-lan -> TB-db-zone,,,,,rejected,,"no internet host reaches it; cutting it from inside needs no weakness of the flow, only a position that other threats already list, and would hold for every internal flow alike (as for a service that no vulnerability stops)"
+F5,flow,F5,,T I,path,TB-server-lan -> TB-db-zone,R18,,,,rejected,,SSH encrypts and authenticates the flow in transit (A-11)
+F5,internet,F5,,D,,TB-server-lan -> TB-db-zone,,,,,rejected,,"no internet host reaches it; cutting it from inside needs no weakness of the flow, only a position that other threats already list, and would hold for every internal flow alike (as for a service that no vulnerability stops)"
+F6,flow,F6,,T I,path,TB-server-lan -> TB-db-zone,R18,,,,rejected,,SSH encrypts and authenticates the flow in transit (A-11)
+F6,internet,F6,,D,,TB-server-lan -> TB-db-zone,,,,,rejected,,"no internet host reaches it; cutting it from inside needs no weakness of the flow, only a position that other threats already list, and would hold for every internal flow alike (as for a service that no vulnerability stops)"
+F7,flow,F7,,T I,path,TB-server-lan -> TB-db-zone,R18,,,,rejected,,SSH encrypts and authenticates the flow in transit (A-11)
+F7,internet,F7,,D,,TB-server-lan -> TB-db-zone,,,,,rejected,,"no internet host reaches it; cutting it from inside needs no weakness of the flow, only a position that other threats already list, and would hold for every internal flow alike (as for a service that no vulnerability stops)"
+F8,flow,F8,,T I,INTERNET,TB-internet -> TB-dmz,R5,,,3,used,TH-125 TH-126,
+F8,internet,F8,,D,INTERNET,TB-internet -> TB-dmz,R5,,,3,used,TH-127,
+F9,flow,F9,,T I,INTERNET,TB-internet -> TB-dmz,R3,,,,rejected,,HTTPS encrypts and authenticates the flow in transit (A-11)
+F9,internet,F9,,D,INTERNET,TB-internet -> TB-dmz,R3,,,3,used,TH-128,
+F10,flow,F10,,T I,path,TB-server-lan -> TB-mgmt,R20,,,1,used,TH-129 TH-130,
+F10,internet,F10,,D,,TB-server-lan -> TB-mgmt,,,,,rejected,,"no internet host reaches it; cutting it from inside needs no weakness of the flow, only a position that other threats already list, and would hold for every internal flow alike (as for a service that no vulnerability stops)"

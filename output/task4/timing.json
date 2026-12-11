@@ -1,0 +1,95 @@
+{
+ "flat_zones_pruned": [
+  {
+   "limit": 1,
+   "paths": 1,
+   "seconds": 0.0
+  },
+  {
+   "limit": 2,
+   "paths": 10,
+   "seconds": 0.0001
+  },
+  {
+   "limit": 3,
+   "paths": 78,
+   "seconds": 0.0004
+  },
+  {
+   "limit": 4,
+   "paths": 450,
+   "seconds": 0.0019
+  },
+  {
+   "limit": 5,
+   "paths": 2285,
+   "seconds": 0.0102
+  },
+  {
+   "limit": 6,
+   "paths": 10676,
+   "seconds": 0.0553
+  },
+  {
+   "limit": 7,
+   "paths": 46140,
+   "seconds": 0.2521
+  },
+  {
+   "limit": 8,
+   "paths": 182900,
+   "seconds": 1.0373
+  },
+  {
+   "limit": 9,
+   "paths": 661545,
+   "seconds": 3.8303
+  }
+ ],
+ "graph": 0.0009,
+ "note": "seconds on the machine that ran the script; they change from run to run",
+ "pairs": [
+  {
+   "enumeration": 0.0624,
+   "goal": "G1",
+   "paths": 32438,
+   "risk": 0.1016,
+   "scenario": "S1"
+  },
+  {
+   "enumeration": 0.0166,
+   "goal": "G1",
+   "paths": 11359,
+   "risk": 0.0395,
+   "scenario": "S2"
+  },
+  {
+   "enumeration": 0.0043,
+   "goal": "G2",
+   "paths": 1123,
+   "risk": 0.0045,
+   "scenario": "S1"
+  },
+  {
+   "enumeration": 0.0031,
+   "goal": "G2",
+   "paths": 558,
+   "risk": 0.0012,
+   "scenario": "S2"
+  },
+  {
+   "enumeration": 0.0443,
+   "goal": "G3",
+   "paths": 6282,
+   "risk": 0.0244,
+   "scenario": "S1"
+  },
+  {
+   "enumeration": 0.0177,
+   "goal": "G3",
+   "paths": 2256,
+   "risk": 0.0162,
+   "scenario": "S2"
+  }
+ ]
+}

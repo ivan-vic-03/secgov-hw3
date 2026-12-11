@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[table]{position=above}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[backend=biber,style=numeric,sorting=none,language=british]{biblatex}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Automated Threat Modelling of ACME Retail Ltd},
+  pdfauthor={Nicole Sperandini, Aldo Ristori, Valentina Rossi, Ivan Viceconti, Davide Verrecchia},
+  pdfsubject={Security Governance, Homework 3, AY 2026-27}
+}
+
+\graphicspath{{../output/}}
+\addbibresource{references.bib}
+
+% British English: the format's British hyphenation patterns (the bibliography's strings: biblatex's language).
+\makeatletter
+\language=\l@british
+\makeatother
+
+% Let large tables share a page with text instead of taking a float page.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+% No page ends with a hyphenated word or a paragraph's first line, none starts with its last line.
+% A paragraph that cannot be set otherwise gets looser lines, never a line into the margin.
+\setlength{\emergencystretch}{1.5em}
+\brokenpenalty=10000 \clubpenalty=10000 \widowpenalty=10000
+
+% What is still missing. The final build fails while one is left.
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Automated Threat Modelling of ACME Retail Ltd\\[0.5ex]
+  \large Security Governance, Homework 3\\
+  \large MSc in Cybersecurity, Sapienza University of Rome, AY 2026--27}
+\author{Nicole Sperandini \and Aldo Ristori \and Valentina Rossi \and Ivan Viceconti \and Davide Verrecchia}
+\date{11 December 2026}
+
+\begin{document}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{sections/01-group}
+\input{sections/02-repository}
+\input{sections/03-task1-system-model}
+\input{sections/04-task2-threat-elicitation}
+\input{sections/05-task3-attack-libraries}
+\input{sections/06-task4-attack-graph}
+\input{sections/07-task5-mitigation-selection}
+\input{sections/08-four-questions}
+
+\printbibliography
+
+\appendix
+\input{sections/A-sources-and-ai}
+
+\end{document}

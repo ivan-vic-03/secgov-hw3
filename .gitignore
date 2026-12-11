@@ -1,0 +1,12 @@
+# Local copies of the course files: never committed
+/course/
+
+# Catalogues downloaded by script/mapper.py
+/data/raw/
+
+# Generated
+/build/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

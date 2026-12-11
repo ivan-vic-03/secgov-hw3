@@ -1,0 +1,343 @@
+{
+ "flat_zones": {
+  "best": [
+   {
+    "goal": "G1",
+    "path": "none@INTERNET > CVE-2021-41773 > user@H01 > CVE-2012-2122 > user@H20 > CVE-2016-5195 > root@H20",
+    "risk": 1.0803,
+    "scenario": "S1"
+   },
+   {
+    "goal": "G1",
+    "path": "user@H10 > CVE-2017-5638 > user@H17 > T9 > user@H20 > CVE-2016-5195 > root@H20",
+    "risk": 1.1817,
+    "scenario": "S2"
+   },
+   {
+    "goal": "G2",
+    "path": "none@INTERNET > CVE-2021-26855 > user@H03 > CVE-2020-1472 > root@H13",
+    "risk": 3.9364,
+    "scenario": "S1"
+   },
+   {
+    "goal": "G2",
+    "path": "user@H10 > CVE-2020-1472 > root@H13",
+    "risk": 9.3437,
+    "scenario": "S2"
+   },
+   {
+    "goal": "G3",
+    "path": "none@INTERNET > CVE-2019-11510 > root@H04 > CVE-2019-0708 > user@H08 > CVE-2018-15473 > user@H26 > T1 > user@H18 > T3 > user@H21",
+    "risk": 1.2541,
+    "scenario": "S1"
+   },
+   {
+    "goal": "G3",
+    "path": "user@H10 > CVE-2018-15473 > user@H26 > T1 > user@H18 > T3 > user@H21",
+    "risk": 1.9714,
+    "scenario": "S2"
+   }
+  ],
+  "edges": 377,
+  "extra_pairs": 105,
+  "extra_triples": 133,
+  "nodes": 55,
+  "pruned": [
+   {
+    "limit": 1,
+    "paths": 1
+   },
+   {
+    "limit": 2,
+    "paths": 10
+   },
+   {
+    "limit": 3,
+    "paths": 78
+   },
+   {
+    "limit": 4,
+    "paths": 450
+   },
+   {
+    "limit": 5,
+    "paths": 2285
+   },
+   {
+    "limit": 6,
+    "paths": 10676
+   },
+   {
+    "limit": 7,
+    "paths": 46140
+   },
+   {
+    "limit": 8,
+    "paths": 182900
+   },
+   {
+    "limit": 9,
+    "paths": 661545
+   }
+  ]
+ },
+ "goals_at_user_level": [
+  {
+   "goal": "G1",
+   "host": "H20",
+   "last_steps": {
+    "CVE-2012-2122": 19378,
+    "T2": 3405,
+    "T9": 9655
+   },
+   "path": "none@INTERNET > CVE-2021-41773 > user@H01 > CVE-2017-5638 > user@H17 > T9 > user@H20",
+   "paths": 32438,
+   "privilege": "user",
+   "rank": 2,
+   "risk": 2.2056,
+   "scenario": "S1"
+  },
+  {
+   "goal": "G1",
+   "host": "H20",
+   "last_steps": {
+    "CVE-2012-2122": 6840,
+    "T2": 1320,
+    "T9": 3199
+   },
+   "path": "user@H10 > CVE-2017-5638 > user@H17 > T9 > user@H20",
+   "paths": 11359,
+   "privilege": "user",
+   "rank": 2,
+   "risk": 3.246,
+   "scenario": "S2"
+  },
+  {
+   "goal": "G2",
+   "host": "H13",
+   "last_steps": {
+    "CVE-2020-1472": 1123
+   },
+   "path": "none@INTERNET > CVE-2021-26855 > user@H03 > CVE-2020-1472 > root@H13",
+   "paths": 1123,
+   "privilege": "user",
+   "rank": 1,
+   "risk": 3.9364,
+   "scenario": "S1"
+  },
+  {
+   "goal": "G2",
+   "host": "H13",
+   "last_steps": {
+    "CVE-2020-1472": 558
+   },
+   "path": "user@H10 > CVE-2020-1472 > root@H13",
+   "paths": 558,
+   "privilege": "user",
+   "rank": 1,
+   "risk": 9.3437,
+   "scenario": "S2"
+  }
+ ],
+ "paths_visiting_each_host_once": [
+  {
+   "goal": "G1",
+   "longest": 15,
+   "path": "none@INTERNET > CVE-2021-41773 > user@H01 > CVE-2012-2122 > user@H20 > CVE-2016-5195 > root@H20",
+   "paths": 14738,
+   "returning": 17700,
+   "returning_slower": 17700,
+   "risk": 1.0803,
+   "scenario": "S1"
+  },
+  {
+   "goal": "G1",
+   "longest": 14,
+   "path": "user@H10 > CVE-2017-5638 > user@H17 > T9 > user@H20 > CVE-2016-5195 > root@H20",
+   "paths": 6511,
+   "returning": 4848,
+   "returning_slower": 4848,
+   "risk": 1.1817,
+   "scenario": "S2"
+  },
+  {
+   "goal": "G2",
+   "longest": 11,
+   "path": "none@INTERNET > CVE-2021-26855 > user@H03 > CVE-2020-1472 > root@H13",
+   "paths": 1123,
+   "returning": 0,
+   "returning_slower": 0,
+   "risk": 3.9364,
+   "scenario": "S1"
+  },
+  {
+   "goal": "G2",
+   "longest": 10,
+   "path": "user@H10 > CVE-2020-1472 > root@H13",
+   "paths": 558,
+   "returning": 0,
+   "returning_slower": 0,
+   "risk": 9.3437,
+   "scenario": "S2"
+  },
+  {
+   "goal": "G3",
+   "longest": 14,
+   "path": "none@INTERNET > CVE-2019-11510 > root@H04 > CVE-2019-0708 > user@H08 > CVE-2018-15473 > user@H26 > T1 > user@H18 > T3 > user@H21",
+   "paths": 1878,
+   "returning": 4404,
+   "returning_slower": 4404,
+   "risk": 1.2541,
+   "scenario": "S1"
+  },
+  {
+   "goal": "G3",
+   "longest": 13,
+   "path": "user@H10 > CVE-2018-15473 > user@H26 > T1 > user@H18 > T3 > user@H21",
+   "paths": 1008,
+   "returning": 1248,
+   "returning_slower": 1248,
+   "risk": 1.9714,
+   "scenario": "S2"
+  }
+ ],
+ "without_CVE-2018-15473": [
+  {
+   "goal": "G1",
+   "path": "none@INTERNET > CVE-2021-41773 > user@H01 > CVE-2012-2122 > user@H20 > CVE-2016-5195 > root@H20",
+   "paths": 18996,
+   "risk": 1.0803,
+   "scenario": "S1"
+  },
+  {
+   "goal": "G1",
+   "path": "user@H10 > CVE-2017-5638 > user@H17 > T9 > user@H20 > CVE-2016-5195 > root@H20",
+   "paths": 7037,
+   "risk": 1.1817,
+   "scenario": "S2"
+  },
+  {
+   "goal": "G2",
+   "path": "none@INTERNET > CVE-2021-26855 > user@H03 > CVE-2020-1472 > root@H13",
+   "paths": 655,
+   "risk": 3.9364,
+   "scenario": "S1"
+  },
+  {
+   "goal": "G2",
+   "path": "user@H10 > CVE-2020-1472 > root@H13",
+   "paths": 354,
+   "risk": 9.3437,
+   "scenario": "S2"
+  },
+  {
+   "goal": "G3",
+   "path": "none@INTERNET > CVE-2021-26855 > user@H03 > CVE-2020-1472 > root@H13 > T8 > root@H26 > T1 > user@H18 > T3 > user@H21",
+   "paths": 3328,
+   "risk": 1.1125,
+   "scenario": "S1"
+  },
+  {
+   "goal": "G3",
+   "path": "user@H10 > MC2 > user@H26 > T1 > user@H18 > T3 > user@H21",
+   "paths": 1278,
+   "risk": 1.6232,
+   "scenario": "S2"
+  }
+ ],
+ "without_CVE-2021-43798": [
+  {
+   "goal": "G1",
+   "path": "none@INTERNET > CVE-2021-41773 > user@H01 > CVE-2012-2122 > user@H20 > CVE-2016-5195 > root@H20",
+   "paths": 1460,
+   "risk": 1.0803,
+   "scenario": "S1"
+  },
+  {
+   "goal": "G1",
+   "path": "user@H10 > CVE-2017-5638 > user@H17 > T9 > user@H20 > CVE-2016-5195 > root@H20",
+   "paths": 687,
+   "risk": 1.1817,
+   "scenario": "S2"
+  },
+  {
+   "goal": "G2",
+   "path": "none@INTERNET > CVE-2021-26855 > user@H03 > CVE-2020-1472 > root@H13",
+   "paths": 31,
+   "risk": 3.9364,
+   "scenario": "S1"
+  },
+  {
+   "goal": "G2",
+   "path": "user@H10 > CVE-2020-1472 > root@H13",
+   "paths": 30,
+   "risk": 9.3437,
+   "scenario": "S2"
+  },
+  {
+   "goal": "G3",
+   "path": "none@INTERNET > CVE-2019-11510 > root@H04 > CVE-2019-0708 > user@H08 > CVE-2018-15473 > user@H26 > T1 > user@H18 > T3 > user@H21",
+   "paths": 186,
+   "risk": 1.2541,
+   "scenario": "S1"
+  },
+  {
+   "goal": "G3",
+   "path": "user@H10 > CVE-2018-15473 > user@H26 > T1 > user@H18 > T3 > user@H21",
+   "paths": 144,
+   "risk": 1.9714,
+   "scenario": "S2"
+  }
+ ],
+ "without_unconnected_trusts": {
+  "results": [
+   {
+    "goal": "G1",
+    "path": "none@INTERNET > CVE-2021-41773 > user@H01 > CVE-2012-2122 > user@H20 > CVE-2016-5195 > root@H20",
+    "paths": 6027,
+    "risk": 1.0803,
+    "scenario": "S1"
+   },
+   {
+    "goal": "G1",
+    "path": "user@H10 > CVE-2017-5638 > user@H17 > T9 > user@H20 > CVE-2016-5195 > root@H20",
+    "paths": 2591,
+    "risk": 1.1817,
+    "scenario": "S2"
+   },
+   {
+    "goal": "G2",
+    "path": "none@INTERNET > CVE-2021-26855 > user@H03 > CVE-2020-1472 > root@H13",
+    "paths": 955,
+    "risk": 3.9364,
+    "scenario": "S1"
+   },
+   {
+    "goal": "G2",
+    "path": "user@H10 > CVE-2020-1472 > root@H13",
+    "paths": 454,
+    "risk": 9.3437,
+    "scenario": "S2"
+   },
+   {
+    "goal": "G3",
+    "path": "none@INTERNET > CVE-2019-11510 > root@H04 > CVE-2019-0708 > user@H08 > CVE-2018-15473 > user@H26 > T1 > user@H18 > T3 > user@H21",
+    "paths": 1176,
+    "risk": 1.2541,
+    "scenario": "S1"
+   },
+   {
+    "goal": "G3",
+    "path": "user@H10 > CVE-2018-15473 > user@H26 > T1 > user@H18 > T3 > user@H21",
+    "paths": 532,
+    "risk": 1.9714,
+    "scenario": "S2"
+   }
+  ],
+  "steps": [
+   "T4",
+   "T7",
+   "T8"
+  ]
+ }
+}

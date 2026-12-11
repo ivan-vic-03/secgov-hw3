@@ -1,0 +1,23 @@
+cve,hosts,cwe,cwe_usage,capec_count,chain_techniques,chain_status,technique_source,techniques,vector
+CVE-2011-2523,H05,CWE-78,Allowed,5,,unmapped at ATT&CK: none of 5 CAPEC patterns maps to a current technique,rule A-22,T1190,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+CVE-2012-2122,H20,CWE-287,Discouraged,10,T1040;T1134;T1185;T1505.003;T1548;T1550.001;T1557;T1563,mapped,rule A-22,T1210,AV:N/AC:H/Au:N/C:P/I:P/A:P
+CVE-2016-5195,H20,CWE-362,Allowed-with-Review,2,,unmapped at ATT&CK: none of 2 CAPEC patterns maps to a current technique,ctid-cve,T1068,CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H
+CVE-2017-0144,H07,NVD-CWE-noinfo,,0,,unmapped at CWE: NVD gives NVD-CWE-noinfo,rule A-22,T1210,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+CVE-2017-5638,H17,CWE-755,Discouraged,0,,unmapped at CAPEC: no CAPEC lists CWE-755,ctid-kev,T1005;T1059;T1210,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+CVE-2017-7494,H14,CWE-94,Allowed-with-Review,3,T1027.006;T1027.009;T1564.009,mapped,rule A-22,T1210,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+CVE-2018-15473,H26,CWE-362,Allowed-with-Review,2,,unmapped at ATT&CK: none of 2 CAPEC patterns maps to a current technique,rule A-22,T1210,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+CVE-2018-7600,H24,CWE-20,Discouraged,51,T1027;T1036.001;T1539;T1553.002;T1574.006;T1574.007;T1690,mapped,ctid-kev,T1059;T1210;T1485;T1496,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+CVE-2019-0708,H08,CWE-416,Allowed,0,,unmapped at CAPEC: no CAPEC lists CWE-416,ctid-kev,T1059.004;T1210;T1498,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+CVE-2019-11510,H04,CWE-22,Allowed-with-Review,5,,unmapped at ATT&CK: none of 5 CAPEC patterns maps to a current technique,ctid-kev,T1059;T1083;T1133;T1552.001,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
+CVE-2020-1472,H13,NVD-CWE-noinfo,,0,,unmapped at CWE: NVD gives NVD-CWE-noinfo,ctid-kev,T1021;T1068;T1087.002;T1110;T1210;T1486,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
+CVE-2021-22205,H16,CWE-94,Allowed-with-Review,3,T1027.006;T1027.009;T1564.009,mapped,ctid-kev,T1059;T1210;T1496;T1498,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
+CVE-2021-26855,H03,CWE-918,Allowed,1,,unmapped at ATT&CK: none of 1 CAPEC patterns maps to a current technique,ctid-kev,T1005;T1090;T1133;T1505.003,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+CVE-2021-3156,H11;H25,CWE-193,Allowed,0,,unmapped at CAPEC: no CAPEC lists CWE-193,rule A-22,T1068,CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+CVE-2021-34527,H10,NVD-CWE-noinfo,,0,,unmapped at CWE: NVD gives NVD-CWE-noinfo,rule A-22,T1210,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+CVE-2021-4034,H09;H21,CWE-125;CWE-787,Allowed;Allowed-with-Review,1,,unmapped at ATT&CK: none of 1 CAPEC patterns maps to a current technique,ctid-kev,T1068,CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+CVE-2021-41773,H01,CWE-22,Allowed-with-Review,5,,unmapped at ATT&CK: none of 5 CAPEC patterns maps to a current technique,ctid-kev;rule A-22,T1059;T1190;T1210,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+CVE-2021-43798,H27,CWE-22,Allowed-with-Review,5,,unmapped at ATT&CK: none of 5 CAPEC patterns maps to a current technique,rule A-22,T1210,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+CVE-2021-44228,H19,CWE-20;CWE-400;CWE-502;CWE-917,Discouraged;Discouraged;Allowed;Allowed,55,T1027;T1036.001;T1499;T1539;T1553.002;T1574.006;T1574.007;T1690,mapped,ctid-kev,T1210;T1486;T1496;T1505.003,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
+CVE-2022-0847,H18,CWE-665,Discouraged,2,,unmapped at ATT&CK: none of 2 CAPEC patterns maps to a current technique,rule A-22,T1068,CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+CVE-2022-22965,H23,CWE-94,Allowed-with-Review,3,T1027.006;T1027.009;T1564.009,mapped,ctid-kev,T1059;T1210,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+CVE-2022-26134,H15,CWE-917,Allowed,0,,unmapped at CAPEC: no CAPEC lists CWE-917,ctid-kev,T1210,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H

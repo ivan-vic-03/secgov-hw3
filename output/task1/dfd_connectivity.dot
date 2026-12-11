@@ -1,0 +1,31 @@
+digraph connectivity {
+  graph [rankdir=LR, newrank=true, fontname="Helvetica", nodesep=0.35, ranksep=0.5, pad=0.1, splines=true, labelloc=t, fontsize=15, label="Permitted connections per pair of zones - ACME Retail Ltd - hw network (all 28 rules)"];
+  node  [fontname="Helvetica", shape=box, style="rounded,filled", penwidth=2, fontsize=12];
+  edge  [fontname="Helvetica", fontsize=12];
+  "internet" [color="#d7301f", fillcolor="#fdecea", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD><B>TB-internet</B> (untrusted)</TD></TR><TR><TD>(no hosts modelled)</TD></TR></TABLE>>];
+  "dmz" [color="#d7301f", fillcolor="#fdecea", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD><B>TB-dmz</B> (untrusted)</TD></TR><TR><TD>H01 web-shop<BR/>H02 dns<BR/>H03 mail-gw<BR/>H04 vpn-gw<BR/>H05 ftp-partners<BR/>H06 reverse-proxy</TD></TR></TABLE>>];
+  "corp-lan" [color="#2c7fb8", fillcolor="#e8f1fa", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD><B>TB-corp-lan</B> (trusted)</TD></TR><TR><TD>H07 ws-reception<BR/>H08 ws-finance<BR/>H09 ws-engineer<BR/>H10 ws-hr<BR/>H11 ws-admin<BR/>H12 printer-floor2</TD></TR></TABLE>>];
+  "server-lan" [color="#2c7fb8", fillcolor="#e8f1fa", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD><B>TB-server-lan</B> (trusted)</TD></TR><TR><TD>H13 dc01<BR/>H14 fileserver<BR/>H15 wiki<BR/>H16 gitlab<BR/>H17 app-server<BR/>H18 backup<BR/>H19 log-server</TD></TR></TABLE>>];
+  "dev-lan" [color="#2c7fb8", fillcolor="#e8f1fa", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD><B>TB-dev-lan</B> (trusted)</TD></TR><TR><TD>H23 dev-ws1<BR/>H24 test-cms<BR/>H25 ci-runner</TD></TR></TABLE>>];
+  "db-zone" [color="#2c7fb8", fillcolor="#e8f1fa", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD><B>TB-db-zone</B> (trusted)</TD></TR><TR><TD>H20 db-customers<BR/>H21 db-finance<BR/>H22 db-hr</TD></TR></TABLE>>];
+  "mgmt" [color="#2c7fb8", fillcolor="#e8f1fa", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD><B>TB-mgmt</B> (trusted)</TD></TR><TR><TD>H26 jump-host<BR/>H27 monitoring</TD></TR></TABLE>>];
+  "internet" -> "dmz" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R1-R6"];
+  "dmz" -> "server-lan" [color="#d7301f", fontcolor="#d7301f", penwidth=1.6, label="R7-R9"];
+  "dmz" -> "db-zone" [color="#d7301f", fontcolor="#d7301f", penwidth=1.6, label="R10"];
+  "dmz" -> "corp-lan" [color="#d7301f", fontcolor="#d7301f", penwidth=1.6, label="R11"];
+  "corp-lan" -> "server-lan" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R12"];
+  "corp-lan" -> "dmz" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R13"];
+  "corp-lan" -> "internet" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R14"];
+  "corp-lan" -> "mgmt" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R15"];
+  "server-lan" -> "db-zone" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R16-R18"];
+  "server-lan" -> "server-lan" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R19"];
+  "server-lan" -> "mgmt" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R20"];
+  "dev-lan" -> "server-lan" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R21"];
+  "dev-lan" -> "dmz" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R22"];
+  "dev-lan" -> "internet" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R23"];
+  "mgmt" -> "server-lan" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R24"];
+  "mgmt" -> "db-zone" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R25"];
+  "mgmt" -> "corp-lan" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R26"];
+  "mgmt" -> "dev-lan" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R27"];
+  "server-lan" -> "corp-lan" [color="#444444", fontcolor="#444444", penwidth=1.6, label="R28"];
+}

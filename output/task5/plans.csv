@@ -1,0 +1,14 @@
+plan,method,budget_pct,budget_eur,spent_eur,mitigations,total_risk,risk_reduction,risk_reduction_pct,surviving_paths,pairs_eliminated,stride_eliminated,m14_selected
+baseline,none,0,0,0,,18.7677,0.0,0.0,54016,0,0,no
+exact_30,exact,30,74010,73000,M03 M07 M09 M14 M15,0.9524,17.8153,94.93,4,5,17,yes
+greedy_30,iterative_greedy,30,74010,73000,M01 M03 M07 M09 M14,0.9524,17.8153,94.93,84,5,16,yes
+static_greedy_30,static_greedy,30,74010,72000,M02 M07 M09 M14,1.566,17.2017,91.66,672,4,9,yes
+cvss_first_30,cvss_first,30,74010,67000,M01 M02 M03 M04 M05 M06 M07 M08 M15,3.1532,15.6146,83.2,14,4,59,no
+exact_60,exact,60,148020,73000,M03 M07 M09 M14 M15,0.9524,17.8153,94.93,4,5,17,yes
+exact_60_stride,exact_stride,60,148020,137000,M01 M02 M03 M04 M05 M06 M07 M08 M09 M12 M14 M15,0.9524,17.8153,94.93,4,5,67,yes
+greedy_60,iterative_greedy,60,148020,73000,M01 M03 M07 M09 M14,0.9524,17.8153,94.93,84,5,16,yes
+static_greedy_60,static_greedy,60,148020,126000,M01 M02 M03 M05 M07 M09 M10 M13 M14,0.9524,17.8153,94.93,4,5,30,yes
+cvss_first_60,cvss_first,60,148020,82000,M01 M02 M03 M04 M05 M06 M07 M08 M09 M15,1.9714,16.7963,89.5,4,5,61,no
+exact_30_plus_m17,sensitivity_m17,30,74010,73500,M03 M07 M09 M14 M15 M17,0.9524,17.8153,94.93,2,5,17,yes
+step_stride_30,exact_stride_after_step,30,74010,74000,R15-limited M01 M02 M03 M04 M06 M07 M08 M09 M12 M15,0.0,18.7677,100.0,0,6,57,no
+step_stride_60,exact_stride_after_step,60,148020,129000,R15-limited M01 M02 M03 M04 M05 M06 M07 M08 M09 M11 M12 M15,0.0,18.7677,100.0,0,6,68,no

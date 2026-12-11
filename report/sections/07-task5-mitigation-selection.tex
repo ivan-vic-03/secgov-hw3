@@ -1,0 +1,313 @@
+\section{Task 5: mitigation selection}
+\label{sec:task5}
+
+\input{../output/task5/report.tex}
+
+Mitigation selection closes the threat-modelling loop by turning the attack graph of Task~4
+(Section~\ref{sec:task4}) and the STRIDE threat catalogue of Task~2 (Section~\ref{sec:task2}) into an actionable
+investment plan under budget constraints. The input catalogue lists \tFiveMitigationCount{}~candidate mitigations
+totalling EUR~\tFiveTotalCost{}, spanning \tFiveControlTypeCount{}~control types: host-level vulnerability
+patching, firewall flow blocking, trust relation removal, misconfiguration remediation, time scaling through
+endpoint detection and response (EDR, M14), and detection-only network monitoring (IDS, M18). The governance
+choices that neither the network description nor the risk method~\cite{gonzalez2018,slides-attack-graphs} specify
+are recorded as assumptions A-18 to A-21, A-24 and A-26 (\texttt{docs/assumptions.md}).
+
+\subsection{Approach}
+
+Evaluating any candidate subset of mitigations requires recomputing the MultiGraph and its path risks on a modified
+system model without altering the baseline inputs. Patches remove only the targeted vulnerability on the named host,
+leaving identical CVEs on other hosts untouched (such as \mbox{CVE-2021-4034} on H09 and H21, or
+\mbox{CVE-2021-3156} on H11 and H25). Blocked flows remove exactly the (source, destination, port) connections that M10, M11 and M13 list (A-20), trust
+removals withdraw the listed lateral-movement credentials, and misconfiguration fixes eliminate the named weakness.
+The detection-only IDS (M18) changes neither path feasibility nor attack speed, so the attack graph cannot value
+it: what it buys, the detection of attacks, evidence kept away from the hosts for the Repudiation threats and the
+watch over the flaws that no catalogue patch covers, lies outside this metric.
+
+Two modelling decisions govern how the selection problem is framed. First, the primary objective minimises the
+unweighted sum of the six per-(goal, scenario) maximum path risks, with any unreachable pair assigned zero risk
+(A-18). Because all three goal hosts (H20, H13 and H21) share the maximum criticality of \tFiveGoalCriticality{},
+weighting goals by host criticality yields an identical ranking. Among plans that achieve the same residual risk,
+ties are broken by lowest budget spent, then fewest surviving attack paths, then lexicographical order of
+mitigation identifiers; this prevents spending additional funds for zero goal-risk reduction while still preferring
+plans that remove redundant attack paths at the same cost. Because the goal-risk objective saturates already below
+the 30\% cap, we also compute a secondary 60\% STRIDE-extended exact plan that, among all 60\%-budget subsets
+achieving the minimum goal risk, maximises the number of Task~2 STRIDE threats structurally eliminated (breaking
+ties by lowest cost, fewest surviving paths and lexicographical order, A-18). Second, M14 is applied as the file
+defines it, to every host with its factor (\tFiveMFourteenFactor{}) and to every kind of step, doubling path MTAO
+without changing path count (A-19). Although its text label refers to ``all servers'' and
+``exploit success'', the network model defines no server attribute on hosts, and the assignment describes M14 as an
+EDR deployment that halves attacker speed. As a sensitivity check on the optimal plan, restricting M14 to
+vulnerability steps alone raises residual risk from \tFiveExactThirtyRisk{} to \tFiveMFourteenVulnOnlyRisk{}
+because the unscaled misconfiguration path via MC2 overtakes \mbox{CVE-2018-15473}; scaling vulnerabilities and
+misconfigurations while leaving trust relations unscaled yields \tFiveMFourteenVulnMcRisk{}.
+
+We compare two selection methods at budgets of 30\% (EUR~\tFiveBudgetThirty{}) and 60\%
+(EUR~\tFiveBudgetSixty{}) of the total mitigation cost:
+\begin{itemize}[nosep]
+  \item \textbf{Iterative greedy baseline:} selects at each round the affordable mitigation offering the highest
+    marginal risk reduction per euro on the current mitigated model, stopping once no remaining control strictly
+    reduces risk. For comparison, we also record a \emph{static} greedy variant that ranks controls once against
+    the baseline model and packs them in order.
+  \item \textbf{Exact method:} excludes controls that provably touch no edge on any baseline attack path
+    (\tFivePrunedCount{}~controls: M04, M08, M16 and M18) and solves the remaining \tFiveActiveCount{}~active
+    structural controls to proven global optimality separately with and without M14, cross-checking the winning
+    plan against both exhaustive enumeration and a full attack-graph recomputation.
+\end{itemize}
+
+\subsection{Plans at 30\% and 60\% of the budget}
+
+Table~\ref{tab:task5-plans} compares the baseline against every selection strategy at both budget levels. From a
+baseline risk of \tFiveBaseRisk{} across \tFiveBasePaths{} attack paths, the exact plan at 30\% spends
+EUR~\tFiveExactThirtyCost{} on \tFiveExactThirtyCount{}~controls (\tFiveExactThirtyMids{}) and reduces total goal
+risk by \tFiveExactThirtyRedPct{}\% to \tFiveExactThirtyRisk{}, leaving only \tFiveExactThirtyPaths{} surviving
+paths. Each selected control plays a distinct structural or temporal role: M07 (EUR~\tFiveCostMSeven{}) eliminates
+Zerologon on the domain controller H13 and closes every path to G2; M09 (EUR~\tFiveCostMNine{}) patches the MySQL
+and local kernel flaws on H20 and closes every path to G1; M03 (EUR~\tFiveCostMThree{}) and M15
+(EUR~\tFiveCostMFifteen{}) sever the remaining external entry chains from the internet to G3 via the VPN gateway
+H04 and the monitoring host H27; and M14 (EUR~\tFiveCostMFourteen{}) halves attacker speed on the sole remaining
+insider chain to G3, a role that ends once a step outside the catalogue breaks that chain
+(Section~\ref{sec:q-do}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of mitigation plans at 30\% (EUR~\tFiveBudgetThirty{}) and 60\% (EUR~\tFiveBudgetSixty{})
+    of total mitigation cost: budget spent, selected controls, total residual risk, percentage risk reduction,
+    surviving attack paths and Task~2 STRIDE threats structurally eliminated (``Elim.''). The last two rows are the
+    plans after \tFiveStepRule{} is limited to \tFiveStepKeep{} (A-26, Section~\ref{sec:q-do}), whose spending
+    includes that step, priced as \tFiveStepPricedAs{}.}
+  \label{tab:task5-plans}
+  \scriptsize
+  \tFiveTablePlans{}
+\end{table}
+
+Three governance findings stand out from the comparison:
+\begin{enumerate}[nosep]
+  \item \textbf{Exact versus greedy selection:} At 30\%, iterative greedy achieves the same minimum risk
+    (\tFiveExactThirtyRisk{}) and cost (EUR~\tFiveExactThirtyCost{}) as the exact solver, but chooses
+    \tFiveGreedyThirtyMids{} instead of \tFiveExactThirtyMids{}. Because M01 (web shop H01) and M15 (Grafana H27
+    and Confluence H15) both cost EUR~\tFiveCostMOne{} and equally eliminate the last external path to G3,
+    iterative greedy breaks the tie by identifier and misses that patching H27 also eliminates
+    \tFiveGreedyExtraPaths{}~internal detour paths for the insider scenario S2. The exact solver's tie-break
+    on surviving paths prefers M15, which leaves \tFiveExactThirtyPaths{} paths instead of
+    \tFiveGreedyThirtyPaths{}; but the \tFiveGreedyExtraPaths{}~paths that it removes are detours that change no
+    risk (Section~\ref{sec:task5-critical}),
+    whereas M01 closes the web shop, the internet attacker's way to the application server, the log server and
+    the customer data at user level. The plan of Section~\ref{sec:q-do} patches both. By contrast, static greedy fails to adapt after earlier picks: at
+    30\% it spends EUR~\tFiveStaticThirtyCost{} on \tFiveStaticThirtyMids{}, wasting EUR~\tFiveCostMTwo{} on M02
+    after M07 has already closed G2 and leaving residual risk at \tFiveStaticThirtyRisk{}
+    (\tFiveStaticThirtyPaths{}~paths), while at 60\% it spends EUR~\tFiveStaticSixtyCost{} to reach the same risk
+    that the exact plan achieves for EUR~\tFiveExactThirtyCost{}.
+  \item \textbf{Goal-risk saturation versus 60\% STRIDE breadth:} Under the pure attack-graph goal-risk objective,
+    doubling the budget cap from EUR~\tFiveBudgetThirty{} to EUR~\tFiveBudgetSixty{} yields the same
+    EUR~\tFiveExactSixtyCost{} plan (\tFiveExactThirtyMids{}, risk \tFiveExactSixtyRisk{}). Even applying all
+    \tFiveMitigationCount{}~mitigations cannot reduce goal risk below \tFiveExactSixtyRisk{}, because the
+    highest-risk surviving chain (\texttt{user@H10} $\to$ \mbox{CVE-2018-15473} $\to$ \texttt{user@H26} $\to$
+    T1 $\to$ \texttt{user@H18} $\to$ T3 $\to$ \texttt{user@H21}) contains no vulnerability, flow or trust relation
+    covered by the catalogue. Adding M17 (EUR~\tFiveCostMSeventeen{}, total EUR~\tFivePlusMSeventeenCost{})
+    already halves surviving paths from \tFiveExactThirtyPaths{} to \tFivePlusMSeventeenPaths{} within the 30\%
+    cap. Further catalogue controls are therefore redundant \emph{only for attack-graph goal risk}: when the
+    remaining 60\% budget is evaluated against Task~2 STRIDE threats, the 60\% STRIDE-extended exact plan selects
+    \tFiveExactSixtyStrideCount{}~controls (\tFiveExactSixtyStrideMids{}) for EUR~\tFiveExactSixtyStrideCost{},
+    keeping minimum goal risk (\tFiveExactSixtyStrideRisk{}) and \tFiveExactSixtyStridePaths{} surviving paths
+    while eliminating \tFiveThreatsExtraElimSixty{}~additional Task~2 threats, from \tFiveThreatsElim{} to
+    \tFiveThreatsElimSixty{}. That is one short of the whole catalogue's \tFiveThreatsElimAll{}: the last, the
+    impersonation of the web shop towards the application server (TH-007), needs the segmentation M11
+    (EUR~\tFiveCostMEleven{}), for which the cap leaves no room. The plan omits M13 (EUR~\tFiveCostMThirteen{})
+    and M16 (EUR~\tFiveCostMSixteen{}), which eliminate no further threat or path, and M17, which removes paths
+    but no further threat, so that the rule for ties prefers the cheaper plan. Of the \tFiveThreatsExtraElimSixty{}~threats that it
+    eliminates beyond the 30\% plan, two serve an attacker goal (TH-055 and TH-056, on the domain controller).
+    Section~\ref{sec:q-do} weighs this extension against a step outside the catalogue that breaks the surviving
+    G3/S2 chain, after which the 30\% budget can already go to the threats.
+  \item \textbf{Where automated selection is worth it, and where not:} Across \tFiveBasePaths{} interdependent
+    paths, controls interact non-additively: patching Zerologon (M07) immediately renders M02's standalone
+    goal-risk gain obsolete, and substituting M15 for M01 cuts \tFiveGreedyExtraPaths{}~more paths for the same
+    EUR~\tFiveCostMFifteen{}. Without re-evaluation on the graph, prioritisation loses a great deal: CVSS-first
+    patching leaves residual risk at \tFiveCvssThirtyRisk{} at 30\%, because its order never reaches M09, and
+    \tFiveCvssSixtyRisk{} at 60\%, only because it never considers M14, which is not a patch, while
+    static greedy spends EUR~\tFiveStaticSixtyCost{} at 60\% to achieve what exact selection reaches for
+    EUR~\tFiveExactThirtyCost{}. The exact method itself adds little here: iterative greedy, which also
+    re-evaluates the graph after each pick, reaches the same risk and cost at both budgets, and the exact method
+    only breaks a tie on surviving paths. What changes the plan is not the algorithm but choices that the analyst
+    makes and that no automation settles: how goal risks are aggregated (A-18), how far M14 reaches (A-19), and
+    which privileges an exploit gives (Section~\ref{sec:task4}).
+\end{enumerate}
+
+\subsection{Before and after}
+
+Table~\ref{tab:task5-ba} details the before-and-after risk and surviving path counts for every goal and scenario
+under the exact goal-risk plan (EUR~\tFiveExactThirtyCost{} spent; identical at 30\% and 60\% under A-18). Five of
+the six (goal, scenario) pairs drop to zero risk and zero surviving paths: the external attacker S1 can no longer
+reach any goal (G1, G2 or G3), and the phished insider S2 can no longer reach root on the customer database (G1)
+or the domain controller (G2). Below root, the customer data stay exposed: the spoofing and disclosure of the
+customer database (TH-106, TH-109) keep their triggers T2 and T9 under the 30\% plan, and T2 under the 60\% STRIDE
+plan, whose M12 removes T9. Only G3 under S2 remains reachable, with its risk cut from \tFiveBaseGThreeSTwoRisk{} to
+\tFiveExactThirtyRisk{} and its paths reduced from \tFiveBaseGThreeSTwoPaths{} to \tFiveExactThirtyPaths{}: two
+chains traversing \mbox{CVE-2018-15473} on H26 and two parallel chains traversing MC2, each with or without the
+local kernel escalation \mbox{CVE-2022-0847} on the backup server H18 before using trust relation T3 to reach the
+finance database H21. The 60\% STRIDE-extended plan (EUR~\tFiveExactSixtyStrideCost{}) leaves the same
+\tFiveExactSixtyStridePaths{}~paths: M17, which would remove the two MC2 chains, eliminates no further Task~2
+threat: the spoofing of H26 also comes from T8, which our propagation keeps although the plan leaves no threat on
+its holder H13 (A-21).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Before-and-after attack-graph risk and surviving paths per goal and scenario under the exact optimal
+    plan (\tFiveExactThirtyMids{}, EUR~\tFiveExactThirtyCost{} spent; identical at 30\% and 60\% under the primary
+    goal-risk objective).}
+  \label{tab:task5-ba}
+  \small
+  \tFiveTableBeforeAfter{}
+\end{table}
+
+\subsection{Critical edge or vulnerability}
+\label{sec:task5-critical}
+
+Removing individual elements from the baseline MultiGraph exposes a sharp distinction between breaking the most
+attack paths and reducing maximum goal risk (Table~\ref{tab:task5-critical}). Across all \tFiveBasePaths{} baseline
+paths, the single vulnerability instance whose removal breaks the most paths is \mbox{\tFiveCritVulnId{}}
+(Grafana on \tFiveCritVulnHost{}, CVSS~\tFiveCritVulnCvss{}), which appears on \tFiveCritVulnPaths{} paths
+(\tFiveCritVulnPct{}\% of the total) because \tFiveCritVulnHost{} bridges the server and corporate zones in long
+combinatorial detours; the flaw only discloses files, and it carries these detours only because the rule of
+slide~38 grants it user privileges (Section~\ref{sec:task4}); yet removing it alone produces zero reduction in maximum goal risk, since no highest-risk
+path passes through it. When measured at the level of a single directed edge, the critical edge is
+\tFiveCritEdgeLabel{}, which breaks \tFiveCritEdgePaths{} paths (\tFiveCritEdgePct{}\% of all paths and every path
+to G1) and cuts goal risk by \tFiveCritEdgeRiskRed{} on its own because it is the sole privilege escalation to root
+on the customer database H20. By contrast, \mbox{CVE-2020-1472} (Zerologon on H13, CVSS~\tFiveZerologonCvss{})
+ranks second in paths broken (\tFiveZerologonPaths{}~paths, \tFiveZerologonPct{}\%) and first in solo goal-risk
+reduction (\tFiveZerologonRiskRed{}, or \tFiveZerologonRiskPct{}\% of baseline risk), for just
+EUR~\tFiveCostMSeven{}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Top ten atomic elements (per-host vulnerabilities, trust relations, misconfigurations and flow blocks)
+    ranked by the number of baseline attack paths broken when removed alone, with CVSS base score (where
+    applicable), solo goal-risk reduction and corresponding mitigation.}
+  \label{tab:task5-critical}
+  \small
+  \tFiveTableCritical{}
+\end{table}
+
+This contrast quantitatively demonstrates why patching the highest-CVSS vulnerabilities first is not optimal
+(Table~\ref{tab:task5-cvss}):
+\begin{itemize}[nosep]
+  \item \textbf{Dead ends and unreachable hosts:} Three high-scoring vulnerabilities, \mbox{CVE-2011-2523} on H05 (M04),
+    \mbox{CVE-2022-22965} on H23 and \mbox{CVE-2018-7600} on H24, lie on zero attack paths and yield zero goal
+    risk reduction, because no path from S1 or S2 can leverage them towards any goal.
+  \item \textbf{Combinatorial detours without risk impact:} Log4Shell on H19 (\mbox{CVE-2021-44228},
+    \tFiveLogFourShellPaths{}~paths) and GitLab on H16 (\mbox{CVE-2021-22205}, \tFiveGitLabPaths{}~paths) are
+    both maximum-severity flaws that sit on tens of thousands of detour paths each, yet contribute zero reduction
+    to maximum goal risk (and lack catalogue patches).
+  \item \textbf{Bottlenecks that CVSS ranks low:} Conversely, \mbox{CVE-2016-5195} on H20 (CVSS~\tFiveDirtyCowCvss{}, rank
+    \tFiveDirtyCowCvssRank{} of \tFiveVulnInstanceCount{} by CVSS) is a mandatory choke point for every G1 path,
+    and \mbox{CVE-2018-15473} on H26 (CVSS~\tFiveOpenSshCvss{}, rank \tFiveOpenSshCvssRank{} of
+    \tFiveVulnInstanceCount{}) anchors the sole unmitigated insider chain to G3.
+  \item \textbf{Budgeted outcome:} A naive CVSS-first strategy, which considers patches only and so never M14,
+    spends EUR~\tFiveCvssThirtyCost{} at 30\% on \tFiveCvssThirtyCount{}~high-CVSS patches and then cannot
+    afford M09 (EUR~\tFiveCostMNine{}, max CVSS~\tFiveDirtyCowCvss{}), leaving residual risk at \tFiveCvssThirtyRisk{} (\tFiveCvssThirtyRedPct{}\%
+    reduction, with G1/S2 and G3/S2 still open). Even at 60\% (EUR~\tFiveCvssSixtyCost{} spent), CVSS-first
+    reaches only \tFiveCvssSixtyRisk{} (\tFiveCvssSixtyRedPct{}\% reduction), whereas the exact plan achieves
+    \tFiveExactThirtyRisk{} (\tFiveExactThirtyRedPct{}\% reduction) for EUR~\tFiveExactThirtyCost{}
+    (Table~\ref{tab:task5-plans}). CVSS-first does eliminate more Task~2 threats, \tFiveCvssThirtyElim{} against
+    \tFiveThreatsElim{}; its higher goal risk comes from G1 for the insider (\tFiveCvssThirtyGOneSTwo{}), whose
+    choke point M09 it never reaches, and from G3 for the insider (\tFiveCvssThirtyGThreeSTwo{} against
+    \tFiveExactThirtyRisk{}), which M14, not a patch, halves.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Why CVSS alone misranks remediation priority: representative vulnerability instances from
+    \texttt{data/cvss.csv}~\cite{nvd,cvss31} comparing CVSS rank (out of \tFiveVulnInstanceCount{}~instances),
+    path-breaking rank, solo goal-risk reduction and patch cost (EUR).}
+  \label{tab:task5-cvss}
+  \small
+  \tFiveTableCvss{}
+\end{table}
+
+\subsection{Residual risk and treatment}
+
+Although the 30\% optimal plan eliminates \tFiveExactThirtyRedPct{}\% of multi-step attack-graph goal risk, mapping
+it against the \tFiveThreatsTotal{} STRIDE threats elicited in Task~2 (A-21) reveals substantial residual exposure
+outside the three attacker goals (Table~\ref{tab:task5-residual}). Separating structural trigger removal from M14's
+speed scaling shows that, under the 30\% optimal plan, only \tFiveThreatsElim{}~threats are structurally eliminated
+and \tFiveThreatsPart{}~are partially reduced by removing at least one trigger, whereas \tFiveThreatsSlow{}~remain
+with \emph{all triggers intact} and receive only M14's exploit-speed slowdown (among them \tFiveThreatsSlowRep{}~Repudiation threats, which rest on logs kept locally, on an elevation that hands over
+what a server logs, or on the log server's own alteration), and
+\tFiveThreatsUncov{}~remain completely uncovered. Both the \tFiveThreatsSlow{}~M14-only threats and the
+\tFiveThreatsUncov{}~uncovered threats must therefore be treated as less covered by the 30\% plan. Under the 60\%
+STRIDE-extended plan (EUR~\tFiveExactSixtyStrideCost{}), structural elimination rises to
+\tFiveThreatsElimSixty{}~threats, leaving \tFiveThreatsRemSixty{}~residual threats: \tFiveThreatsPartSixty{}
+partially reduced by trigger removal, \tFiveThreatsSlowSixty{} slowed by M14 only (\tFiveThreatsSlowRepSixty{}~of
+them Repudiation), and \tFiveThreatsUncovSixty{} completely uncovered. With the whole catalogue, \tFiveThreatsElimAll{} threats would be
+eliminated, \tFiveThreatsPartialAll{} only partly reduced, and \tFiveThreatsUncovAll{} not reduced at all, M14's
+slowdown aside.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Residual risk across the \tFiveThreatsTotal{} STRIDE threats of Task~2 by category: under the 30\%
+    optimal plan, threats structurally eliminated (``Elim.''), partially reduced by trigger removal (``Part.''),
+    slowed by M14 only with all triggers intact (``M14''), and uncovered (``Uncov.''); alongside threats eliminated
+    by the 60\% STRIDE-extended plan (``Elim.~(60\%)'') and not reduced by any catalogue control, M14's slowdown
+    aside (``No cat.'').}
+  \label{tab:task5-residual}
+  \small
+  \tFiveTableResidual{}
+\end{table}
+
+The least-covered threats cluster into five structural gaps that the mitigation catalogue omits: (i)~\tFiveUnpatchedVulnCount{}~vulnerability instances with no patch in the catalogue (including
+\mbox{CVE-2021-44228} on the central log server H19, \mbox{CVE-2021-22205} on H16, \mbox{CVE-2022-0847} on H18,
+\mbox{CVE-2021-34527} on H10 and \mbox{CVE-2018-15473} on H26); (ii)~\tFiveUnmitigatedTrustCount{}~trust relations
+with no removal control in the catalogue (T1, T2, T3, T5, T7 and T8, all used in Task~2, of which T1 and T3
+sustain the remaining G3/S2 chain); (iii)~all \tFiveUnencryptedFlowCount{}~unencrypted data flows (F2, F3, F4, F8
+and F10, A-11), and the three senders that nothing authenticates (the customer on F1, H01 on F2 and H19 on F10); (iv)~internet-facing volumetric flooding on public DMZ services and external
+flows (R1--R6, F1, F8 and F9); and (v)~missing central audit logging outside \texttt{server-lan} (A-12). The most severe of these threats, of
+severity 10 or 12, are the spoofing of the customer (TH-001), the flooding of F1 and F9, the tampering and
+disclosure of F2 to F4, the repudiation on both databases (TH-108, TH-114) and the spoofing of the finance
+database (TH-112), which no catalogue control removes, and the flooding of the web shop and of the VPN gateway (TH-011, TH-022) and
+the other spoofing, tampering and disclosure of the two databases, which it removes only in part.
+
+Every residual threat receives one of the course's treatments~\cite{slides-risk-intro,slides-cyber-risk}, by the
+first rule that applies: \emph{transfer} a denial of service whose only remaining trigger is flooding from the
+internet, which no change on the host removes; \emph{avoid} every other threat of the partner FTP service (H05,
+F8, ext-partner); \emph{reduce} every threat of the log server H19 and of the plain-text internal flows F2, F3, F4
+and F10, whatever its severity, because H19 holds the only central evidence (SG6) and Log4Shell gives root on it, and
+encrypting a flow is one change that removes all its threats; \emph{accept} any other threat of low severity, 1 to 3 (Section~\ref{sec:task2}); and \emph{reduce} the
+rest. This is the risk-acceptance
+criterion that Section~\ref{sec:task1} leaves to this task. Low severity implies a host or flow of criticality 3 or
+less, so no threat of a goal is ever accepted; for the goals, every surviving path is unacceptable, since all
+three have the highest criticality (A-05), and Section~\ref{sec:q-do} lists the actions that close the last one.
+The treatment of each threat, for the 30\% plan, the 60\% STRIDE-extended plan and the plan of
+Section~\ref{sec:q-do}, is in \texttt{output/task5/residual.csv}, with the action that removes each of its
+remaining triggers:
+\begin{itemize}[nosep]
+  \item \textbf{Mitigated (\tFiveTreatMitigated{} under 30\%, \tFiveTreatSixtyMitigated{} under 60\% STRIDE):}
+    structurally eliminated by the selected controls, requiring only patch and configuration verification.
+  \item \textbf{Reduce (\tFiveTreatReduce{} under 30\%, \tFiveTreatSixtyReduce{} under 60\% STRIDE):} the
+    threats of the log server H19 and of the flows F2, F3, F4 and F10, and every other threat of medium or high
+    severity.
+    Under the 30\% plan, this encompasses both unselected catalogue controls (M01, M02, M05, M06, M08, M11, M12,
+    M17) and out-of-catalogue actions; under the 60\% STRIDE-extended plan, all of them but M11 and M17 are
+    deployed, leaving \tFiveTreatSixtyReduce{}~threats for M11 (TH-007), M17 and out-of-catalogue remediation. The surviving G3/S2 chain closes
+    with any one of replacing the static credentials T1 or T3 with short-lived ones or restricting the
+    corporate hosts' SSH to H26 (R15), or with an OpenSSH upgrade on H26 (\mbox{CVE-2018-15473}) together with
+    M17; patching Dirty Pipe on H18 (\mbox{CVE-2022-0847}) removes only the variant that escalates there. The rest
+    needs Log4Shell patched on H19 and central audit logging extended beyond \texttt{server-lan} (A-12), TLS on
+    the internal flows F2, F3, F4 and F10 (A-11), the senders authenticated (customer accounts or a confirmation of
+    each order on H01 for TH-001, mutual TLS on F2 and F10 for TH-007 and TH-090, A-11), and the remaining
+    unmitigated hosts patched (H10, H14, H16).
+  \item \textbf{Avoid (\tFiveTreatAvoid{} under 30\%, \tFiveTreatSixtyAvoid{} under 60\% STRIDE):} the other
+    threats of the legacy partner FTP service on H05 and of its unencrypted flow F8 (\texttt{ext-partner}, H05 and
+    F8). The catalogue names M04 ``Retire vsftpd, move to SFTP on H05'', but the model credits it only with the
+    patch of \mbox{CVE-2011-2523} (A-21): the 60\% STRIDE plan leaves the threats that rest on F8 in clear, and
+    avoiding plaintext FTP altogether means carrying out M04 as named, with flow F8 moved to SFTP.
+  \item \textbf{Transfer (\tFiveTreatTransfer{} under 30\%, \tFiveTreatSixtyTransfer{} under 60\% STRIDE):} pure
+    volumetric internet denial-of-service threats on public DMZ services and external flows that host patching
+    cannot prevent (H02, H04, H06, F1, F8 and F9 under 30\%, plus H01, H03 and H05 once M01, M02 and M04 remove
+    their CVEs under 60\% STRIDE); these should be transferred via an upstream CDN/DDoS scrubbing service-level agreement and cyber
+    business-interruption insurance.
+  \item \textbf{Accept (\tFiveTreatAccept{} under 30\%, \tFiveTreatSixtyAccept{} under 60\% STRIDE):} the
+    remaining threats of low severity, formally accepted under periodic review: under 30\%, EternalBlue on the
+    Windows~7 workstation H07 and the local escalations on H09 and on the CI runner H25; under 60\% STRIDE, M05 and
+    M08 eliminate them all.
+\end{itemize}
+
+\clearpage

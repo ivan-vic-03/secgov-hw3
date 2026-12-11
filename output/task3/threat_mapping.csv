@@ -1,0 +1,471 @@
+threat,element,category,trigger,kind,via,host,technique,technique_name,tactic,stride,status,note
+TH-001,ext-customer,Spoofing,F1,unauthenticated,CAPEC-194,,,,,,no technique,CAPEC-194 Fake the Source of Data has no ATT&CK technique in CAPEC 3.9
+TH-002,ext-customer,Repudiation,H01,logging,CVE-2021-41773,H01,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-002,ext-customer,Repudiation,H01,logging,CVE-2021-41773,H01,T1190,Exploit Public-Facing Application,initial-access,Elevation of privilege,mapped,"CTID gives only T1210; H01 is reached from the internet (Task 1), so A-22 adds T1190"
+TH-002,ext-customer,Repudiation,H01,logging,CVE-2021-41773,H01,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,
+TH-002,ext-customer,Repudiation,H01,logging,CAPEC-268,H01,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-002,ext-customer,Repudiation,H01,logging,CAPEC-268,H01,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H01 runs Ubuntu 20.04; kept as given"
+TH-002,ext-customer,Repudiation,H01,logging,CAPEC-268,H01,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-002,ext-customer,Repudiation,H01,logging,CAPEC-268,H01,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H01 runs Ubuntu 20.04; kept as given"
+TH-003,ext-employee,Spoofing,CVE-2019-11510,credentials,CVE-2019-11510,H04,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-003,ext-employee,Spoofing,CVE-2019-11510,credentials,CVE-2019-11510,H04,T1083,File and Directory Discovery,discovery,Information disclosure,mapped,
+TH-003,ext-employee,Spoofing,CVE-2019-11510,credentials,CVE-2019-11510,H04,T1133,External Remote Services,persistence,Tampering,mapped,
+TH-003,ext-employee,Spoofing,CVE-2019-11510,credentials,CVE-2019-11510,H04,T1133,External Remote Services,initial-access,Elevation of privilege,mapped,
+TH-003,ext-employee,Spoofing,CVE-2019-11510,credentials,CVE-2019-11510,H04,T1552.001,Credentials In Files,credential-access,Spoofing,mapped,
+TH-004,ext-employee,Repudiation,H04,logging,CVE-2019-11510,H04,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-004,ext-employee,Repudiation,H04,logging,CVE-2019-11510,H04,T1083,File and Directory Discovery,discovery,Information disclosure,mapped,
+TH-004,ext-employee,Repudiation,H04,logging,CVE-2019-11510,H04,T1133,External Remote Services,persistence,Tampering,mapped,
+TH-004,ext-employee,Repudiation,H04,logging,CVE-2019-11510,H04,T1133,External Remote Services,initial-access,Elevation of privilege,mapped,
+TH-004,ext-employee,Repudiation,H04,logging,CVE-2019-11510,H04,T1552.001,Credentials In Files,credential-access,Spoofing,mapped,
+TH-004,ext-employee,Repudiation,H04,logging,CAPEC-268,H04,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-004,ext-employee,Repudiation,H04,logging,CAPEC-268,H04,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001"
+TH-004,ext-employee,Repudiation,H04,logging,CAPEC-268,H04,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-004,ext-employee,Repudiation,H04,logging,CAPEC-268,H04,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002"
+TH-005,ext-partner,Spoofing,F8,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,credential-access,Spoofing,mapped,
+TH-005,ext-partner,Spoofing,F8,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,collection,Information disclosure,mapped,
+TH-006,ext-partner,Repudiation,H05,logging,CVE-2011-2523,H05,T1190,Exploit Public-Facing Application,initial-access,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H05 reached from the internet
+TH-006,ext-partner,Repudiation,H05,logging,CAPEC-268,H05,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-006,ext-partner,Repudiation,H05,logging,CAPEC-268,H05,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H05 runs Ubuntu 18.04; kept as given"
+TH-006,ext-partner,Repudiation,H05,logging,CAPEC-268,H05,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-006,ext-partner,Repudiation,H05,logging,CAPEC-268,H05,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H05 runs Ubuntu 18.04; kept as given"
+TH-007,H01,Spoofing,F2,unauthenticated,CAPEC-194,,,,,,no technique,CAPEC-194 Fake the Source of Data has no ATT&CK technique in CAPEC 3.9
+TH-008,H01,Tampering,CVE-2021-41773,vulnerability,CVE-2021-41773,H01,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-008,H01,Tampering,CVE-2021-41773,vulnerability,CVE-2021-41773,H01,T1190,Exploit Public-Facing Application,initial-access,Elevation of privilege,mapped,"CTID gives only T1210; H01 is reached from the internet (Task 1), so A-22 adds T1190"
+TH-008,H01,Tampering,CVE-2021-41773,vulnerability,CVE-2021-41773,H01,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,
+TH-009,H01,Repudiation,H01,logging,CVE-2021-41773,H01,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-009,H01,Repudiation,H01,logging,CVE-2021-41773,H01,T1190,Exploit Public-Facing Application,initial-access,Elevation of privilege,mapped,"CTID gives only T1210; H01 is reached from the internet (Task 1), so A-22 adds T1190"
+TH-009,H01,Repudiation,H01,logging,CVE-2021-41773,H01,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,
+TH-009,H01,Repudiation,H01,logging,CAPEC-268,H01,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-009,H01,Repudiation,H01,logging,CAPEC-268,H01,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H01 runs Ubuntu 20.04; kept as given"
+TH-009,H01,Repudiation,H01,logging,CAPEC-268,H01,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-009,H01,Repudiation,H01,logging,CAPEC-268,H01,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H01 runs Ubuntu 20.04; kept as given"
+TH-010,H01,Information disclosure,CVE-2021-41773,vulnerability,CVE-2021-41773,H01,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-010,H01,Information disclosure,CVE-2021-41773,vulnerability,CVE-2021-41773,H01,T1190,Exploit Public-Facing Application,initial-access,Elevation of privilege,mapped,"CTID gives only T1210; H01 is reached from the internet (Task 1), so A-22 adds T1190"
+TH-010,H01,Information disclosure,CVE-2021-41773,vulnerability,CVE-2021-41773,H01,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,
+TH-011,H01,Denial of service,R1,internet,CAPEC-125,H01,T1498.001,Direct Network Flood,impact,Denial of service,mapped,
+TH-011,H01,Denial of service,R1,internet,CAPEC-125,H01,T1499,Endpoint Denial of Service,impact,Denial of service,mapped,
+TH-011,H01,Denial of service,CVE-2021-41773,vulnerability,CVE-2021-41773,H01,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-011,H01,Denial of service,CVE-2021-41773,vulnerability,CVE-2021-41773,H01,T1190,Exploit Public-Facing Application,initial-access,Elevation of privilege,mapped,"CTID gives only T1210; H01 is reached from the internet (Task 1), so A-22 adds T1190"
+TH-011,H01,Denial of service,CVE-2021-41773,vulnerability,CVE-2021-41773,H01,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,
+TH-012,H01,Elevation of privilege,CVE-2021-41773,vulnerability,CVE-2021-41773,H01,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-012,H01,Elevation of privilege,CVE-2021-41773,vulnerability,CVE-2021-41773,H01,T1190,Exploit Public-Facing Application,initial-access,Elevation of privilege,mapped,"CTID gives only T1210; H01 is reached from the internet (Task 1), so A-22 adds T1190"
+TH-012,H01,Elevation of privilege,CVE-2021-41773,vulnerability,CVE-2021-41773,H01,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,
+TH-013,H02,Denial of service,R4,internet,CAPEC-125,H02,T1498.001,Direct Network Flood,impact,Denial of service,mapped,
+TH-013,H02,Denial of service,R4,internet,CAPEC-125,H02,T1499,Endpoint Denial of Service,impact,Denial of service,mapped,
+TH-014,H03,Tampering,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1005,Data from Local System,collection,Information disclosure,mapped,
+TH-014,H03,Tampering,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1090,Proxy,command-and-control,Tampering,mapped,
+TH-014,H03,Tampering,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1133,External Remote Services,persistence,Tampering,mapped,
+TH-014,H03,Tampering,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1133,External Remote Services,initial-access,Elevation of privilege,mapped,
+TH-014,H03,Tampering,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1505.003,Web Shell,persistence,Tampering,mapped,
+TH-015,H03,Repudiation,H03,logging,CVE-2021-26855,H03,T1005,Data from Local System,collection,Information disclosure,mapped,
+TH-015,H03,Repudiation,H03,logging,CVE-2021-26855,H03,T1090,Proxy,command-and-control,Tampering,mapped,
+TH-015,H03,Repudiation,H03,logging,CVE-2021-26855,H03,T1133,External Remote Services,persistence,Tampering,mapped,
+TH-015,H03,Repudiation,H03,logging,CVE-2021-26855,H03,T1133,External Remote Services,initial-access,Elevation of privilege,mapped,
+TH-015,H03,Repudiation,H03,logging,CVE-2021-26855,H03,T1505.003,Web Shell,persistence,Tampering,mapped,
+TH-015,H03,Repudiation,H03,logging,CAPEC-268,H03,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-015,H03,Repudiation,H03,logging,CAPEC-268,H03,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001"
+TH-015,H03,Repudiation,H03,logging,CAPEC-268,H03,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-015,H03,Repudiation,H03,logging,CAPEC-268,H03,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H03 runs Windows Server 2016; kept as given"
+TH-016,H03,Information disclosure,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1005,Data from Local System,collection,Information disclosure,mapped,
+TH-016,H03,Information disclosure,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1090,Proxy,command-and-control,Tampering,mapped,
+TH-016,H03,Information disclosure,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1133,External Remote Services,persistence,Tampering,mapped,
+TH-016,H03,Information disclosure,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1133,External Remote Services,initial-access,Elevation of privilege,mapped,
+TH-016,H03,Information disclosure,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1505.003,Web Shell,persistence,Tampering,mapped,
+TH-017,H03,Denial of service,R2,internet,CAPEC-125,H03,T1498.001,Direct Network Flood,impact,Denial of service,mapped,
+TH-017,H03,Denial of service,R2,internet,CAPEC-125,H03,T1499,Endpoint Denial of Service,impact,Denial of service,mapped,
+TH-017,H03,Denial of service,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1005,Data from Local System,collection,Information disclosure,mapped,
+TH-017,H03,Denial of service,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1090,Proxy,command-and-control,Tampering,mapped,
+TH-017,H03,Denial of service,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1133,External Remote Services,persistence,Tampering,mapped,
+TH-017,H03,Denial of service,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1133,External Remote Services,initial-access,Elevation of privilege,mapped,
+TH-017,H03,Denial of service,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1505.003,Web Shell,persistence,Tampering,mapped,
+TH-018,H03,Elevation of privilege,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1005,Data from Local System,collection,Information disclosure,mapped,
+TH-018,H03,Elevation of privilege,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1090,Proxy,command-and-control,Tampering,mapped,
+TH-018,H03,Elevation of privilege,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1133,External Remote Services,persistence,Tampering,mapped,
+TH-018,H03,Elevation of privilege,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1133,External Remote Services,initial-access,Elevation of privilege,mapped,
+TH-018,H03,Elevation of privilege,CVE-2021-26855,vulnerability,CVE-2021-26855,H03,T1505.003,Web Shell,persistence,Tampering,mapped,
+TH-019,H04,Tampering,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-019,H04,Tampering,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1083,File and Directory Discovery,discovery,Information disclosure,mapped,
+TH-019,H04,Tampering,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1133,External Remote Services,persistence,Tampering,mapped,
+TH-019,H04,Tampering,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1133,External Remote Services,initial-access,Elevation of privilege,mapped,
+TH-019,H04,Tampering,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1552.001,Credentials In Files,credential-access,Spoofing,mapped,
+TH-020,H04,Repudiation,H04,logging,CVE-2019-11510,H04,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-020,H04,Repudiation,H04,logging,CVE-2019-11510,H04,T1083,File and Directory Discovery,discovery,Information disclosure,mapped,
+TH-020,H04,Repudiation,H04,logging,CVE-2019-11510,H04,T1133,External Remote Services,persistence,Tampering,mapped,
+TH-020,H04,Repudiation,H04,logging,CVE-2019-11510,H04,T1133,External Remote Services,initial-access,Elevation of privilege,mapped,
+TH-020,H04,Repudiation,H04,logging,CVE-2019-11510,H04,T1552.001,Credentials In Files,credential-access,Spoofing,mapped,
+TH-020,H04,Repudiation,H04,logging,CAPEC-268,H04,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-020,H04,Repudiation,H04,logging,CAPEC-268,H04,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001"
+TH-020,H04,Repudiation,H04,logging,CAPEC-268,H04,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-020,H04,Repudiation,H04,logging,CAPEC-268,H04,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002"
+TH-021,H04,Information disclosure,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-021,H04,Information disclosure,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1083,File and Directory Discovery,discovery,Information disclosure,mapped,
+TH-021,H04,Information disclosure,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1133,External Remote Services,persistence,Tampering,mapped,
+TH-021,H04,Information disclosure,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1133,External Remote Services,initial-access,Elevation of privilege,mapped,
+TH-021,H04,Information disclosure,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1552.001,Credentials In Files,credential-access,Spoofing,mapped,
+TH-022,H04,Denial of service,R3,internet,CAPEC-125,H04,T1498.001,Direct Network Flood,impact,Denial of service,mapped,
+TH-022,H04,Denial of service,R3,internet,CAPEC-125,H04,T1499,Endpoint Denial of Service,impact,Denial of service,mapped,
+TH-022,H04,Denial of service,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-022,H04,Denial of service,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1083,File and Directory Discovery,discovery,Information disclosure,mapped,
+TH-022,H04,Denial of service,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1133,External Remote Services,persistence,Tampering,mapped,
+TH-022,H04,Denial of service,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1133,External Remote Services,initial-access,Elevation of privilege,mapped,
+TH-022,H04,Denial of service,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1552.001,Credentials In Files,credential-access,Spoofing,mapped,
+TH-023,H04,Elevation of privilege,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-023,H04,Elevation of privilege,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1083,File and Directory Discovery,discovery,Information disclosure,mapped,
+TH-023,H04,Elevation of privilege,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1133,External Remote Services,persistence,Tampering,mapped,
+TH-023,H04,Elevation of privilege,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1133,External Remote Services,initial-access,Elevation of privilege,mapped,
+TH-023,H04,Elevation of privilege,CVE-2019-11510,vulnerability,CVE-2019-11510,H04,T1552.001,Credentials In Files,credential-access,Spoofing,mapped,
+TH-024,H05,Tampering,CVE-2011-2523,vulnerability,CVE-2011-2523,H05,T1190,Exploit Public-Facing Application,initial-access,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H05 reached from the internet
+TH-025,H05,Repudiation,H05,logging,CVE-2011-2523,H05,T1190,Exploit Public-Facing Application,initial-access,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H05 reached from the internet
+TH-025,H05,Repudiation,H05,logging,CAPEC-268,H05,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-025,H05,Repudiation,H05,logging,CAPEC-268,H05,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H05 runs Ubuntu 18.04; kept as given"
+TH-025,H05,Repudiation,H05,logging,CAPEC-268,H05,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-025,H05,Repudiation,H05,logging,CAPEC-268,H05,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H05 runs Ubuntu 18.04; kept as given"
+TH-026,H05,Information disclosure,CVE-2011-2523,vulnerability,CVE-2011-2523,H05,T1190,Exploit Public-Facing Application,initial-access,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H05 reached from the internet
+TH-027,H05,Denial of service,R5,internet,CAPEC-125,H05,T1498.001,Direct Network Flood,impact,Denial of service,mapped,
+TH-027,H05,Denial of service,R5,internet,CAPEC-125,H05,T1499,Endpoint Denial of Service,impact,Denial of service,mapped,
+TH-027,H05,Denial of service,CVE-2011-2523,vulnerability,CVE-2011-2523,H05,T1190,Exploit Public-Facing Application,initial-access,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H05 reached from the internet
+TH-028,H05,Elevation of privilege,CVE-2011-2523,vulnerability,CVE-2011-2523,H05,T1190,Exploit Public-Facing Application,initial-access,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H05 reached from the internet
+TH-029,H06,Denial of service,R6,internet,CAPEC-125,H06,T1498.001,Direct Network Flood,impact,Denial of service,mapped,
+TH-029,H06,Denial of service,R6,internet,CAPEC-125,H06,T1499,Endpoint Denial of Service,impact,Denial of service,mapped,
+TH-030,H07,Tampering,CVE-2017-0144,vulnerability,CVE-2017-0144,H07,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H07 not reached from the internet
+TH-031,H07,Repudiation,H07,logging,CVE-2017-0144,H07,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H07 not reached from the internet
+TH-031,H07,Repudiation,H07,logging,CAPEC-268,H07,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-031,H07,Repudiation,H07,logging,CAPEC-268,H07,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001"
+TH-031,H07,Repudiation,H07,logging,CAPEC-268,H07,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-031,H07,Repudiation,H07,logging,CAPEC-268,H07,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H07 runs Windows 7; kept as given"
+TH-032,H07,Information disclosure,CVE-2017-0144,vulnerability,CVE-2017-0144,H07,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H07 not reached from the internet
+TH-033,H07,Denial of service,CVE-2017-0144,vulnerability,CVE-2017-0144,H07,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H07 not reached from the internet
+TH-034,H07,Elevation of privilege,CVE-2017-0144,vulnerability,CVE-2017-0144,H07,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H07 not reached from the internet
+TH-035,H08,Tampering,CVE-2019-0708,vulnerability,CVE-2019-0708,H08,T1059.004,Unix Shell,execution,Tampering,mapped,"T1059.004 is for ESXi, Linux, macOS, Network Devices, but H08 runs Windows 7; kept as given"
+TH-035,H08,Tampering,CVE-2019-0708,vulnerability,CVE-2019-0708,H08,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1133; H08 is not reached from the internet (Task 1), so A-22"
+TH-035,H08,Tampering,CVE-2019-0708,vulnerability,CVE-2019-0708,H08,T1498,Network Denial of Service,impact,Denial of service,mapped,
+TH-036,H08,Repudiation,H08,logging,CVE-2019-0708,H08,T1059.004,Unix Shell,execution,Tampering,mapped,"T1059.004 is for ESXi, Linux, macOS, Network Devices, but H08 runs Windows 7; kept as given"
+TH-036,H08,Repudiation,H08,logging,CVE-2019-0708,H08,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1133; H08 is not reached from the internet (Task 1), so A-22"
+TH-036,H08,Repudiation,H08,logging,CVE-2019-0708,H08,T1498,Network Denial of Service,impact,Denial of service,mapped,
+TH-036,H08,Repudiation,H08,logging,CAPEC-268,H08,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-036,H08,Repudiation,H08,logging,CAPEC-268,H08,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001"
+TH-036,H08,Repudiation,H08,logging,CAPEC-268,H08,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-036,H08,Repudiation,H08,logging,CAPEC-268,H08,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H08 runs Windows 7; kept as given"
+TH-037,H08,Information disclosure,CVE-2019-0708,vulnerability,CVE-2019-0708,H08,T1059.004,Unix Shell,execution,Tampering,mapped,"T1059.004 is for ESXi, Linux, macOS, Network Devices, but H08 runs Windows 7; kept as given"
+TH-037,H08,Information disclosure,CVE-2019-0708,vulnerability,CVE-2019-0708,H08,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1133; H08 is not reached from the internet (Task 1), so A-22"
+TH-037,H08,Information disclosure,CVE-2019-0708,vulnerability,CVE-2019-0708,H08,T1498,Network Denial of Service,impact,Denial of service,mapped,
+TH-038,H08,Denial of service,CVE-2019-0708,vulnerability,CVE-2019-0708,H08,T1059.004,Unix Shell,execution,Tampering,mapped,"T1059.004 is for ESXi, Linux, macOS, Network Devices, but H08 runs Windows 7; kept as given"
+TH-038,H08,Denial of service,CVE-2019-0708,vulnerability,CVE-2019-0708,H08,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1133; H08 is not reached from the internet (Task 1), so A-22"
+TH-038,H08,Denial of service,CVE-2019-0708,vulnerability,CVE-2019-0708,H08,T1498,Network Denial of Service,impact,Denial of service,mapped,
+TH-039,H08,Elevation of privilege,CVE-2019-0708,vulnerability,CVE-2019-0708,H08,T1059.004,Unix Shell,execution,Tampering,mapped,"T1059.004 is for ESXi, Linux, macOS, Network Devices, but H08 runs Windows 7; kept as given"
+TH-039,H08,Elevation of privilege,CVE-2019-0708,vulnerability,CVE-2019-0708,H08,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1133; H08 is not reached from the internet (Task 1), so A-22"
+TH-039,H08,Elevation of privilege,CVE-2019-0708,vulnerability,CVE-2019-0708,H08,T1498,Network Denial of Service,impact,Denial of service,mapped,
+TH-040,H09,Tampering,CVE-2021-4034,vulnerability,CVE-2021-4034,H09,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,H09 is reached by no host and no trust relation (Task 1): counted as what the weakness would give
+TH-041,H09,Repudiation,H09,logging,CVE-2021-4034,H09,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,H09 is reached by no host and no trust relation (Task 1): counted as what the weakness would give
+TH-041,H09,Repudiation,H09,logging,CAPEC-268,H09,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-041,H09,Repudiation,H09,logging,CAPEC-268,H09,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H09 runs Ubuntu 20.04; kept as given"
+TH-041,H09,Repudiation,H09,logging,CAPEC-268,H09,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-041,H09,Repudiation,H09,logging,CAPEC-268,H09,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H09 runs Ubuntu 20.04; kept as given"
+TH-042,H09,Information disclosure,CVE-2021-4034,vulnerability,CVE-2021-4034,H09,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,H09 is reached by no host and no trust relation (Task 1): counted as what the weakness would give
+TH-043,H09,Denial of service,CVE-2021-4034,vulnerability,CVE-2021-4034,H09,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,H09 is reached by no host and no trust relation (Task 1): counted as what the weakness would give
+TH-044,H09,Elevation of privilege,CVE-2021-4034,vulnerability,CVE-2021-4034,H09,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,H09 is reached by no host and no trust relation (Task 1): counted as what the weakness would give
+TH-045,H10,Tampering,CVE-2021-34527,vulnerability,CVE-2021-34527,H10,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H10 not reached from the internet
+TH-046,H10,Repudiation,H10,logging,CVE-2021-34527,H10,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H10 not reached from the internet
+TH-046,H10,Repudiation,H10,logging,CAPEC-268,H10,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-046,H10,Repudiation,H10,logging,CAPEC-268,H10,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001"
+TH-046,H10,Repudiation,H10,logging,CAPEC-268,H10,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-046,H10,Repudiation,H10,logging,CAPEC-268,H10,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H10 runs Windows 10 1909; kept as given"
+TH-047,H10,Information disclosure,CVE-2021-34527,vulnerability,CVE-2021-34527,H10,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H10 not reached from the internet
+TH-048,H10,Denial of service,CVE-2021-34527,vulnerability,CVE-2021-34527,H10,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H10 not reached from the internet
+TH-049,H10,Elevation of privilege,CVE-2021-34527,vulnerability,CVE-2021-34527,H10,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H10 not reached from the internet
+TH-050,H11,Tampering,CVE-2021-3156,vulnerability,CVE-2021-3156,H11,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H11 not reached from the internet
+TH-051,H11,Repudiation,H11,logging,CVE-2021-3156,H11,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H11 not reached from the internet
+TH-051,H11,Repudiation,H11,logging,CAPEC-268,H11,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-051,H11,Repudiation,H11,logging,CAPEC-268,H11,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H11 runs Ubuntu 20.04; kept as given"
+TH-051,H11,Repudiation,H11,logging,CAPEC-268,H11,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-051,H11,Repudiation,H11,logging,CAPEC-268,H11,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H11 runs Ubuntu 20.04; kept as given"
+TH-052,H11,Information disclosure,CVE-2021-3156,vulnerability,CVE-2021-3156,H11,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H11 not reached from the internet
+TH-053,H11,Denial of service,CVE-2021-3156,vulnerability,CVE-2021-3156,H11,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H11 not reached from the internet
+TH-054,H11,Elevation of privilege,CVE-2021-3156,vulnerability,CVE-2021-3156,H11,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H11 not reached from the internet
+TH-055,H13,Spoofing,T6,trust,CAPEC-560,H13,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H13 not reached from the internet (Task 1)
+TH-055,H13,Spoofing,T6,trust,CAPEC-560,H13,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H13 not reached from the internet (Task 1)
+TH-055,H13,Spoofing,T6,trust,CAPEC-560,H13,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H13 not reached from the internet (Task 1)
+TH-056,H13,Tampering,T6,trust,CAPEC-560,H13,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H13 not reached from the internet (Task 1)
+TH-056,H13,Tampering,T6,trust,CAPEC-560,H13,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H13 not reached from the internet (Task 1)
+TH-056,H13,Tampering,T6,trust,CAPEC-560,H13,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H13 not reached from the internet (Task 1)
+TH-056,H13,Tampering,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1021,Remote Services,lateral-movement,Elevation of privilege,mapped,
+TH-056,H13,Tampering,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-056,H13,Tampering,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1087.002,Domain Account,discovery,Information disclosure,mapped,
+TH-056,H13,Tampering,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1110,Brute Force,credential-access,Spoofing,mapped,
+TH-056,H13,Tampering,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1133; H13 is not reached from the internet (Task 1), so A-22"
+TH-056,H13,Tampering,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1486,Data Encrypted for Impact,impact,Denial of service,mapped,
+TH-057,H13,Repudiation,H13,logging,CVE-2020-1472,H13,T1021,Remote Services,lateral-movement,Elevation of privilege,mapped,
+TH-057,H13,Repudiation,H13,logging,CVE-2020-1472,H13,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-057,H13,Repudiation,H13,logging,CVE-2020-1472,H13,T1087.002,Domain Account,discovery,Information disclosure,mapped,
+TH-057,H13,Repudiation,H13,logging,CVE-2020-1472,H13,T1110,Brute Force,credential-access,Spoofing,mapped,
+TH-057,H13,Repudiation,H13,logging,CVE-2020-1472,H13,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1133; H13 is not reached from the internet (Task 1), so A-22"
+TH-057,H13,Repudiation,H13,logging,CVE-2020-1472,H13,T1486,Data Encrypted for Impact,impact,Denial of service,mapped,
+TH-057,H13,Repudiation,H13,logging,CAPEC-268,H13,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-057,H13,Repudiation,H13,logging,CAPEC-268,H13,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001"
+TH-057,H13,Repudiation,H13,logging,CAPEC-268,H13,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-057,H13,Repudiation,H13,logging,CAPEC-268,H13,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H13 runs Windows Server 2016; kept as given"
+TH-058,H13,Information disclosure,T6,trust,CAPEC-560,H13,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H13 not reached from the internet (Task 1)
+TH-058,H13,Information disclosure,T6,trust,CAPEC-560,H13,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H13 not reached from the internet (Task 1)
+TH-058,H13,Information disclosure,T6,trust,CAPEC-560,H13,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H13 not reached from the internet (Task 1)
+TH-058,H13,Information disclosure,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1021,Remote Services,lateral-movement,Elevation of privilege,mapped,
+TH-058,H13,Information disclosure,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-058,H13,Information disclosure,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1087.002,Domain Account,discovery,Information disclosure,mapped,
+TH-058,H13,Information disclosure,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1110,Brute Force,credential-access,Spoofing,mapped,
+TH-058,H13,Information disclosure,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1133; H13 is not reached from the internet (Task 1), so A-22"
+TH-058,H13,Information disclosure,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1486,Data Encrypted for Impact,impact,Denial of service,mapped,
+TH-059,H13,Denial of service,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1021,Remote Services,lateral-movement,Elevation of privilege,mapped,
+TH-059,H13,Denial of service,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-059,H13,Denial of service,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1087.002,Domain Account,discovery,Information disclosure,mapped,
+TH-059,H13,Denial of service,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1110,Brute Force,credential-access,Spoofing,mapped,
+TH-059,H13,Denial of service,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1133; H13 is not reached from the internet (Task 1), so A-22"
+TH-059,H13,Denial of service,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1486,Data Encrypted for Impact,impact,Denial of service,mapped,
+TH-060,H13,Elevation of privilege,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1021,Remote Services,lateral-movement,Elevation of privilege,mapped,
+TH-060,H13,Elevation of privilege,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-060,H13,Elevation of privilege,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1087.002,Domain Account,discovery,Information disclosure,mapped,
+TH-060,H13,Elevation of privilege,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1110,Brute Force,credential-access,Spoofing,mapped,
+TH-060,H13,Elevation of privilege,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1133; H13 is not reached from the internet (Task 1), so A-22"
+TH-060,H13,Elevation of privilege,CVE-2020-1472,vulnerability,CVE-2020-1472,H13,T1486,Data Encrypted for Impact,impact,Denial of service,mapped,
+TH-061,H14,Spoofing,T7,trust,CAPEC-560,H14,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H14 not reached from the internet (Task 1)
+TH-061,H14,Spoofing,T7,trust,CAPEC-560,H14,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H14 not reached from the internet (Task 1)
+TH-061,H14,Spoofing,T7,trust,CAPEC-560,H14,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H14 not reached from the internet (Task 1)
+TH-062,H14,Tampering,T7,trust,CAPEC-560,H14,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H14 not reached from the internet (Task 1)
+TH-062,H14,Tampering,T7,trust,CAPEC-560,H14,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H14 not reached from the internet (Task 1)
+TH-062,H14,Tampering,T7,trust,CAPEC-560,H14,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H14 not reached from the internet (Task 1)
+TH-062,H14,Tampering,CVE-2017-7494,vulnerability,CVE-2017-7494,H14,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H14 not reached from the internet
+TH-063,H14,Repudiation,H14,logging,CVE-2017-7494,H14,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H14 not reached from the internet
+TH-063,H14,Repudiation,H14,logging,CAPEC-268,H14,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-063,H14,Repudiation,H14,logging,CAPEC-268,H14,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H14 runs Ubuntu 16.04; kept as given"
+TH-063,H14,Repudiation,H14,logging,CAPEC-268,H14,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-063,H14,Repudiation,H14,logging,CAPEC-268,H14,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H14 runs Ubuntu 16.04; kept as given"
+TH-064,H14,Information disclosure,T7,trust,CAPEC-560,H14,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H14 not reached from the internet (Task 1)
+TH-064,H14,Information disclosure,T7,trust,CAPEC-560,H14,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H14 not reached from the internet (Task 1)
+TH-064,H14,Information disclosure,T7,trust,CAPEC-560,H14,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H14 not reached from the internet (Task 1)
+TH-064,H14,Information disclosure,CVE-2017-7494,vulnerability,CVE-2017-7494,H14,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H14 not reached from the internet
+TH-065,H14,Denial of service,CVE-2017-7494,vulnerability,CVE-2017-7494,H14,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H14 not reached from the internet
+TH-066,H14,Elevation of privilege,CVE-2017-7494,vulnerability,CVE-2017-7494,H14,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H14 not reached from the internet
+TH-067,H15,Tampering,CVE-2022-26134,vulnerability,CVE-2022-26134,H15,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H15 is not reached from the internet (Task 1), so A-22"
+TH-068,H15,Repudiation,H15,logging,CVE-2022-26134,H15,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H15 is not reached from the internet (Task 1), so A-22"
+TH-068,H15,Repudiation,H15,logging,CAPEC-268,H15,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-068,H15,Repudiation,H15,logging,CAPEC-268,H15,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H15 runs Ubuntu 20.04; kept as given"
+TH-068,H15,Repudiation,H15,logging,CAPEC-268,H15,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-068,H15,Repudiation,H15,logging,CAPEC-268,H15,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H15 runs Ubuntu 20.04; kept as given"
+TH-069,H15,Information disclosure,CVE-2022-26134,vulnerability,CVE-2022-26134,H15,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H15 is not reached from the internet (Task 1), so A-22"
+TH-070,H15,Denial of service,CVE-2022-26134,vulnerability,CVE-2022-26134,H15,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H15 is not reached from the internet (Task 1), so A-22"
+TH-071,H15,Elevation of privilege,CVE-2022-26134,vulnerability,CVE-2022-26134,H15,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H15 is not reached from the internet (Task 1), so A-22"
+TH-072,H16,Spoofing,T5,trust,CAPEC-560,H16,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H16 not reached from the internet (Task 1)
+TH-072,H16,Spoofing,T5,trust,CAPEC-560,H16,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H16 not reached from the internet (Task 1)
+TH-072,H16,Spoofing,T5,trust,CAPEC-560,H16,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H16 not reached from the internet (Task 1)
+TH-073,H16,Tampering,T5,trust,CAPEC-560,H16,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H16 not reached from the internet (Task 1)
+TH-073,H16,Tampering,T5,trust,CAPEC-560,H16,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H16 not reached from the internet (Task 1)
+TH-073,H16,Tampering,T5,trust,CAPEC-560,H16,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H16 not reached from the internet (Task 1)
+TH-073,H16,Tampering,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-073,H16,Tampering,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H16 is not reached from the internet (Task 1), so A-22"
+TH-073,H16,Tampering,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1496,Resource Hijacking,impact,Denial of service,mapped,
+TH-073,H16,Tampering,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1498,Network Denial of Service,impact,Denial of service,mapped,
+TH-074,H16,Repudiation,H16,logging,CVE-2021-22205,H16,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-074,H16,Repudiation,H16,logging,CVE-2021-22205,H16,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H16 is not reached from the internet (Task 1), so A-22"
+TH-074,H16,Repudiation,H16,logging,CVE-2021-22205,H16,T1496,Resource Hijacking,impact,Denial of service,mapped,
+TH-074,H16,Repudiation,H16,logging,CVE-2021-22205,H16,T1498,Network Denial of Service,impact,Denial of service,mapped,
+TH-074,H16,Repudiation,H16,logging,CAPEC-268,H16,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-074,H16,Repudiation,H16,logging,CAPEC-268,H16,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H16 runs Ubuntu 20.04; kept as given"
+TH-074,H16,Repudiation,H16,logging,CAPEC-268,H16,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-074,H16,Repudiation,H16,logging,CAPEC-268,H16,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H16 runs Ubuntu 20.04; kept as given"
+TH-075,H16,Information disclosure,T5,trust,CAPEC-560,H16,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H16 not reached from the internet (Task 1)
+TH-075,H16,Information disclosure,T5,trust,CAPEC-560,H16,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H16 not reached from the internet (Task 1)
+TH-075,H16,Information disclosure,T5,trust,CAPEC-560,H16,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H16 not reached from the internet (Task 1)
+TH-075,H16,Information disclosure,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-075,H16,Information disclosure,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H16 is not reached from the internet (Task 1), so A-22"
+TH-075,H16,Information disclosure,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1496,Resource Hijacking,impact,Denial of service,mapped,
+TH-075,H16,Information disclosure,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1498,Network Denial of Service,impact,Denial of service,mapped,
+TH-076,H16,Denial of service,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-076,H16,Denial of service,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H16 is not reached from the internet (Task 1), so A-22"
+TH-076,H16,Denial of service,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1496,Resource Hijacking,impact,Denial of service,mapped,
+TH-076,H16,Denial of service,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1498,Network Denial of Service,impact,Denial of service,mapped,
+TH-077,H16,Elevation of privilege,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-077,H16,Elevation of privilege,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H16 is not reached from the internet (Task 1), so A-22"
+TH-077,H16,Elevation of privilege,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1496,Resource Hijacking,impact,Denial of service,mapped,
+TH-077,H16,Elevation of privilege,CVE-2021-22205,vulnerability,CVE-2021-22205,H16,T1498,Network Denial of Service,impact,Denial of service,mapped,
+TH-078,H17,Spoofing,T4,trust,CAPEC-560,H17,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H17 not reached from the internet (Task 1)
+TH-078,H17,Spoofing,T4,trust,CAPEC-560,H17,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H17 not reached from the internet (Task 1)
+TH-078,H17,Spoofing,T4,trust,CAPEC-560,H17,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H17 not reached from the internet (Task 1)
+TH-079,H17,Tampering,T4,trust,CAPEC-560,H17,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H17 not reached from the internet (Task 1)
+TH-079,H17,Tampering,T4,trust,CAPEC-560,H17,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H17 not reached from the internet (Task 1)
+TH-079,H17,Tampering,T4,trust,CAPEC-560,H17,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H17 not reached from the internet (Task 1)
+TH-079,H17,Tampering,CVE-2017-5638,vulnerability,CVE-2017-5638,H17,T1005,Data from Local System,collection,Information disclosure,mapped,
+TH-079,H17,Tampering,CVE-2017-5638,vulnerability,CVE-2017-5638,H17,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-079,H17,Tampering,CVE-2017-5638,vulnerability,CVE-2017-5638,H17,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H17 is not reached from the internet (Task 1), so A-22"
+TH-080,H17,Repudiation,H17,logging,CVE-2017-5638,H17,T1005,Data from Local System,collection,Information disclosure,mapped,
+TH-080,H17,Repudiation,H17,logging,CVE-2017-5638,H17,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-080,H17,Repudiation,H17,logging,CVE-2017-5638,H17,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H17 is not reached from the internet (Task 1), so A-22"
+TH-080,H17,Repudiation,H17,logging,CAPEC-268,H17,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-080,H17,Repudiation,H17,logging,CAPEC-268,H17,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H17 runs Ubuntu 18.04; kept as given"
+TH-080,H17,Repudiation,H17,logging,CAPEC-268,H17,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-080,H17,Repudiation,H17,logging,CAPEC-268,H17,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H17 runs Ubuntu 18.04; kept as given"
+TH-081,H17,Information disclosure,T4,trust,CAPEC-560,H17,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H17 not reached from the internet (Task 1)
+TH-081,H17,Information disclosure,T4,trust,CAPEC-560,H17,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H17 not reached from the internet (Task 1)
+TH-081,H17,Information disclosure,T4,trust,CAPEC-560,H17,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H17 not reached from the internet (Task 1)
+TH-081,H17,Information disclosure,CVE-2017-5638,vulnerability,CVE-2017-5638,H17,T1005,Data from Local System,collection,Information disclosure,mapped,
+TH-081,H17,Information disclosure,CVE-2017-5638,vulnerability,CVE-2017-5638,H17,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-081,H17,Information disclosure,CVE-2017-5638,vulnerability,CVE-2017-5638,H17,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H17 is not reached from the internet (Task 1), so A-22"
+TH-082,H17,Denial of service,CVE-2017-5638,vulnerability,CVE-2017-5638,H17,T1005,Data from Local System,collection,Information disclosure,mapped,
+TH-082,H17,Denial of service,CVE-2017-5638,vulnerability,CVE-2017-5638,H17,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-082,H17,Denial of service,CVE-2017-5638,vulnerability,CVE-2017-5638,H17,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H17 is not reached from the internet (Task 1), so A-22"
+TH-083,H17,Elevation of privilege,CVE-2017-5638,vulnerability,CVE-2017-5638,H17,T1005,Data from Local System,collection,Information disclosure,mapped,
+TH-083,H17,Elevation of privilege,CVE-2017-5638,vulnerability,CVE-2017-5638,H17,T1059,Command and Scripting Interpreter,execution,Tampering,mapped,
+TH-083,H17,Elevation of privilege,CVE-2017-5638,vulnerability,CVE-2017-5638,H17,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H17 is not reached from the internet (Task 1), so A-22"
+TH-084,H18,Spoofing,T1,trust,CAPEC-560,H18,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H18 not reached from the internet (Task 1)
+TH-084,H18,Spoofing,T1,trust,CAPEC-560,H18,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H18 not reached from the internet (Task 1)
+TH-084,H18,Spoofing,T1,trust,CAPEC-560,H18,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H18 not reached from the internet (Task 1)
+TH-085,H18,Tampering,T1,trust,CAPEC-560,H18,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H18 not reached from the internet (Task 1)
+TH-085,H18,Tampering,T1,trust,CAPEC-560,H18,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H18 not reached from the internet (Task 1)
+TH-085,H18,Tampering,T1,trust,CAPEC-560,H18,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H18 not reached from the internet (Task 1)
+TH-085,H18,Tampering,CVE-2022-0847,vulnerability,CVE-2022-0847,H18,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H18 not reached from the internet
+TH-086,H18,Repudiation,H18,logging,CVE-2022-0847,H18,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H18 not reached from the internet
+TH-086,H18,Repudiation,H18,logging,CAPEC-268,H18,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-086,H18,Repudiation,H18,logging,CAPEC-268,H18,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H18 runs Ubuntu 20.04 (kernel 5.10.0); kept as given"
+TH-086,H18,Repudiation,H18,logging,CAPEC-268,H18,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-086,H18,Repudiation,H18,logging,CAPEC-268,H18,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H18 runs Ubuntu 20.04 (kernel 5.10.0); kept as given"
+TH-087,H18,Information disclosure,T1,trust,CAPEC-560,H18,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H18 not reached from the internet (Task 1)
+TH-087,H18,Information disclosure,T1,trust,CAPEC-560,H18,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H18 not reached from the internet (Task 1)
+TH-087,H18,Information disclosure,T1,trust,CAPEC-560,H18,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H18 not reached from the internet (Task 1)
+TH-087,H18,Information disclosure,CVE-2022-0847,vulnerability,CVE-2022-0847,H18,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H18 not reached from the internet
+TH-088,H18,Denial of service,CVE-2022-0847,vulnerability,CVE-2022-0847,H18,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H18 not reached from the internet
+TH-089,H18,Elevation of privilege,CVE-2022-0847,vulnerability,CVE-2022-0847,H18,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H18 not reached from the internet
+TH-090,H19,Spoofing,F10,unauthenticated,CAPEC-194,,,,,,no technique,CAPEC-194 Fake the Source of Data has no ATT&CK technique in CAPEC 3.9
+TH-091,H19,Tampering,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H19 is not reached from the internet (Task 1), so A-22"
+TH-091,H19,Tampering,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1486,Data Encrypted for Impact,impact,Denial of service,mapped,
+TH-091,H19,Tampering,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1496,Resource Hijacking,impact,Denial of service,mapped,
+TH-091,H19,Tampering,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1505.003,Web Shell,persistence,Tampering,mapped,
+TH-092,H19,Repudiation,H19,logging,CVE-2021-44228,H19,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H19 is not reached from the internet (Task 1), so A-22"
+TH-092,H19,Repudiation,H19,logging,CVE-2021-44228,H19,T1486,Data Encrypted for Impact,impact,Denial of service,mapped,
+TH-092,H19,Repudiation,H19,logging,CVE-2021-44228,H19,T1496,Resource Hijacking,impact,Denial of service,mapped,
+TH-092,H19,Repudiation,H19,logging,CVE-2021-44228,H19,T1505.003,Web Shell,persistence,Tampering,mapped,
+TH-092,H19,Repudiation,H19,logging,CAPEC-268,H19,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-092,H19,Repudiation,H19,logging,CAPEC-268,H19,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H19 runs Ubuntu 20.04; kept as given"
+TH-092,H19,Repudiation,H19,logging,CAPEC-268,H19,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-092,H19,Repudiation,H19,logging,CAPEC-268,H19,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H19 runs Ubuntu 20.04; kept as given"
+TH-093,H19,Information disclosure,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H19 is not reached from the internet (Task 1), so A-22"
+TH-093,H19,Information disclosure,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1486,Data Encrypted for Impact,impact,Denial of service,mapped,
+TH-093,H19,Information disclosure,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1496,Resource Hijacking,impact,Denial of service,mapped,
+TH-093,H19,Information disclosure,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1505.003,Web Shell,persistence,Tampering,mapped,
+TH-094,H19,Denial of service,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H19 is not reached from the internet (Task 1), so A-22"
+TH-094,H19,Denial of service,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1486,Data Encrypted for Impact,impact,Denial of service,mapped,
+TH-094,H19,Denial of service,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1496,Resource Hijacking,impact,Denial of service,mapped,
+TH-094,H19,Denial of service,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1505.003,Web Shell,persistence,Tampering,mapped,
+TH-095,H19,Elevation of privilege,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,"CTID gives T1190; H19 is not reached from the internet (Task 1), so A-22"
+TH-095,H19,Elevation of privilege,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1486,Data Encrypted for Impact,impact,Denial of service,mapped,
+TH-095,H19,Elevation of privilege,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1496,Resource Hijacking,impact,Denial of service,mapped,
+TH-095,H19,Elevation of privilege,CVE-2021-44228,vulnerability,CVE-2021-44228,H19,T1505.003,Web Shell,persistence,Tampering,mapped,
+TH-096,H25,Tampering,CVE-2021-3156,vulnerability,CVE-2021-3156,H25,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H25 not reached from the internet
+TH-097,H25,Repudiation,H25,logging,CVE-2021-3156,H25,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H25 not reached from the internet
+TH-097,H25,Repudiation,H25,logging,CAPEC-268,H25,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-097,H25,Repudiation,H25,logging,CAPEC-268,H25,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H25 runs Ubuntu 20.04; kept as given"
+TH-097,H25,Repudiation,H25,logging,CAPEC-268,H25,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-097,H25,Repudiation,H25,logging,CAPEC-268,H25,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H25 runs Ubuntu 20.04; kept as given"
+TH-098,H25,Information disclosure,CVE-2021-3156,vulnerability,CVE-2021-3156,H25,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H25 not reached from the internet
+TH-099,H25,Denial of service,CVE-2021-3156,vulnerability,CVE-2021-3156,H25,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H25 not reached from the internet
+TH-100,H25,Elevation of privilege,CVE-2021-3156,vulnerability,CVE-2021-3156,H25,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (nvd@nist.gov); H25 not reached from the internet
+TH-101,H26,Spoofing,MC2,misconfiguration,MC2,H26,T1110.001,Password Guessing,credential-access,Spoofing,mapped,
+TH-101,H26,Spoofing,T8,trust,CAPEC-560,H26,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H26 not reached from the internet (Task 1)
+TH-101,H26,Spoofing,T8,trust,CAPEC-560,H26,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H26 not reached from the internet (Task 1)
+TH-101,H26,Spoofing,T8,trust,CAPEC-560,H26,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H26 not reached from the internet (Task 1)
+TH-102,H26,Tampering,MC2,misconfiguration,MC2,H26,T1110.001,Password Guessing,credential-access,Spoofing,mapped,
+TH-102,H26,Tampering,T8,trust,CAPEC-560,H26,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H26 not reached from the internet (Task 1)
+TH-102,H26,Tampering,T8,trust,CAPEC-560,H26,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H26 not reached from the internet (Task 1)
+TH-102,H26,Tampering,T8,trust,CAPEC-560,H26,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H26 not reached from the internet (Task 1)
+TH-103,H26,Repudiation,H26,logging,MC2,H26,T1110.001,Password Guessing,credential-access,Spoofing,mapped,
+TH-103,H26,Repudiation,H26,logging,CAPEC-560,H26,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H26 not reached from the internet (Task 1)
+TH-103,H26,Repudiation,H26,logging,CAPEC-560,H26,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H26 not reached from the internet (Task 1)
+TH-103,H26,Repudiation,H26,logging,CAPEC-560,H26,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H26 not reached from the internet (Task 1)
+TH-103,H26,Repudiation,H26,logging,CAPEC-268,H26,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-103,H26,Repudiation,H26,logging,CAPEC-268,H26,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H26 runs Ubuntu 18.04; kept as given"
+TH-103,H26,Repudiation,H26,logging,CAPEC-268,H26,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-103,H26,Repudiation,H26,logging,CAPEC-268,H26,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H26 runs Ubuntu 18.04; kept as given"
+TH-104,H26,Information disclosure,MC2,misconfiguration,MC2,H26,T1110.001,Password Guessing,credential-access,Spoofing,mapped,
+TH-104,H26,Information disclosure,T8,trust,CAPEC-560,H26,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H26 not reached from the internet (Task 1)
+TH-104,H26,Information disclosure,T8,trust,CAPEC-560,H26,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H26 not reached from the internet (Task 1)
+TH-104,H26,Information disclosure,T8,trust,CAPEC-560,H26,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H26 not reached from the internet (Task 1)
+TH-104,H26,Information disclosure,CVE-2018-15473,vulnerability,CVE-2018-15473,H26,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N (nvd@nist.gov); H26 not reached from the internet
+TH-105,H27,Information disclosure,CVE-2021-43798,vulnerability,CVE-2021-43798,H27,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 3.1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N (security-advisories@github.com); H27 not reached from the internet
+TH-106,H20,Spoofing,T2,trust,CAPEC-560,H20,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-106,H20,Spoofing,T2,trust,CAPEC-560,H20,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-106,H20,Spoofing,T2,trust,CAPEC-560,H20,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-106,H20,Spoofing,T9,trust,CAPEC-560,H20,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-106,H20,Spoofing,T9,trust,CAPEC-560,H20,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-106,H20,Spoofing,T9,trust,CAPEC-560,H20,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-106,H20,Spoofing,CVE-2012-2122,vulnerability,CVE-2012-2122,H20,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 2.0 AV:N/AC:H/Au:N/C:P/I:P/A:P (nvd@nist.gov); H20 not reached from the internet
+TH-107,H20,Tampering,T2,trust,CAPEC-560,H20,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-107,H20,Tampering,T2,trust,CAPEC-560,H20,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-107,H20,Tampering,T2,trust,CAPEC-560,H20,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-107,H20,Tampering,T9,trust,CAPEC-560,H20,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-107,H20,Tampering,T9,trust,CAPEC-560,H20,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-107,H20,Tampering,T9,trust,CAPEC-560,H20,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-107,H20,Tampering,CVE-2012-2122,vulnerability,CVE-2012-2122,H20,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 2.0 AV:N/AC:H/Au:N/C:P/I:P/A:P (nvd@nist.gov); H20 not reached from the internet
+TH-107,H20,Tampering,CVE-2016-5195,vulnerability,CVE-2016-5195,H20,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-108,H20,Repudiation,H20,logging,CVE-2012-2122,H20,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 2.0 AV:N/AC:H/Au:N/C:P/I:P/A:P (nvd@nist.gov); H20 not reached from the internet
+TH-108,H20,Repudiation,H20,logging,CAPEC-560,H20,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-108,H20,Repudiation,H20,logging,CAPEC-560,H20,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-108,H20,Repudiation,H20,logging,CAPEC-560,H20,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-108,H20,Repudiation,H20,logging,CVE-2016-5195,H20,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-108,H20,Repudiation,H20,logging,CAPEC-268,H20,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-108,H20,Repudiation,H20,logging,CAPEC-268,H20,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H20 runs Ubuntu 14.04 (kernel 3.13); kept as given"
+TH-108,H20,Repudiation,H20,logging,CAPEC-268,H20,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-108,H20,Repudiation,H20,logging,CAPEC-268,H20,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H20 runs Ubuntu 14.04 (kernel 3.13); kept as given"
+TH-109,H20,Information disclosure,T2,trust,CAPEC-560,H20,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-109,H20,Information disclosure,T2,trust,CAPEC-560,H20,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-109,H20,Information disclosure,T2,trust,CAPEC-560,H20,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-109,H20,Information disclosure,T9,trust,CAPEC-560,H20,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-109,H20,Information disclosure,T9,trust,CAPEC-560,H20,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-109,H20,Information disclosure,T9,trust,CAPEC-560,H20,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H20 not reached from the internet (Task 1)
+TH-109,H20,Information disclosure,CVE-2012-2122,vulnerability,CVE-2012-2122,H20,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 2.0 AV:N/AC:H/Au:N/C:P/I:P/A:P (nvd@nist.gov); H20 not reached from the internet
+TH-109,H20,Information disclosure,CVE-2016-5195,vulnerability,CVE-2016-5195,H20,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-110,H20,Denial of service,CVE-2012-2122,vulnerability,CVE-2012-2122,H20,T1210,Exploitation of Remote Services,lateral-movement,Elevation of privilege,mapped,CVSS 2.0 AV:N/AC:H/Au:N/C:P/I:P/A:P (nvd@nist.gov); H20 not reached from the internet
+TH-110,H20,Denial of service,CVE-2016-5195,vulnerability,CVE-2016-5195,H20,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-111,H20,Elevation of privilege,CVE-2016-5195,vulnerability,CVE-2016-5195,H20,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-112,H21,Spoofing,T3,trust,CAPEC-560,H21,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H21 not reached from the internet (Task 1)
+TH-112,H21,Spoofing,T3,trust,CAPEC-560,H21,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H21 not reached from the internet (Task 1)
+TH-112,H21,Spoofing,T3,trust,CAPEC-560,H21,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H21 not reached from the internet (Task 1)
+TH-113,H21,Tampering,T3,trust,CAPEC-560,H21,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H21 not reached from the internet (Task 1)
+TH-113,H21,Tampering,T3,trust,CAPEC-560,H21,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H21 not reached from the internet (Task 1)
+TH-113,H21,Tampering,T3,trust,CAPEC-560,H21,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H21 not reached from the internet (Task 1)
+TH-113,H21,Tampering,CVE-2021-4034,vulnerability,CVE-2021-4034,H21,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-114,H21,Repudiation,H21,logging,CAPEC-560,H21,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H21 not reached from the internet (Task 1)
+TH-114,H21,Repudiation,H21,logging,CAPEC-560,H21,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H21 not reached from the internet (Task 1)
+TH-114,H21,Repudiation,H21,logging,CAPEC-560,H21,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H21 not reached from the internet (Task 1)
+TH-114,H21,Repudiation,H21,logging,CVE-2021-4034,H21,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-114,H21,Repudiation,H21,logging,CAPEC-268,H21,T1070,Indicator Removal,stealth,Repudiation,mapped,
+TH-114,H21,Repudiation,H21,logging,CAPEC-268,H21,T1685.001,Disable or Modify Windows Event Log,defense-impairment,Repudiation,mapped,"T1562.002 revoked in ATT&CK 20.1, replaced by T1685.001; T1685.001 is for Windows, but H21 runs Ubuntu 20.04; kept as given"
+TH-114,H21,Repudiation,H21,logging,CAPEC-268,H21,T1690,Prevent Command History Logging,defense-impairment,Repudiation,mapped,"T1562.003 revoked in ATT&CK 20.1, replaced by T1690"
+TH-114,H21,Repudiation,H21,logging,CAPEC-268,H21,T1685.002,Disable or Modify Cloud Log,defense-impairment,Repudiation,mapped,"T1562.008 revoked in ATT&CK 20.1, replaced by T1685.002; T1685.002 is for IaaS, SaaS, Identity Provider, Office Suite, but H21 runs Ubuntu 20.04; kept as given"
+TH-115,H21,Information disclosure,T3,trust,CAPEC-560,H21,T1078,Valid Accounts,stealth,Spoofing,mapped,initial-access not counted: H21 not reached from the internet (Task 1)
+TH-115,H21,Information disclosure,T3,trust,CAPEC-560,H21,T1078,Valid Accounts,persistence,Spoofing,mapped,initial-access not counted: H21 not reached from the internet (Task 1)
+TH-115,H21,Information disclosure,T3,trust,CAPEC-560,H21,T1078,Valid Accounts,privilege-escalation,Spoofing,mapped,initial-access not counted: H21 not reached from the internet (Task 1)
+TH-115,H21,Information disclosure,CVE-2021-4034,vulnerability,CVE-2021-4034,H21,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-116,H21,Denial of service,CVE-2021-4034,vulnerability,CVE-2021-4034,H21,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-117,H21,Elevation of privilege,CVE-2021-4034,vulnerability,CVE-2021-4034,H21,T1068,Exploitation for Privilege Escalation,privilege-escalation,Elevation of privilege,mapped,
+TH-118,F1,Denial of service,F1,internet,CAPEC-125,,T1498.001,Direct Network Flood,impact,Denial of service,mapped,
+TH-118,F1,Denial of service,F1,internet,CAPEC-125,,T1499,Endpoint Denial of Service,impact,Denial of service,mapped,
+TH-119,F2,Tampering,F2,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,credential-access,Spoofing,mapped,
+TH-119,F2,Tampering,F2,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,collection,Information disclosure,mapped,
+TH-120,F2,Information disclosure,F2,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,credential-access,Spoofing,mapped,
+TH-120,F2,Information disclosure,F2,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,collection,Information disclosure,mapped,
+TH-121,F3,Tampering,F3,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,credential-access,Spoofing,mapped,
+TH-121,F3,Tampering,F3,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,collection,Information disclosure,mapped,
+TH-122,F3,Information disclosure,F3,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,credential-access,Spoofing,mapped,
+TH-122,F3,Information disclosure,F3,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,collection,Information disclosure,mapped,
+TH-123,F4,Tampering,F4,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,credential-access,Spoofing,mapped,
+TH-123,F4,Tampering,F4,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,collection,Information disclosure,mapped,
+TH-124,F4,Information disclosure,F4,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,credential-access,Spoofing,mapped,
+TH-124,F4,Information disclosure,F4,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,collection,Information disclosure,mapped,
+TH-125,F8,Tampering,F8,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,credential-access,Spoofing,mapped,
+TH-125,F8,Tampering,F8,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,collection,Information disclosure,mapped,
+TH-126,F8,Information disclosure,F8,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,credential-access,Spoofing,mapped,
+TH-126,F8,Information disclosure,F8,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,collection,Information disclosure,mapped,
+TH-127,F8,Denial of service,F8,internet,CAPEC-125,,T1498.001,Direct Network Flood,impact,Denial of service,mapped,
+TH-127,F8,Denial of service,F8,internet,CAPEC-125,,T1499,Endpoint Denial of Service,impact,Denial of service,mapped,
+TH-128,F9,Denial of service,F9,internet,CAPEC-125,,T1498.001,Direct Network Flood,impact,Denial of service,mapped,
+TH-128,F9,Denial of service,F9,internet,CAPEC-125,,T1499,Endpoint Denial of Service,impact,Denial of service,mapped,
+TH-129,F10,Tampering,F10,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,credential-access,Spoofing,mapped,
+TH-129,F10,Tampering,F10,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,collection,Information disclosure,mapped,
+TH-130,F10,Information disclosure,F10,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,credential-access,Spoofing,mapped,
+TH-130,F10,Information disclosure,F10,flow,CAPEC-94,,T1557,Adversary-in-the-Middle,collection,Information disclosure,mapped,

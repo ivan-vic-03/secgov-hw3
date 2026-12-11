@@ -1,0 +1,33 @@
+digraph TOP {
+  graph [rankdir=TB, ranksep=0.5, nodesep=0.35, outputorder=edgesfirst, fontname="Helvetica"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=18];
+  edge [arrowsize=0.8, fontname="Helvetica", fontsize=16];
+  subgraph "cluster_INTERNET" { label=""; style=dashed; color="#969696";
+    "none@INTERNET" [label="INTERNET\nnone", fillcolor="#d9d9d9"];
+  }
+  subgraph "cluster_H01" { label=""; style=dashed; color="#969696";
+    "user@H01" [label="H01 web-shop\nuser", fillcolor="#ffe08a"];
+  }
+  subgraph "cluster_H10" { label=""; style=dashed; color="#969696";
+    "user@H10" [label="H10 ws-hr\nuser", fillcolor="#ffe08a"];
+  }
+  subgraph "cluster_H17" { label=""; style=dashed; color="#969696";
+    "user@H17" [label="H17 app-server\nuser", fillcolor="#ffe08a"];
+  }
+  subgraph "cluster_H20" { label=""; style=dashed; color="#969696";
+    "user@H20" [label="H20 db-customers\nuser", fillcolor="#ffe08a"];
+    "root@H20" [label="H20 db-customers\nroot", fillcolor="#f4a582"];
+  }
+  subgraph "cluster_H26" { label=""; style=dashed; color="#969696";
+    "user@H26" [label="H26 jump-host\nuser", fillcolor="#ffe08a"];
+  }
+  "none@INTERNET" -> "user@H01" [color="#b2182b:#d6604d:#f4a582", penwidth=2.5, label="CVE-2021-41773\nS1: 1 2 3"];
+  "user@H01" -> "user@H20" [color="#b2182b", penwidth=2.5, label="CVE-2012-2122\nS1: 1"];
+  "user@H20" -> "root@H20" [color="#b2182b:#d6604d:#f4a582:#2166ac:#4393c3:#92c5de", penwidth=2.5, label="CVE-2016-5195\nS1: 1 2 3 / S2: 1 2 3"];
+  "user@H01" -> "user@H17" [color="#d6604d:#f4a582", penwidth=2.5, label="CVE-2017-5638\nS1: 2 3"];
+  "user@H17" -> "user@H20" [color="#d6604d:#2166ac", penwidth=2.5, label="T9\nS1: 2 / S2: 1"];
+  "user@H17" -> "user@H20" [color="#f4a582:#92c5de", penwidth=2.5, label="CVE-2012-2122\nS1: 3 / S2: 3"];
+  "user@H10" -> "user@H17" [color="#2166ac:#92c5de", penwidth=2.5, label="CVE-2017-5638\nS2: 1 3"];
+  "user@H10" -> "user@H26" [color="#4393c3", penwidth=2.5, label="CVE-2018-15473\nS2: 2"];
+  "user@H26" -> "user@H20" [color="#4393c3", penwidth=2.5, label="T2\nS2: 2"];
+}

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# The given network stays byte for byte as published: test/test_inputs.py checks its SHA-256.
+/assignment/** -text
+*.png binary

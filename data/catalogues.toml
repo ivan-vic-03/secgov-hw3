@@ -1,0 +1,47 @@
+# Catalogues downloaded by script/mapper.py into data/raw/ (not committed), pinned by version and SHA-256.
+# The script refuses a file whose hash differs.
+
+[[catalogue]]
+id = "attack"
+name = "MITRE ATT&CK Enterprise"
+version = "20.1"
+url = "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/enterprise-attack/enterprise-attack-20.1.json"
+file = "enterprise-attack-20.1.json"
+sha256 = "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5"
+downloaded_on = 2026-12-02
+
+[[catalogue]]
+id = "capec"
+name = "CAPEC"
+version = "3.9"
+url = "https://capec.mitre.org/data/xml/capec_v3.9.xml"
+file = "capec_v3.9.xml"
+sha256 = "70279a2dff0cb0ad79e546adb07828335a704ad5210e047e09e986172fc9e34d"
+downloaded_on = 2026-12-02
+
+[[catalogue]]
+id = "cwe"
+name = "CWE List"
+version = "5.0"
+url = "https://cwe.mitre.org/data/xml/cwec_v5.0.xml.zip"
+file = "cwec_v5.0.xml.zip"
+sha256 = "bcda44c9abf61ff977f50c3c6649eea5a97a7b0626b0396c2c3ec4bfb973a3dc"
+downloaded_on = 2026-12-02
+
+[[catalogue]]
+id = "ctid-kev"
+name = "CTID Mappings Explorer, CISA KEV to ATT&CK 16.1 (KEV of 28 July 2025)"
+version = "kev-07.28.2025, attack-16.1"
+url = "https://raw.githubusercontent.com/center-for-threat-informed-defense/mappings-explorer/e51d7f595db675df064ffc2b5c35c88f98eb3688/mappings/kev/attack-16.1/kev-07.28.2025/enterprise/kev-07.28.2025_attack-16.1-enterprise.json"
+file = "kev-07.28.2025_attack-16.1-enterprise.json"
+sha256 = "b57b3d382809d9159fdda6701d21f0e67a2d655444d89301caab2c39ad54bdc7"
+downloaded_on = 2026-12-02
+
+[[catalogue]]
+id = "ctid-cve"
+name = "CTID Mapping ATT&CK to CVE for Impact (archived)"
+version = "commit 191e870"
+url = "https://raw.githubusercontent.com/center-for-threat-informed-defense/attack_to_cve/191e87005a51be1e28983b0fa64adcb367e9aa30/Att%26ckToCveMappings.csv"
+file = "Att&ckToCveMappings.csv"
+sha256 = "b1daf3ed8918838e55f0f424f67fdb343882622c06d7c1c67e8a92624b19eea9"
+downloaded_on = 2026-12-02

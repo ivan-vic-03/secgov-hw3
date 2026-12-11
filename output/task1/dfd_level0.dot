@@ -1,0 +1,86 @@
+// Level-0 DFD - AUTHORED BY HAND, not generated from network.json.
+// It breaks process 0 of the context-level DFD into one composite process per internal zone, which is also a
+// trust boundary (double ellipse, numbered 1-5), and one high-level data store for the db-zone, whose three
+// hosts are all databases (A-08). Each zone keeps its own trust boundary, as in the Level-1 DFD.
+// Solid arrows are the declared data flows of network.json, one arrow per flow, except F5-F7, which carry the
+// same data between the same zones. As in the Level-1 DFD, arrows show where the data move (A-06): the backups
+// F5-F7 go from the databases to the backup server in zone 3, which opens their connections.
+// Dashed grey arrows are return flows that the use cases imply but the file does not declare (A-06): the
+// replies to F1, F8 and F9 (as in the context-level DFD), the replies of the application server to the web shop
+// (F2) and those of the databases to the application server (F3, F4). corp-lan and dev-lan take part in no flow.
+// Edges whose data move against the written direction are written in the direction of their declared flow and
+// drawn with dir=back, so that they do not disturb the layout.
+// Labels give flow ids and protocols; the data of each flow is in Table "Declared data flows" of the report.
+// Level-1 (generated) shows the single hosts.
+// Rendered with: dot -Tpng -Gdpi=130 dfd_level0.dot -o dfd_level0.png
+digraph level0 {
+  rankdir=LR; newrank=true; fontname="Helvetica"; pad=0.1; nodesep=0.2; ranksep=0.6;
+  labelloc=t; fontsize=16;
+  label="Level-0 DFD - ACME Retail Ltd - hw network\nsolid arrows: declared in the file; dashed grey arrows: implied by the use cases, not declared";
+  node [fontname="Helvetica", fontsize=14]; edge [fontname="Helvetica", fontsize=14];
+
+  subgraph cluster_internet {
+    label="TB-internet | internet (untrusted)"; style="dashed,rounded"; color="#d7301f";
+    fontcolor="#d7301f"; penwidth=2; fontsize=14; labeljust=l; margin=20;
+    "ext-customer" [shape=box, style="filled,bold", fillcolor=white];
+    "ext-partner"  [shape=box, style="filled,bold", fillcolor=white];
+    "ext-employee" [shape=box, style="filled,bold", fillcolor=white];
+  }
+  subgraph cluster_dmz {
+    label="TB-dmz (untrusted)"; style="dashed,rounded"; color="#d7301f"; fontcolor="#d7301f";
+    penwidth=2; fontsize=14; labeljust=r;
+    P1 [shape=ellipse, peripheries=2, style=filled, fillcolor="#fdd0a2",
+        label="1\nPublic services\n(DMZ, H01-H06)"];
+  }
+  subgraph cluster_corp_lan {
+    label="TB-corp-lan (trusted)"; style="dashed,rounded"; color="#2c7fb8"; fontcolor="#2c7fb8";
+    penwidth=2; fontsize=14; labeljust=l;
+    P2 [shape=ellipse, peripheries=2, style=filled, fillcolor="#fdd0a2",
+        label="2\nOffice workstations\n(corp-lan, H07-H12)"];
+  }
+  subgraph cluster_server_lan {
+    label="TB-server-lan (trusted)"; style="dashed,rounded"; color="#2c7fb8"; fontcolor="#2c7fb8";
+    penwidth=2; fontsize=14; labeljust=l;
+    P3 [shape=ellipse, peripheries=2, style=filled, fillcolor="#fdd0a2",
+        label="3\nInternal servers\n(server-lan, H13-H19)"];
+  }
+  subgraph cluster_dev_lan {
+    label="TB-dev-lan (trusted)"; style="dashed,rounded"; color="#2c7fb8"; fontcolor="#2c7fb8";
+    penwidth=2; fontsize=14; labeljust=l;
+    P4 [shape=ellipse, peripheries=2, style=filled, fillcolor="#fdd0a2",
+        label="4\nDevelopment\n(dev-lan, H23-H25)"];
+  }
+  subgraph cluster_mgmt {
+    label="TB-mgmt (trusted)"; style="dashed,rounded"; color="#2c7fb8"; fontcolor="#2c7fb8";
+    penwidth=2; fontsize=14; labeljust=l;
+    P5 [shape=ellipse, peripheries=2, style=filled, fillcolor="#fdd0a2",
+        label="5\nManagement\n(mgmt, H26-H27)"];
+  }
+  subgraph cluster_db_zone {
+    label="TB-db-zone (trusted)"; style="dashed,rounded"; color="#2c7fb8"; fontcolor="#2c7fb8";
+    penwidth=2; fontsize=14; labeljust=r;
+    D1 [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD SIDES="TB" BORDER="3" BGCOLOR="#a63603" CELLPADDING="5"><FONT COLOR="white">D1 Business databases<BR/>customers, finance, HR (H20-H22)</FONT></TD></TR></TABLE>>];
+  }
+
+  // layout only: the zones without a flow (2, 4) share the column of zone 3 (columns carry no meaning)
+  { rank=same; P3; P2; P4; }
+  { rank=same; P5; D1; }
+
+  // declared flows; F5-F7 are written as in the file (src -> dst, the end that opens the connection)
+  "ext-customer" -> P1 [penwidth=1.8, label="F1: HTTPS"];
+  "ext-partner"  -> P1 [penwidth=1.8, label="F8: FTP"];
+  "ext-employee" -> P1 [penwidth=1.8, label="F9: HTTPS"];
+  P1 -> P3 [penwidth=1.8, color="#d7301f", fontcolor="#d7301f", label="F2: HTTP"];
+  P3 -> D1 [penwidth=1.8, label="F3: MySQL"];
+  P3 -> D1 [penwidth=1.8, label="F4: PostgreSQL"];
+  P3 -> D1 [penwidth=1.8, label="F5-F7: SSH", dir=back];
+  P3 -> P5 [penwidth=1.8, label="F10: HTTP"];
+
+  // implied return flows, not in network.json: each goes back along its declared flow (dir=back)
+  "ext-customer" -> P1 [dir=back, style=dashed, color="#777777", fontcolor="#555555", penwidth=1.4, label="reply to F1"];
+  "ext-partner"  -> P1 [dir=back, style=dashed, color="#777777", fontcolor="#555555", penwidth=1.4, label="reply to F8"];
+  "ext-employee" -> P1 [dir=back, style=dashed, color="#777777", fontcolor="#555555", penwidth=1.4, label="reply to F9"];
+  P1 -> P3 [dir=back, style=dashed, color="#777777", fontcolor="#555555", penwidth=1.4, label="reply to F2"];
+  P3 -> D1 [dir=back, style=dashed, color="#777777", fontcolor="#555555", penwidth=1.4, label="reply to F3"];
+  P3 -> D1 [dir=back, style=dashed, color="#777777", fontcolor="#555555", penwidth=1.4, label="reply to F4"];
+}

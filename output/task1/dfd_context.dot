@@ -1,0 +1,39 @@
+// Context-level DFD - AUTHORED BY HAND, not generated from network.json.
+// The whole system is one composite process (double ellipse), surrounded by the external entities.
+// rectangle = external entity, dashed box = trust boundary, solid arrow = data flow declared in network.json
+// (ids as in the file), dashed grey arrow = return flow that the use cases imply but the file does not declare
+// (A-06): the replies to the customers' orders (F1), the files sent to the partners (F8) and the replies of the
+// VPN session (F9). Each return flow is written in the direction of its declared flow and drawn with dir=back.
+// The outer grey box is the system boundary, not a trust boundary: it contains both the untrusted DMZ and the
+// five trusted zones, whose trust boundaries are drawn in the Level-0 DFD.
+// Rendered with: dot -Tpng -Gdpi=130 dfd_context.dot -o dfd_context.png
+digraph context {
+  rankdir=LR; fontname="Helvetica"; pad=0.1; nodesep=0.3; ranksep=0.8;
+  labelloc=t; fontsize=15;
+  label="Context-level DFD - ACME Retail Ltd - hw network\nsolid arrows: declared in the file; dashed grey arrows: implied by the use cases, not declared";
+  node [fontname="Helvetica", fontsize=12]; edge [fontname="Helvetica", fontsize=12];
+
+  subgraph cluster_internet {
+    label="TB-internet | internet (untrusted)"; style="dashed,rounded"; color="#d7301f";
+    fontcolor="#d7301f"; penwidth=2; fontsize=13; labeljust=l;
+    "ext-customer" [shape=box, style="filled,bold", fillcolor=white];
+    "ext-partner"  [shape=box, style="filled,bold", fillcolor=white];
+    "ext-employee" [shape=box, style="filled,bold", fillcolor=white];
+  }
+
+  subgraph cluster_system {
+    label="System boundary"; style="rounded"; color="#777777"; fontcolor="#555555"; penwidth=1.5;
+    fontsize=13; labeljust=r;
+    P0 [shape=ellipse, peripheries=2, style=filled, fillcolor="#fdd0a2",
+        label="0\nACME Retail network\n27 hosts in 6 internal zones:\nuntrusted DMZ, 5 trusted zones"];
+  }
+
+  "ext-customer" -> P0 [penwidth=1.8, label="F1: HTTPS (orders)"];
+  "ext-partner"  -> P0 [penwidth=1.8, label="F8: FTP (partner-files)"];
+  "ext-employee" -> P0 [penwidth=1.8, label="F9: HTTPS (vpn-session)"];
+
+  // implied return flows, not in network.json
+  "ext-customer" -> P0 [dir=back, style=dashed, color="#777777", fontcolor="#555555", penwidth=1.4, label="reply to F1"];
+  "ext-partner"  -> P0 [dir=back, style=dashed, color="#777777", fontcolor="#555555", penwidth=1.4, label="reply to F8"];
+  "ext-employee" -> P0 [dir=back, style=dashed, color="#777777", fontcolor="#555555", penwidth=1.4, label="reply to F9"];
+}

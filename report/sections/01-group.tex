@@ -1,0 +1,48 @@
+\section{Group members, roles and responsibilities}
+\label{sec:group}
+
+% A minipage keeps the caption with its table, at the head of the section.
+\noindent
+\begin{minipage}{\textwidth}
+  \small
+  \captionsetup{type=table}
+  \caption{The members of the group, their responsibilities and their contributions.}
+  \label{tab:group}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Member & Responsibility and contribution \\
+\midrule
+Nicole Sperandini & Task 1, system model; final section, ``What are we building?''. LOADER, its tests and the
+  validation of the given network; the context, Level-0 and Level-1 data flow diagrams with their trust
+  boundaries; the reachability matrix and the security goals SG1 to SG8; assumptions A-01 to A-09, including the
+  one change to the network (A-09), and Section~\ref{sec:task1}; the Task~1 identifiers that the other tasks use;
+  Section~\ref{sec:q-building}; the review of Task 3. \\
+Aldo Ristori & Task 2, threat elicitation; final section, ``What can go wrong?''. STRIDE, its tests,
+  assumptions A-11 and A-12 and Section~\ref{sec:task2}; the rule that lists a threat only where the data
+  trigger it, with every trigger considered and every candidate left out, each with its reason; the threat
+  table, its screening and the five threats discussed as the most severe; the Task~2 files that Task~5 reads,
+  with the basis of each trigger; Section~\ref{sec:q-wrong}; the review of Task~1. The audits of the whole work
+  before delivery and their corrections across the report and the scripts, and from them: the mapping of the
+  threats of Task~2 to the libraries in MAPPER and Section~\ref{sec:task3-threats} (A-25); the plans after the step
+  outside the catalogue in MITIGATE (A-26); Section~\ref{sec:q-do} from its second paragraph, with
+  Table~\ref{tab:q-plan} (A-24); the assessment of the security goals in Section~\ref{sec:q-job}
+  (Table~\ref{tab:q-goals}). \\
+Valentina Rossi & Task 3, mapping to attack libraries; final section, ``Did we do a good job?''. MAPPER but the
+  mapping of the threats (A-25), its tests, assumptions A-22 and A-23 and Section~\ref{sec:task3} but
+  Section~\ref{sec:task3-threats}; the pinned catalogues of Task~3 (CWE, CAPEC, ATT\&CK and the CTID mappings) with
+  their versions and SHA-256 pins; Section~\ref{sec:q-job} but the assessment of the security goals; the reviews of
+  the shared NVD snapshot and of Task~4. \\
+Ivan Viceconti & Task 4, attack graph and risk; report assembly and repository. AG, its tests,
+  assumptions A-13 to A-17 and Section~\ref{sec:task4}; the repository and the checks of the given files; the
+  shared NVD snapshot, with one CVSS vector per CVE (A-10); Sections 1 and 2, the bibliography and
+  Appendix~\ref{sec:sources}; the reviews of Tasks 1, 2, 3 and 5. \\
+Davide Verrecchia & Task 5, mitigation selection; the first paragraph of the final section's ``What should we do
+  about it?''. MITIGATE but the plans after the step outside the catalogue (A-26), its sanity and brute-force
+  verification tests, and the tables and report fragments in \texttt{output/task5/}: the greedy, exact and
+  CVSS-first mitigation plans at 30\% and 60\% of the budget and the STRIDE-extended plan at 60\%, the analysis of
+  critical elements and edges, and the residual risk and treatments across the STRIDE threats of Task~2;
+  assumptions A-18 to A-21 and Section~\ref{sec:task5}; the reviews of Tasks 1, 2 and 4 and of the shared NVD
+  snapshot. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
